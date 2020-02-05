@@ -1,0 +1,26 @@
+﻿@using kmaraszkiewicz.Site.Models
+
+@{ 
+    ViewMessage viewMessage = null;
+
+    if (ViewData.ContainsKey("viewMessage"))
+    {
+        viewMessage = (ViewMessage)ViewData["viewMessage"];
+    }
+}
+
+@if (viewMessage != null)
+{
+    if (viewMessage.IsError)
+    {
+        <div class="alert alert-danger">
+            @viewMessage.Message
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success">
+            @viewMessage.Message
+        </div>
+    }
+}

@@ -1,0 +1,142 @@
+﻿@using kmaraszkiewicz.Site.Models.Enums
+@using kmaraszkiewicz.Site.Properties
+@using kmaraszkiewicz.Site.Helper
+
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="author" content="Krzysztof Maraszkiewicz" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Krzysztof Mareaszkiewicz</title>
+
+    <!--[if IE 7]>
+    <link rel="stylesheet" href="css/fontello-ie7.css"><![endif]-->
+    <!--Stylesheet-->
+    @Styles.Render("~/bundles/style/main")
+
+    <!--[if lt IE 9]>
+    <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <!--[if lt IE 8]>
+    <style>
+    /* For IE < 8 (trigger hasLayout) */
+    .clearfix {
+        zoom:1;
+    }
+    </style>
+    <![endif]-->
+
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="loader">
+        <div id="loaderInner">
+            <h1>krzysztof-maraszkiewicz.pl</h1>
+            <p class="loading">@LocalizationResource.Loadin</p>
+        </div>
+    </div>
+
+    <!--Wrapper-->
+    <div id="wrapper">
+
+        <!--Header-->
+        <header id="header" class="clearfix">
+
+            <div class=" holder960">
+                <a href="#" class="mobileBtn"><i class="icon-menu"></i></a>
+                <!--Navigation-->
+                <nav id="mainNav">
+                    <ul class="nav-links">
+                        <li><a href="#wrapper">@LocalizationResource.MainPage</a></li>
+                        <li><a href="#about">@LocalizationResource.AboutMe</a></li>
+                        <li><a href="#portfolio">@LocalizationResource.Portfolio</a></li>
+                        <li><a href="#contact">@LocalizationResource.Contact</a></li>
+                    </ul>
+
+                    <ul class="lang-menu">
+                        <li>
+                            <a @Session.GetLangLinkActiveClassName(LocalizationType.PL)
+                               href="@Url.Action("SetLang", new { cultureString = LocalizationType.PL })">
+                                PL
+                            </a>
+                        </li>
+                        <li id="lang-separator">
+                            |
+                        </li>
+                        <li>
+                            <a @Session.GetLangLinkActiveClassName(LocalizationType.EN)
+                               href="@Url.Action("SetLang", new { cultureString = LocalizationType.EN })">
+                                EN
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <!--End navigation-->
+
+
+
+            </div>
+        </header>
+        <!--Header-->
+        <!--Teaser-->
+        @RenderBody()
+        <!--End contact section-->
+        <!--Footer-->
+        <footer id="footer">
+
+            <!--Holder 960-->
+            <div class="holder960 clearfix">
+                <!--Top footer-->
+                <div class="ftTop clearfix">
+                    <!--Share-->
+                    <div class="contact-footer ">
+                        <ul class="contact-information">
+                            <li><div><i class="icon-phone"></i></div> 505-491-312</li>
+                            <li><div><i class="icon-mail"></i> </div> kmaras209@gmail.com</li>
+
+                        </ul>
+                    </div>
+                    <!--End share-->
+
+                </div>
+                <!--End top footer-->
+
+
+
+            </div>
+            <!--Holder 960-->
+
+
+            <div class="bottom clearfix">
+                <!--Holder 960-->
+                <div class="holder960 clearfix">
+
+                    <p>&copy; 2016. <span>KMARAS209</span> @LocalizationResource.AllRightsReserved</p>
+                    @*<ul>
+                            <li>
+                                @Html.ActionLink("Admin", "Index", "Account", new { Area = "Admin" }, null)
+                            </li>
+                        </ul>*@
+
+                </div>
+                <!--Holder 960-->
+
+            </div>
+
+
+        </footer>
+        <!--End footer-->
+    </div>
+    ,
+    <!--ENd wrapper-->
+    <!--Javascript-->
+    @Scripts.Render("~/bundles/script/main")
+
+    @RenderSection("scripts", false)
+
+    <!-- Google analytics -->
+    <!-- End google analytics -->
+
+</body>
+</html>

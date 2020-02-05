@@ -1,0 +1,395 @@
+﻿@using kmaraszkiewicz.Site.Properties
+@using kmaraszkiewicz.Site.Helper
+
+@model kmaraszkiewicz.Site.Models.EmailModel
+
+<div id="teaser" class="clearfix ">
+
+    <!--Overlay-->
+    <div class="overlay">
+
+
+        <!--Holder 960-->
+        <div class="holder960 clearfix">
+
+            <!--Teaser title-->
+            <div class="teaserTitle ">
+                <h1><span class="rotate">@LocalizationResource.MainTitle</span></h1>
+            </div>
+            <!--End teaser title-->
+            <!--Caption-->
+            <div class="captions">
+                <p>@LocalizationResource.SecondaryTitle</p>
+            </div>
+            <!--End caption-->
+
+
+        </div>
+        <!--End Holder 960-->
+
+    </div>
+    <!--End overlay-->
+</div>
+<!--End teaser-->
+<!--About section-->
+<section id="about" class="clearfix ">
+
+
+    <!--Section title-->
+    <div class="secTitle">
+        <h1><i class="icon-umbrella"></i>/ @LocalizationResource.AboutMe</h1>
+    </div>
+    <!--End section title-->
+    <!--Holder 960-->
+    <div class="holder960 clearfix">
+
+
+        <!--Inner title-->
+        <div class="innerTitle">
+            <h1> Krzysztof Maraszkiewicz</h1>
+            <p>Desktop / Web Developer</p>
+        </div>
+        <!--End inner title-->
+        <!--User profile-->
+        <div class="userProfile top nBottom">
+            <div class="imgProfile">
+                <img src="~/Images/avatar.JPG" width="200" height="200" alt="">
+            </div>
+
+            <div class="getBtn">
+                <div class="ico">
+                    <a id="print-cv" href="#"><i class="icon-print-1"></i></a>
+                </div>
+                <div class="ico">
+                    <a target="_blank" href="@Url.Action("GetCV")"><i class="icon-download"></i></a>
+                </div>
+                <h3>@LocalizationResource.PrintDownload</h3>
+            </div>
+
+            <div class="followBtn">
+                <div class="ico">
+                        <a
+                           target="_blank" 
+                           href="https://www.freelancer.com/u/kmaraszkiewicz.html" 
+                           class="fb">
+                                <i class="icon-link"></i>
+                        </a>
+                    </div>
+
+                <div class="ico">
+                    <a target="_blank" class="tw" href="https://pl.linkedin.com/in/krzysztof-maraszkiewicz-86b02a67"><i class="icon-linkedin"></i></a>
+                </div>
+                <h3>@LocalizationResource.FollowMe</h3>
+            </div>
+        </div>
+
+        <!--End user profile-->
+        <!--Skills-->
+        <div id="skills" class="clearfix ">
+            <div class="innerTitle">
+                <h1> @LocalizationResource.Skills</h1>
+            </div>
+
+            <div class="filterNav">
+                <ul id="skils-list" class="filter">
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>C#
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>ASP.NET
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>MSSQL
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>ANDROID
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>WINDOWS PHONE
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>WPF
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>WCF
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>ANGULAR
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>JS
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>JQuery
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>JAVA
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>SELENIUM
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>WatIN
+                        </div>
+                    </li>
+
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>MySQL
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>PHP
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>Bootstrap Twitter
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>Entity Framework
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>LINQ
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>AJAX
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>SQLite
+                        </div>
+                    </li>
+                    <li class="all current">
+                        <div>
+                            <i class="icon-star-filled"></i>SQL
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!--End skills-->
+    </div>
+    <!--End Holder 960-->
+</section>
+<!--End about section-->
+<!--Resume section-->
+<section id="resume" class="clearfix section">
+    <!--Holder 960-->
+    <div class="holder960 clearfix">
+
+    </div>
+    <!--End holder 960-->
+    <!--Call to action area-->
+    <div class="cta">
+        <p>
+            @LocalizationResource.DoYouHaveQuestionDesc?<br> @LocalizationResource.DontHestitate
+            <a href="#contact">@LocalizationResource.TouchWithMe</a>.
+        </p>
+    </div>
+    <!--End call to action area-->
+
+</section>
+<!--End resume section-->
+<!--Testomonials section-->
+<section id="testimonials">
+
+    <!--Client container-->
+    <div class="testimoniaContainer">
+
+        <!--Overlay-->
+        <div class="overlay">
+            <!--Holder 960-->
+            <div class="holder960 clearfix">
+                <!--testimonials content-->
+                <div class="testimonialContent">
+
+                </div>
+                <!--End Holder 960-->
+            </div>
+            <!--End overlay-->
+        </div>
+    </div>
+    <!--End testimonia container-->
+</section>
+<!--End testomonials section-->
+<!--Portfolio section-->
+<section id="portfolio" class="clearfix section">
+
+    <!--Section title-->
+    <div class="secTitle">
+        <h1><i class="icon-camera"></i>/ @LocalizationResource.Portfolio</h1>
+    </div>
+    <!--End section title-->
+    <!--Holder 960-->
+    <div class="holder960 clearfix">
+
+        <!--Portfolio container-->
+        <div class="portfolioContainer">
+
+            <!-- Works list -->
+            <div id="works" class="clearfix">
+                <!--Portfolio-->
+                <ul class="portfolio clearfix ">
+
+                    <li data-id="id-1" class="item  ">
+                        <div class="folioImg">
+                            <img src="~/Images/portfolioImages/rekrutacyjna_rewolucja.png" alt="" />
+                        </div>
+
+                        <div class="workDesc">
+                            <h3>Rewolucyjna rekrutacja<br><span>@LocalizationResource.WebDesign</span></h3>
+                            <a class="link" target="_blank" href="http://www.rekrutacyjnarewolucja.pl/"><i class="icon-link"></i></a>
+                            <a class="prev" href="~/Images/portfolioImages/rekrutacyjna_rewolucja_large.png"><i class="icon-search"></i></a>
+                        </div>
+
+                    </li>
+
+                    <li data-id="id-2" class="item  ">
+                        <div class="folioImg">
+                            <img src="~/Images/portfolioImages/Lingoglobe_chat.png" alt="" />
+                        </div>
+
+                        <div class="workDesc">
+                            <h3>Lingoglobe Chat<br><span>@LocalizationResource.WebDesign</span></h3>
+                            <a class="link" target="_blank" href="http://www.lingoglobe.com/"><i class="icon-link"></i></a>
+                            <a class="prev" href="~/Images/portfolioImages/Lingoglobe_chat_large.png"><i class="icon-search"></i></a>
+                        </div>
+
+                    </li>
+
+                    <li data-id="id-3" class="item  ">
+                        <div class="folioImg">
+                            <img src="~/Images/portfolioImages/lingoglobe_forum.png" alt="" />
+                        </div>
+
+                        <div class="workDesc">
+                            <h3>Lingoglobe Forum<br><span>@LocalizationResource.WebDesign</span></h3>
+                            <a class="link" target="_blank" href="http://www.lingoglobe.com/"><i class="icon-link"></i></a>
+                            <a class="prev" href="~/Images/portfolioImages/lingoglobe_forum _large.png"><i class="icon-search"></i></a>
+                        </div>
+
+                    </li>
+                    
+
+
+                </ul>
+                <!--End portfolio-->
+            </div>
+            <!-- End works list -->
+        </div>
+        <!--End portfolio container-->
+
+    </div>
+    <!--Holder 960-->
+</section>
+<!--End portfolio section-->
+<!--Contact section-->
+<section id="contact" class="clearfix section">
+
+
+    <!--Section title-->
+    <div class="secTitle">
+        <h1><i class="icon-mail"></i>/ @LocalizationResource.Contact</h1>
+    </div>
+    <!--End section title-->
+    <!--Holder 960-->
+    <div class="holder960 clearfix">
+
+        <!--Contact container-->
+        <div class="contactContainer">
+            <!--Inner title-->
+            <div class="innerTitle">
+                <h1> @LocalizationResource.GetInTouchWithMe</h1>
+            </div>
+            <!--End inner title-->
+            <!--Contact holder-->
+            <div class="contactHolder top">
+                <!--Contact form-->
+                <div class="contactForm clearfix">
+                    @using (Html.BeginForm("Index", "Home", FormMethod.Post, htmlAttributes: new { @class = "form clearfix" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="inputBox">
+                            @Html.LabelFor(model => model.Name)
+                            @Html.EditorFor(model => model.Name)
+                            @Html.ValidationMessageFor(model => model.Name, "", new { id = "error" })
+                        </div>
+                        <div class="inputBox">
+                            @Html.LabelFor(model => model.Email)
+                            @Html.EditorFor(model => model.Email)
+                            @Html.ValidationMessageFor(model => model.Email, "", new { id = "error" })
+                        </div>
+                        <div class="inputBox last">
+                            @Html.LabelFor(model => model.Subject)
+                            @Html.EditorFor(model => model.Subject)
+                            @Html.ValidationMessageFor(model => model.Subject, "", new { id = "error" })
+                        </div>
+                        <div class="inputBox msg">
+                            @Html.LabelFor(model => model.Message)
+                            @Html.TextAreaFor(model => model.Message)
+                            @Html.ValidationMessageFor(model => model.Message, "", new { id = "error" })
+                        </div>
+                        <input type="submit" class="submit" value="@LocalizationResource.SendMessage">
+
+                        @Html.ValidationSummary(true, "", new { id = "error" })
+}
+                    @TempData.GetViewMessage(Html)
+                </div>
+                <!--End contact form-->
+                <!--Clearing-->
+                <div class="clearfix"></div>
+                <!--End clearing-->
+            </div>
+            <!--End contact holder-->
+        </div>
+        <!--End contact container-->
+    </div>
+    <!--Holder 960-->
+</section>
+
+@section scripts
+{
+    <script>
+        $(function () {
+            $("#print-cv").click(function () {
+                var w = window.open("@Session.GetCvPathOrDefault(Server)");
+                w.print();
+            });
+        });
+    </script>
+}
