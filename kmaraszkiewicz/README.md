@@ -1,2 +1,0 @@
-# kmaraszkiewicz
-kmaraszkiewicz_site
