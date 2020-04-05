@@ -16,12 +16,7 @@ namespace MySite.Models
 		[Required(ErrorMessageResourceType = typeof(LocalizationResource), ErrorMessageResourceName = "RequiredMessage")]
 		public string Email { get; set; }
 
-		[Display(ResourceType = typeof(LocalizationResource), Name = "Subject")]
-		[MaxLength(100, ErrorMessageResourceType = typeof(LocalizationResource), ErrorMessageResourceName = "MaxLenghtMessage")]
-		[Required(ErrorMessageResourceType = typeof(LocalizationResource), ErrorMessageResourceName = "RequiredMessage")]
-		public string Subject { get; set; }
-
-		[Display(ResourceType = typeof(LocalizationResource), Name = "Message")]
+        [Display(ResourceType = typeof(LocalizationResource), Name = "Message")]
 		[MaxLength(500, ErrorMessageResourceType = typeof(LocalizationResource), ErrorMessageResourceName = "MaxLenghtMessage")]
 		[Required(ErrorMessageResourceType = typeof(LocalizationResource), ErrorMessageResourceName = "RequiredMessage")]
 		public string Message { get; set; }
@@ -36,11 +31,10 @@ namespace MySite.Models
 		/// <param name="email"><see cref="Email"/></param>
 		/// <param name="subject"><see cref="Subject"/></param>
 		/// <param name="message"><see cref="Message"/></param>
-		public EmailModel(string name, string email, string subject, string message)
+		public EmailModel(string name, string email, string message)
 		{
 			Name = name;
 			Email = email;
-			Subject = subject;
 			Message = message;
 		}
 	}

@@ -20,7 +20,7 @@ namespace MySite.Models
                     Host = "smtp.webio.pl"
                 };
 
-                mail.Subject = emailModel.Subject;
+                mail.Subject = "Message from kmaraszkiewicz site";
 				mail.Body =
                     $"Messages from: username => {emailModel.Name}, email => {emailModel.Email} \n content => {emailModel.Message}";
 				client.Send(mail);

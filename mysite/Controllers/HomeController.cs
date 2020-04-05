@@ -1,7 +1,9 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using MySite.Models;
+using MySite.Resorces;
 
 namespace MySite.Controllers
 {
@@ -20,21 +22,27 @@ namespace MySite.Controllers
 		[ValidateAntiForgeryToken]
 		public ActionResult Index(EmailModel emailModel)
 		{
-			//if (ModelState.IsValid)
-			//{
-			//	if (EmailSender.Send(emailModel))
-			//	{
-			//		TempData.SetViewMessage(LocalizationResource.SendEmailWithSuccess);
-			//	}
-			//	else
-			//	{
-			//		TempData.SetViewMessage(LocalizationResource.SendEmailWithError, true);
-			//	}
+			if (ModelState.IsValid)
+			{
+				if (EmailSender.Send(emailModel))
+                {
+                    SetTmpData(LocalizationResource.SendEmailWithSuccess, true);
+                }
+				else
+				{
+                    SetTmpData(LocalizationResource.SendEmailWithError, false);
+                }
 
-			//	return RedirectToAction("Index");
-			//}
+				return RedirectToAction("Index");
+			}
 
 			return View(emailModel);
+		}
+
+        private void SetTmpData(string message, bool isValid)
+        {
+            TempData["Message"] = message;
+            TempData["IValid"] = isValid ? 1 : 0;
 		}
 
 		public ActionResult Index()
@@ -59,11 +67,11 @@ namespace MySite.Controllers
 
 		private byte[] GetCvFileBytes()
 		{
-            var webRoot = _env.WebRootPath;
+            var webRoot = Path.Combine(_env.WebRootPath, "files");
 
-			var cvPath = Path.Combine(webRoot, "test.txt"); ;
+			var cvPath = Path.Combine(webRoot, "cv_en.pdf"); ;
 			if (!System.IO.File.Exists(cvPath))
-				return null;
+				throw new Exception("File not found");
 
 			return System.IO.File.ReadAllBytes(cvPath);
 		}
