@@ -1,15 +1,14 @@
-﻿using kmaraszkiewicz.website.Helper;
+﻿using Microsoft.AspNetCore.Mvc.Filters;
 using System;
-using System.Web.Mvc;
 
-namespace kmaraszkiewicz.website.Filters
+namespace MySite.Filters
 {
 	[AttributeUsage(AttributeTargets.Class)]
 	public class LocalizationAttribute : ActionFilterAttribute
 	{
 		public override void OnActionExecuting(ActionExecutingContext filterContext)
 		{
-			filterContext.HttpContext.Session.ChangeUiCulture();
+			//filterContext.HttpContext.Session.ChangeUiCulture();
 		}
 	}
 }

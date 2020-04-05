@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
-namespace kmaraszkiewicz.website.Controllers
+namespace MySite.Controllers
 {
 	public class BaseController : Controller
 	{
