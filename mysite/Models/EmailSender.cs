@@ -9,14 +9,14 @@ namespace MySite.Models
 		{
 			try
 			{
-				var mail = new MailMessage("mysite@krzysztof-maraszkiewicz.pl", "kmaras209@gmail.com");
+				var mail = new MailMessage("mysite@izabelamaraszkiewiczit.hostingasp.pl", "kmaraszkiewicz86@gmail.com");
                 var client = new SmtpClient
                 {
                     Port = 25,
                     DeliveryMethod = SmtpDeliveryMethod.Network,
                     UseDefaultCredentials = false,
-                    Credentials = new NetworkCredential("mysite@krzysztof-maraszkiewicz.pl",
-                        "2Le;jb8u2TlY"),
+                    Credentials = new NetworkCredential("mysite@izabelamaraszkiewiczit.hostingasp.pl",
+						"mySite123@webio.pl"),
                     Host = "smtp.webio.pl"
                 };
 
