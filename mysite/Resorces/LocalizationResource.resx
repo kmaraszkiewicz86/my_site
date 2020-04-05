@@ -117,103 +117,82 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="CorrectLogin" xml:space="preserve">
-    <value>Logowanie zakończone pomyślnie</value>
+  <data name="AboutMe" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="AllRightsReserved" xml:space="preserve">
+    <value>All Rights Reserved.</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="DontHestitate" xml:space="preserve">
+    <value>Don’t hesitate feel free to get in</value>
+  </data>
+  <data name="DoYouHaveQuestionDesc" xml:space="preserve">
+    <value>Do you have a project, ideas and you want to get started ?</value>
   </data>
   <data name="Email" xml:space="preserve">
-    <value>Adres email</value>
-  </data>
-  <data name="IncorrectLogin" xml:space="preserve">
-    <value>Niepoprawny login lub hasło</value>
-  </data>
-  <data name="IncorrectPhoneFormat" xml:space="preserve">
-    <value>Wprowadzono niepoprawny format telefonu</value>
-  </data>
-  <data name="JobPosition" xml:space="preserve">
-    <value>Pozycja zawodowa</value>
-  </data>
-  <data name="LinkedInLink" xml:space="preserve">
-    <value>Link do linkedin</value>
-  </data>
-  <data name="Login" xml:space="preserve">
-    <value>Zaloguj się</value>
-  </data>
-  <data name="LoginToPanel" xml:space="preserve">
-    <value>Logowanie do panelu</value>
-  </data>
-  <data name="LonDesc" xml:space="preserve">
-    <value>Rozszezony opis</value>
-  </data>
-  <data name="MainTitle" xml:space="preserve">
-    <value>Główny tytuł</value>
-  </data>
-  <data name="MaxLengthErrorMessage" xml:space="preserve">
-    <value>Długośc znaków nie może przkraczać {0} znaków</value>
-  </data>
-  <data name="OperationFailed" xml:space="preserve">
-    <value>Operacja zakończona z błędami</value>
-  </data>
-  <data name="OperationFinishWithSuccess" xml:space="preserve">
-    <value>Operacja zakończona pozytywnie</value>
-  </data>
-  <data name="Password" xml:space="preserve">
-    <value>Hasło</value>
-  </data>
-  <data name="Phone" xml:space="preserve">
-    <value>Numer telefonu</value>
-  </data>
-  <data name="RequiredErrorMessage" xml:space="preserve">
-    <value>Pole {0} nie może być puste</value>
-  </data>
-  <data name="RolesNotExist" xml:space="preserve">
-    <value>Role {0} nie zostały odnalezione w systemie</value>
-  </data>
-  <data name="RoleWasDeleted" xml:space="preserve">
-    <value>Grupa uprawnień o nazwie {0} została usunięta</value>
-  </data>
-  <data name="ShortDesc" xml:space="preserve">
-    <value>Krótki opis</value>
-  </data>
-  <data name="Username" xml:space="preserve">
-    <value>Użytkownik</value>
-  </data>
-  <data name="EmailDisplayName" xml:space="preserve">
     <value>Email</value>
   </data>
-  <data name="UserNotFoundErrorMessage" xml:space="preserve">
-    <value>Użytkownik nie został odnaleziony</value>
+  <data name="EmailAdressMessage" xml:space="preserve">
+    <value>{0} is not valid email format</value>
   </data>
-  <data name="NullModelState" xml:space="preserve">
-    <value>Model danych nie może być pusty</value>
+  <data name="FollowMe" xml:space="preserve">
+    <value>Follow Me On</value>
   </data>
-  <data name="IdDisplayName" xml:space="preserve">
-    <value>Identyfikator</value>
+  <data name="GetInTouchWithMe" xml:space="preserve">
+    <value>touch with me.</value>
   </data>
-  <data name="IncorrectStringLength" xml:space="preserve">
-    <value>Pole {0} musi zawierać ilość znaków w przedziale od {2} do {1}.</value>
+  <data name="Loadin" xml:space="preserve">
+    <value>is loading....</value>
   </data>
-  <data name="RoleNotFoundErrorMessage" xml:space="preserve">
-    <value>Rola nie istnieje</value>
+  <data name="MainPage" xml:space="preserve">
+    <value>Home</value>
   </data>
-  <data name="RoleName" xml:space="preserve">
-    <value>Nazwa grupy</value>
+  <data name="MainTitle" xml:space="preserve">
+    <value>Can I help You ?</value>
   </data>
-  <data name="CompareErrorMessage" xml:space="preserve">
-    <value>{1} oraz {0} nie sa takie same.</value>
+  <data name="MaxLenghtMessage" xml:space="preserve">
+    <value>The field max lenght is  {1}</value>
   </data>
-  <data name="ConfirmPasswordName" xml:space="preserve">
-    <value>Potwierdź hasło</value>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
   </data>
-  <data name="NewPasswordName" xml:space="preserve">
-    <value>Nowe hasło</value>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
   </data>
-  <data name="OldPasswordName" xml:space="preserve">
-    <value>Aktualne hasło</value>
+  <data name="Portfolio" xml:space="preserve">
+    <value>Portfolio</value>
   </data>
-  <data name="EmptyListErrorMessage" xml:space="preserve">
-    <value>Lista nie może być pusta</value>
+  <data name="PrintDownload" xml:space="preserve">
+    <value>Print / Download</value>
   </data>
-  <data name="RolesName" xml:space="preserve">
-    <value>Role użytkownika</value>
+  <data name="RequiredMessage" xml:space="preserve">
+    <value>The {0} is required.</value>
+  </data>
+  <data name="SecondaryTitle" xml:space="preserve">
+    <value>I like develop, fix, create...</value>
+  </data>
+  <data name="SendEmailWithError" xml:space="preserve">
+    <value>Wystpił problem podczas wysyłania wiadomości, proszę spróbować ponownie za moment</value>
+  </data>
+  <data name="SendEmailWithSuccess" xml:space="preserve">
+    <value>Message was send with success</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>Send Message</value>
+  </data>
+  <data name="Skills" xml:space="preserve">
+    <value>skills</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="TouchWithMe" xml:space="preserve">
+    <value>TouchWithMe</value>
+  </data>
+  <data name="WebDesign" xml:space="preserve">
+    <value>Web design</value>
   </data>
 </root>

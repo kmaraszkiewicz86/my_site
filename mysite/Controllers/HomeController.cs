@@ -1,35 +1,38 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.IO;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc;
 using MySite.Models;
 
 namespace MySite.Controllers
 {
-	[Localization]
 	public class HomeController : Controller
 	{
 		private bool ConvertToPDF { get; set; }
 
-		public HomeController()
-		{
-			ConvertToPDF = false;
+        private IWebHostEnvironment _env;
+        public HomeController(IWebHostEnvironment env)
+        {
+            _env = env;
+            ConvertToPDF = false;
 		}
 
 		[HttpPost]
 		[ValidateAntiForgeryToken]
 		public ActionResult Index(EmailModel emailModel)
 		{
-			if (ModelState.IsValid)
-			{
-				if (EmailSender.Send(emailModel))
-				{
-					TempData.SetViewMessage(LocalizationResource.SendEmailWithSuccess);
-				}
-				else
-				{
-					TempData.SetViewMessage(LocalizationResource.SendEmailWithError, true);
-				}
+			//if (ModelState.IsValid)
+			//{
+			//	if (EmailSender.Send(emailModel))
+			//	{
+			//		TempData.SetViewMessage(LocalizationResource.SendEmailWithSuccess);
+			//	}
+			//	else
+			//	{
+			//		TempData.SetViewMessage(LocalizationResource.SendEmailWithError, true);
+			//	}
 
-				return RedirectToAction("Index");
-			}
+			//	return RedirectToAction("Index");
+			//}
 
 			return View(emailModel);
 		}
@@ -56,17 +59,13 @@ namespace MySite.Controllers
 
 		private byte[] GetCvFileBytes()
 		{
-			var cvPath = Server.MapPath(Session.GetCvPathOrDefault(Server, "~"));
+            var webRoot = _env.WebRootPath;
+
+			var cvPath = Path.Combine(webRoot, "test.txt"); ;
 			if (!System.IO.File.Exists(cvPath))
 				return null;
 
 			return System.IO.File.ReadAllBytes(cvPath);
-		}
-
-		public ActionResult SetLang(string cultureString)
-		{
-			Session.SetUICulture(cultureString.GetLocalizationType());
-			return RedirectToAction("Index");
 		}
 	}
 }

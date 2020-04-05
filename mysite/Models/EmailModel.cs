@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using MySite.Resorces;
 
 namespace MySite.Models
 {

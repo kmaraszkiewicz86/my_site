@@ -1,6 +1,4 @@
-﻿@using MySite
-@using MySite.Helper
-
+﻿@using MySite.Resorces
 @model MySite.Models.EmailModel
 
 <div id="teaser" class="clearfix ">
@@ -368,7 +366,7 @@
 
                         @Html.ValidationSummary(true, "", new { id = "error" })
 }
-                    @TempData.GetViewMessage(Html)
+                    @*@TempData.GetViewMessage(Html)*@
                 </div>
                 <!--End contact form-->
                 <!--Clearing-->
@@ -387,8 +385,8 @@
     <script>
         $(function () {
             $("#print-cv").click(function () {
-                var w = window.open("@Session.GetCvPathOrDefault(Server)");
-                w.print();
+                @*var w = window.open("@Session.GetCvPathOrDefault(Server)");
+                w.print();*@
             });
         });
     </script>
