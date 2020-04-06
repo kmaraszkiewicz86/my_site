@@ -243,3 +243,8 @@ ModelManifest.xml
 
 # FAKE - F# Make
 .fake/
+.idea/
+mysite/wwwroot/.DS_Store
+mysite/wwwroot/files/.DS_Store
+mysite/.DS_Store
+.DS_Store
