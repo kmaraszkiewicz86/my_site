@@ -28,7 +28,7 @@
               "content/css/normalize.css",
               "content/css/animate.css",
               "content/css/transition-animations.css",
-              "content/css/jquery.mCustomScrollbar.min.css",
+              "node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css",
               "content/css/owl.carousel.css",
               "content/css/magnific-popup.css",
               "content/css/main.css",
@@ -45,7 +45,7 @@
               "content/js/masonry.pkgd.min.js",
               "content/js/owl.carousel.min.js",
               "content/js/jquery.magnific-popup.min.js",
-              "content/js/jquery.mCustomScrollbar.concat.min.js",
+              "node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js",
               "content/js/tilt.jquery.min.js",
               "content/js/jquery.hoverdir.js",
               "content/js/main.js"
