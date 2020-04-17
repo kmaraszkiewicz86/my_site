@@ -24,31 +24,10 @@
               "src/assets"
             ],
             "styles": [
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
-              "content/css/normalize.css",
-              "content/css/animate.css",
-              "content/css/transition-animations.css",
-              "node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css",
-              "content/css/owl.carousel.css",
-              "content/css/magnific-popup.css",
-              "content/css/main.css",
               "src/styles.css"
             ],
+
             "scripts": [
-              "node_modules/jquery/dist/jquery.min.js",
-              "content/js/modernizr.custom.js",
-              "node_modules/bootstrap/dist/js/bootstrap.min.js",
-              "content/js/pages-switcher.js",
-              "content/js/imagesloaded.pkgd.min.js",
-              "content/js/validator.js",
-              "content/js/jquery.shuffle.min.js",
-              "content/js/masonry.pkgd.min.js",
-              "content/js/owl.carousel.min.js",
-              "content/js/jquery.magnific-popup.min.js",
-              "node_modules/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js",
-              "content/js/tilt.jquery.min.js",
-              "content/js/jquery.hoverdir.js",
-              "content/js/main.js"
             ]
           },
           "configurations": {
@@ -111,19 +90,9 @@
               "src/assets"
             ],
             "styles": [
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
-              "content/css/normalize.css",
-              "content/css/animate.css",
-              "content/css/transition-animations.css",
-              "content/css/jquery.mCustomScrollbar.min.css",
-              "content/css/owl.carousel.css",
-              "content/css/magnific-popup.css",
-              "content/css/main.css",
               "src/styles.css"
             ],
             "scripts": [
-              "node_modules/jquery/dist/jquery.min.js",
-              "node_modules/bootstrap/dist/js/bootstrap.min.js"
             ]
           }
         },
