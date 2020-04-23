@@ -1279,77 +1279,27 @@ ul.social-links li:last-child a {
   margin: 0 0 5px;
 }
 
+.hr-container {
+  border: 1px solid #fd9129;
+  margin-bottom: 12px;
+  height: 2px;
+}
+
 .skill-container {
-  background-color: transparent;
-  border: 1px solid #555;
+  border: 1px solid #fd9129;
   -webkit-box-sizing: border-box;
   -moz-box-sizing: border-box;
   box-sizing: border-box;
-  height: 12px;
-  margin-bottom: 12px;
+  height: 2px;
+  margin-bottom: 2px;
   width: 100%;
 }
 
 .skill-percentage {
   background-color: #fd9129;
   border: 1px solid #fff;
-  height: 10px;
   padding: 0;
 }
-/* Animate skills on subpage load */
-.pt-page .skill-percentage {
-  -webkit-transition: all 2s ease-in-out;
-  -moz-transition: all 2s ease-in-out;
-  -o-transition: all 2s ease-in-out;
-  -ms-transition: all 2s ease-in-out;
-  transition: all 2s ease-in-out;
-}
-.js .pt-page:not(.pt-page-current) .skill-percentage {
-  width: 0;
-}
-
-/*Skill 1*/
-.skill-percentage.skill-1 {
-  width: 10%;
-}
-/*Skill 2*/
-.skill-percentage.skill-2 {
-  width: 20%;
-}
-/*Skill 3*/
-.skill-percentage.skill-3 {
-  width: 30%;
-}
-/*Skill 4*/
-.skill-percentage.skill-4 {
-  width: 40%;
-}
-/*Skill 5*/
-.skill-percentage.skill-5 {
-  width: 50%;
-}
-/*Skill 6*/
-.skill-percentage.skill-6 {
-  width: 60%;
-}
-/*Skill 7*/
-.skill-percentage.skill-7 {
-  width: 70%;
-}
-/*Skill 8*/
-.skill-percentage.skill-8 {
-  width: 80%;
-}
-
-.skill-percentage.skill-9 {
-    width: 90%;
-}
-
-.skill-percentage.skill-10 {
-    width: 100%;
-}
-/* Skills */
-
 
 /* =======================================
 7.4. Portfolio subpage

@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Resume } from 'src/app/models/resume';
+import { ResumeService } from 'src/app/services/resume/resume.service';
 
 @Component({
   selector: 'app-resume',
@@ -7,9 +9,12 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ResumeComponent implements OnInit {
 
-  constructor() { }
+  resumeData: Resume;
+
+  constructor(private service: ResumeService) { }
 
   ngOnInit(): void {
+    this.resumeData = this.service.getAll();
   }
 
 }
