@@ -32,10 +32,13 @@ export class ResumeService {
         companyName: 'Cryptomage',
         position: 'C# programmer',
         descriptionLines: [
+          'Create application for communication with automatic vehicles to transport materials on factory',
+          'Crate wpf, wcf and ASP.NET application for manage flow for this feature',
+          'Using Oracle Database to create packages that contains procedures or functions for ssving and retriving data from db',
           'Create Web API RESTful services using MSSql Database',
           'Create automation projects for testing web api, Azure Data Warehouse, Service Fabric projects'
         ],
-        usedSkills: 'C#, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Selenium, xUnit, MSTest, Moq'
+        usedSkills: 'C#, WPF, WCF, ASP.NET MVC, ASP.NET Core, Oracle, Sql Server, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Selenium, xUnit, MSTest, Moq'
       } as Expirience,{
         startDate: new Date(2013, 3, 0, 0, 0, 0, 0),
         endDate: new Date(2017, 7, 0, 0, 0, 0, 0),
@@ -83,11 +86,15 @@ export class ResumeService {
       } as Expirience],
       skills: [
         '.NET, .NET Core (C#)',
-        'IOS Development / Swift',
+        'IOS Development / Swift UIKit',
         'ASP.NET Core',
-        'ASP.NET MVC 5',
+        'ASP.NET MVC 5',,
+        'CocoaPods',
+        'Windows Presentation Foundation',
+        'WCF',
         'Windows Forms',
         'SQL Server / TSQL',
+        'Oracle / PLSQL',
         'Entity Framework',
         'nHibernate',
         'Angular',
@@ -101,7 +108,9 @@ export class ResumeService {
         'Visual Studio',
         'Rider / Resharper',
         'Windows',
-        'MacOs / Unix systems'
+        'MacOs / Unix systems',
+        'Docker',
+        'Contniuous Integration'
       ]
     }
   }
