@@ -1,0 +1,85 @@
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using MySiteWebApi.Core;
+using MySiteWebApi.Models;
+using MySiteWebApi.Services.Implementations;
+using MySiteWebApi.Services.Interfaces;
+
+namespace MySiteWebApi
+{
+    public class Startup
+    {
+        private IConfiguration Configuration { get; }
+
+        private IWebHostEnvironment _environment;
+        
+        public Startup(IConfiguration configuration, IWebHostEnvironment env)
+        {
+            Configuration = configuration;
+            _environment = env;
+        }
+        
+        // This method gets called by the runtime. Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+
+            services.AddCors(options =>
+            {
+                options.AddPolicy("localhost", builder =>
+                {
+                    builder.WithOrigins("http://localhost:4200", 
+                            "http://kmaraszkiewicz86.pl")
+                        .AllowAnyHeader()
+                        .AllowAnyMethod()
+                        .AllowCredentials();
+                });
+            });
+        
+            services.AddAntiforgery(options =>
+            {
+                options.HeaderName = "X-XSRF-TOKEN";
+            });
+
+            services.AddDbContext<AppDbContext>(options =>
+            {
+                options.UseSqlServer(Configuration
+                    .GetSection("StringConnections")["Production"]);
+            });
+
+            services.Configure<EmailSettings>(Configuration.GetSection(nameof(EmailSettings)));
+            
+            services.AddScoped<IPersonalDataService, PersonalDataService>();
+            services.AddScoped<IStringCharactersRemover, JsInjectionStringCharacterRemover>();
+            services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IResumeService, ResumeService>();
+
+            services.AddMvc();
+            services.AddControllers();
+        }
+
+        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        {
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+                app.UseStatusCodePages();
+            }
+
+            app.UseRouting();
+
+            app.UseCors();
+            
+            app.UseAuthorization();
+
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapControllers();
+            });
+        }
+    }
+}
