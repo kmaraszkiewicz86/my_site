@@ -31,8 +31,7 @@ namespace MySiteWebApi
             {
                 options.AddPolicy("localhost", builder =>
                 {
-                    builder.WithOrigins("http://localhost:4200")
-                            //"http://kmaraszkiewicz86.pl")
+                    builder.WithOrigins("http://localhost:4200", "http://kmaraszkiewicz86.pl")
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials();

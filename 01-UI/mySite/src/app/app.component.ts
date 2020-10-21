@@ -1,5 +1,4 @@
-import {Component, OnInit } from '@angular/core';
-import {AntiForgeryTokenService} from "./services/anti-forgery-token/anti-forgery-token.service";
+import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-root',

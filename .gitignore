@@ -48,3 +48,4 @@ node_modules
 .vs
 bin
 obj
+/01-UI/mySite/debug.log

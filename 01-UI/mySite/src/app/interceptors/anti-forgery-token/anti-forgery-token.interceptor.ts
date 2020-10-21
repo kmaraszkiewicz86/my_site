@@ -16,10 +16,15 @@ export class AntiForgeryTokenInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     let requestToken = this.tokenExtractor.getToken();
 
-    let headers = req.headers.set("X-XSRF-TOKEN", requestToken);
+    if (requestToken) {
 
-    return next.handle(req.clone({
-      headers: headers
-    }));
+      let headers = req.headers.set("X-XSRF-TOKEN", requestToken);
+
+      req.clone({
+        headers: headers
+      });
+    }
+
+    return next.handle(req);
   }
 }
