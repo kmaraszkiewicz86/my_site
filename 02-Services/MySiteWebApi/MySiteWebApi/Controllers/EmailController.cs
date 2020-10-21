@@ -4,6 +4,7 @@ using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Controllers
 {
+    [EnableCors("localhost")]
     [Route("api/Email")]
     public class EmailController : BaseApiController
     {

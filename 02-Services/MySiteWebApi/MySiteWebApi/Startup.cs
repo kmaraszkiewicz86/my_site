@@ -31,7 +31,8 @@ namespace MySiteWebApi
             {
                 options.AddPolicy("localhost", builder =>
                 {
-                    builder.WithOrigins("http://localhost:4200", 
+                    builder.WithOrigins("http://localhost:4200",
+                            "http://localhost:5000",
                             "http://kmaraszkiewicz86.pl")
                         .AllowAnyHeader()
                         .AllowAnyMethod()
@@ -47,7 +48,7 @@ namespace MySiteWebApi
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["Production"]);
+                    .GetSection("StringConnections")["kmaraszkiewicz86windows"]);
             });
 
             services.Configure<EmailSettings>(Configuration.GetSection(nameof(EmailSettings)));
