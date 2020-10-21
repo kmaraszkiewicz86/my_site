@@ -1,10 +1,8 @@
-using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Controllers
 {
-    [EnableCors("localhost")]
     [Route("api/PersonalData")]
     [ApiController]
     public class PersonalDataController : BaseApiController
