@@ -49,3 +49,4 @@ node_modules
 bin
 obj
 /01-UI/mySite/debug.log
+MySiteWebApi.csproj
