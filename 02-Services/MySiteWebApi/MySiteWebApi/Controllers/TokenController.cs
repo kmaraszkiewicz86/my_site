@@ -1,59 +1,34 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
-using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using Microsoft.IdentityModel.Tokens;
+using MySiteWebApi.Extensions;
 using MySiteWebApi.Models;
+using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class TokenController : ControllerBase
+    public class TokenController : BaseApiController
     {
-        public IConfiguration _configuration;
+        public readonly ITokenService _tokenService;
 
-        public TokenController(IConfiguration config)
+        public TokenController(ITokenService tokenService)
         {
-            _configuration = config;
+            _tokenService = tokenService;
         }
 
         [HttpPost]
-        public async Task<IActionResult> Post(UserCredentials userData)
+        public async Task<IActionResult> CreateTokenAsync(UserCredentials userCredentials)
         {
-            UserModel user = GetUser(userData.Username, userData.Password);
-
-            if (user != null)
+            return await OnWorkAsync(async () =>
             {
-                //create claims details based on the user information
-                var claims = new[] {
-                    new Claim(JwtRegisteredClaimNames.Sub, _configuration["Jwt:Subject"]),
-                    new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-                    new Claim(JwtRegisteredClaimNames.Iat, DateTime.UtcNow.ToString()),
-                    new Claim("Id", user.Id)
-                   };
+                ModelState.ThrowWhenIsNotValid();
 
-                var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
-
-                var signIn = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-                var token = new JwtSecurityToken(_configuration["Jwt:Issuer"], 
-                    _configuration["Jwt:Audience"], 
-                    claims, 
-                    expires: DateTime.UtcNow.AddDays(1), 
-                    signingCredentials: signIn);
-
-                return Ok(new JwtSecurityTokenHandler().WriteToken(token));
-            }
-            else
-            {
-                return BadRequest("Invalid credentials");
-            }
+                return Ok(new
+                {
+                    Token = await _tokenService.CreateTokenAsync(userCredentials)
+                }); ;
+            });
         }
 
         private UserModel GetUser(string email, string password)

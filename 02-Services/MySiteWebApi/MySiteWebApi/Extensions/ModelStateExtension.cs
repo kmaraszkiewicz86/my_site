@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using MySiteWebApi.Exceptions;
 
 namespace MySiteWebApi.Extensions
 {
@@ -18,6 +19,21 @@ namespace MySiteWebApi.Extensions
             }
 
             return errorStringBuilder.ToString();
+        }
+
+        public static void ThrowWhenIsNotValid(this ModelStateDictionary modelState)
+        {
+            if (!modelState.IsValid)
+            {
+                string errorMessage = modelState.GetModelErrorMessages();
+
+                if (!string.IsNullOrWhiteSpace(errorMessage))
+                {
+                    throw new BadRequestException(errorMessage);
+                }
+
+                throw new BadRequestException("Invalid body message");
+            }
         }
     }
 }

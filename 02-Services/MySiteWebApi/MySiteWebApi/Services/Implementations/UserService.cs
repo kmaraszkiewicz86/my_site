@@ -36,5 +36,10 @@ namespace MySiteWebApi.Services.Implementations
                 throw new BadRequestException(string.Join(", ", identityResult.Errors.Select(error => error.Description)));
             }
         }
+
+        public async Task<IdentityUser> FindUserAsync(UserCredentials userCredentials)
+        {
+            return await _userManager.FindByNameAsync(userCredentials.Username);
+        }
     }
 }

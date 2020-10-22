@@ -33,7 +33,7 @@ namespace MySiteWebApi
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["iMacIzabelaMaraszkiewiczIt"]);
+                    .GetSection("StringConnections")["Production"]);
             });
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>
@@ -84,6 +84,8 @@ namespace MySiteWebApi
             services.Configure<EmailSettings>(Configuration.GetSection(nameof(EmailSettings)));
 
             services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
+            services.AddScoped<ITokenService, TokenService>();
             services.AddScoped<IPersonalDataService, PersonalDataService>();
             services.AddScoped<IStringCharactersRemover, JsInjectionStringCharacterRemover>();
             services.AddScoped<IEmailService, EmailService>();

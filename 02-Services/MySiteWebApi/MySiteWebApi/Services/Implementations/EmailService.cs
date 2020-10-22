@@ -41,7 +41,7 @@ namespace MySiteWebApi.Services.Implementations
                     $"\n content => {_charactersRemover.RemoveNotSupportedCharacters(model.Message)}";
                 client.Send(mail);
             }
-            catch (Exception err)
+            catch
             {
                 throw new Exception("Email did not send! Please, try again later.");
             }  
