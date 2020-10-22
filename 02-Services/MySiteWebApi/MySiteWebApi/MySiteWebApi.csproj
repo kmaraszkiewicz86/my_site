@@ -20,6 +20,8 @@
     <Folder Include="Models\Converters\ResumeModels\" />
     <Folder Include="Models\Converters\PersonalDataModels\" />
     <Folder Include="Models\PersonalDataModels\ResponseModels\" />
+    <Folder Include="Exceptions\" />
+    <Folder Include="Extensions\" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="3.1.9" />

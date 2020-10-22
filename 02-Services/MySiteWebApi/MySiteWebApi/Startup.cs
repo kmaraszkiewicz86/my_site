@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,6 +30,24 @@ namespace MySiteWebApi
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+            services.AddDbContext<AppDbContext>(options =>
+            {
+                options.UseSqlServer(Configuration
+                    .GetSection("StringConnections")["iMacIzabelaMaraszkiewiczIt"]);
+            });
+
+            services.AddIdentity<IdentityUser, IdentityRole>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.Password.RequiredLength = 3;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequireLowercase = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequireDigit = false;
+
+            })
+            .AddEntityFrameworkStores<AppDbContext>();
+
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {
@@ -60,14 +79,11 @@ namespace MySiteWebApi
                 options.HeaderName = "X-XSRF-TOKEN";
             });
 
-            services.AddDbContext<AppDbContext>(options =>
-            {
-                options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["iMacIzabelaMaraszkiewiczIt"]);
-            });
+            
 
             services.Configure<EmailSettings>(Configuration.GetSection(nameof(EmailSettings)));
-            
+
+            services.AddScoped<IUserService, UserService>();
             services.AddScoped<IPersonalDataService, PersonalDataService>();
             services.AddScoped<IStringCharactersRemover, JsInjectionStringCharacterRemover>();
             services.AddScoped<IEmailService, EmailService>();
