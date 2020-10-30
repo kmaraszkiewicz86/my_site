@@ -6,20 +6,11 @@
 
 
   <ItemGroup>
-    <Folder Include="Models\ResumeModels\" />
-    <Folder Include="Models\ResumeModels\Entities\" />
-    <Folder Include="Models\PersonalDataModels\" />
-    <Folder Include="Models\PersonalDataModels\Entities\" />
     <Folder Include="Core\" />
     <Folder Include="Helpers\" />
-    <Folder Include="Models\ResumeModels\ResponseModels\" />
-    <Folder Include="Models\Converters\" />
     <Folder Include="Services\" />
     <Folder Include="Services\Interfaces\" />
     <Folder Include="Services\Implementations\" />
-    <Folder Include="Models\Converters\ResumeModels\" />
-    <Folder Include="Models\Converters\PersonalDataModels\" />
-    <Folder Include="Models\PersonalDataModels\ResponseModels\" />
     <Folder Include="Exceptions\" />
     <Folder Include="Extensions\" />
   </ItemGroup>
@@ -34,5 +25,8 @@
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.4" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="3.1.9" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.8.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\03-Shared\MySiteShared\MySiteShared.csproj" />
   </ItemGroup>
 </Project>

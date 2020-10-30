@@ -1,8 +1,8 @@
 ﻿using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
+using MySiteShared.Models;
 using MySiteWebApi.Exceptions;
-using MySiteWebApi.Models;
 using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Services.Implementations

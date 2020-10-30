@@ -2,8 +2,8 @@ using System;
 using System.Net;
 using System.Net.Mail;
 using Microsoft.Extensions.Options;
-using MySiteWebApi.Models;
-using MySiteWebApi.Models.Email.Request;
+using MySiteShared.Models;
+using MySiteShared.Models.Email.Request;
 using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Services.Implementations

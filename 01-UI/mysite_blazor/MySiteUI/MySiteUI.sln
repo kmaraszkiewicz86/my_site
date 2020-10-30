@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30621.155
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MySiteUI", "MySiteUI\MySiteUI.csproj", "{5CF275F5-260C-4955-9A87-741C2AFA91F8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MySiteShared", "..\..\..\03-Shared\MySiteShared\MySiteShared.csproj", "{FE23BBE2-FFBF-45EF-8177-DD5C8E07EE49}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5CF275F5-260C-4955-9A87-741C2AFA91F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CF275F5-260C-4955-9A87-741C2AFA91F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CF275F5-260C-4955-9A87-741C2AFA91F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CF275F5-260C-4955-9A87-741C2AFA91F8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FE23BBE2-FFBF-45EF-8177-DD5C8E07EE49}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE23BBE2-FFBF-45EF-8177-DD5C8E07EE49}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE23BBE2-FFBF-45EF-8177-DD5C8E07EE49}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FE23BBE2-FFBF-45EF-8177-DD5C8E07EE49}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D4AED7B8-20F5-4588-9B2F-52B953EA255A}
+	EndGlobalSection
+EndGlobal

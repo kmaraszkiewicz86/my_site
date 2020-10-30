@@ -1,9 +1,8 @@
 using System.Collections.Generic;
-using System.Linq;
 using Microsoft.EntityFrameworkCore;
+using MySiteShared.Models.Converters.ResumeModels;
+using MySiteShared.Models.ResumeModels.ResponseModels;
 using MySiteWebApi.Core;
-using MySiteWebApi.Models.Converters.ResumeModels;
-using MySiteWebApi.Models.ResumeModels.ResponseModels;
 using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Services.Implementations

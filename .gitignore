@@ -50,3 +50,4 @@ bin
 obj
 /01-UI/mySite/debug.log
 MySiteWebApi.csproj
+/02-Services/MySiteWebApi/MySiteWebApi/MySiteWebApi.csproj.user

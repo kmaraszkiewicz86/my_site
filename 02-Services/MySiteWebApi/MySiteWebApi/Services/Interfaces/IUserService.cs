@@ -1,6 +1,6 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
-using MySiteWebApi.Models;
+using MySiteShared.Models;
 
 namespace MySiteWebApi.Services.Interfaces
 {

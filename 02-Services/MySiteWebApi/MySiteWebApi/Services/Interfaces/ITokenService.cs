@@ -1,5 +1,5 @@
 ﻿using System.Threading.Tasks;
-using MySiteWebApi.Models;
+using MySiteShared.Models;
 
 namespace MySiteWebApi.Services.Interfaces
 {

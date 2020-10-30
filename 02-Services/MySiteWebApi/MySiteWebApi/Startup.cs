@@ -1,3 +1,4 @@
+using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -7,11 +8,10 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
+using MySiteShared.Models;
 using MySiteWebApi.Core;
-using MySiteWebApi.Models;
 using MySiteWebApi.Services.Implementations;
 using MySiteWebApi.Services.Interfaces;
-using System.Text;
 
 namespace MySiteWebApi
 {
@@ -33,7 +33,7 @@ namespace MySiteWebApi
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["Production"]);
+                    .GetSection("StringConnections")["PLMFUL90017"]);
             });
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>
