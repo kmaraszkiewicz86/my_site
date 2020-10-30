@@ -1,25 +1,22 @@
 using System;
-using System.Net.Http;
-using System.Collections.Generic;
 using System.Threading.Tasks;
-using System.Text;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
+using MySiteUI.Services.Implementations;
 
 namespace MySiteUI
 {
     public class Program
     {
-        private readonly string baseUrl = "http://localhost:5000/";
+        private static string _baseUrl = "http://localhost:5000/";
 
         public static async Task Main(string[] args)
         {
             var builder = WebAssemblyHostBuilder.CreateDefault(args);
             builder.RootComponents.Add<App>("app");
 
-            builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
+            builder.Services.AddHttpClient<IPersonalDataService, PersonalDataService>(client =>
+                client.BaseAddress = new Uri(_baseUrl));
 
             await builder.Build().RunAsync();
         }
