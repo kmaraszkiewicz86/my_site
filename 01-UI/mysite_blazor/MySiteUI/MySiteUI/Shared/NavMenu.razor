@@ -28,16 +28,24 @@
 <!-- Main menu -->
 <ul id="nav" class="site-main-menu">
     <li>
-        <a class="pt-trigger" href="#home" data-animation="21"><i class="menu-icon pe-7s-icon pe-7s-home"></i>Home</a><!-- href value = data-id without # of .pt-page. -->
+        <NavLink href="" class="pt-trigger" data-animation="21" Match="NavLinkMatch.All">
+            <i class="menu-icon pe-7s-icon pe-7s-home"></i>Home
+        </NavLink>
     </li>
     <li>
-        <a class="pt-trigger" href="#about_me" data-animation="17"><i class="menu-icon pe-7s-icon pe-7s-user"></i>About me</a>
+        <NavLink href="aboutMe" class="pt-trigger" data-animation="17">
+            <i class="menu-icon pe-7s-icon pe-7s-user"></i>About me
+        </NavLink>
     </li>
     <li>
-        <a class="pt-trigger" href="#resume" data-animation="18"><i class="menu-icon pe-7s-icon pe-7s-id"></i>Resume</a>
+        <NavLink href="resume" class="pt-trigger" data-animation="18">
+            <i class="menu-icon pe-7s-icon pe-7s-id"></i>Resume
+        </NavLink>
     </li>
     <li>
-        <a class="pt-trigger" href="#contact" data-animation="20"><i class="menu-icon pe-7s-icon pe-7s-mail"></i>Contact</a>
+        <NavLink href="contact" class="pt-trigger" data-animation="20">
+            <i class="menu-icon pe-7s-icon pe-7s-mail"></i>Contact
+        </NavLink>
     </li>
 </ul>
 <!-- /Main menu -->

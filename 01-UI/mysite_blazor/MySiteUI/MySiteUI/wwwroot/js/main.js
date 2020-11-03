@@ -101,8 +101,12 @@
     // /Custom scroll
 
     //On Window load & Resize
-    $(window)
-        .on('load', function() { //Load
+    $("#page")
+        .on('load', function () {
+
+            alert("test");
+
+            //Load
             // Animation on Page Loading
             $(".preloader").fadeOut("slow");
 

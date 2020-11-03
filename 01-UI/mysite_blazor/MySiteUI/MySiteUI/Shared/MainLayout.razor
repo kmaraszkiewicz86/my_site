@@ -1,12 +1,4 @@
 ﻿@inherits LayoutComponentBase
-<!-- Loading animation -->
-<div class="preloader">
-    <div class="preloader-animation">
-        <div class="dot1"></div>
-        <div class="dot2"></div>
-    </div>
-</div>
-<!-- /Loading animation -->
 
 <div id="page" class="page template-style-dark">
     <!-- Header -->
@@ -54,9 +46,14 @@
 
                 @Body
 
+                <div id="page-ajax-loaded" class="page-ajax-loaded animated rotateInDownRight"></div>
             </div>
         </div>
         <!-- /Page changer wrapper -->
     </div>
     <!-- /Main Content -->
 </div>
+
+@code {
+
+}
