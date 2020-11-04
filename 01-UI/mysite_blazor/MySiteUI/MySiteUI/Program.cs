@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using MySiteUI.Models.Enums;
+using MySiteUI.Services.Caches;
 using MySiteUI.Services.Implementations;
 
 namespace MySiteUI
@@ -17,6 +20,8 @@ namespace MySiteUI
 
             builder.Services.AddHttpClient<IPersonalDataService, PersonalDataService>(client =>
                 client.BaseAddress = new Uri(_baseUrl));
+
+            builder.Services.AddScoped<INavigationCssForLinkCache, NavigationCssForLinkCache>();
 
             await builder.Build().RunAsync();
         }
