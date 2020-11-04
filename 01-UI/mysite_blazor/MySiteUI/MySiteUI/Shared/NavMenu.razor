@@ -1,62 +1,26 @@
-﻿@*<div class="top-row pl-4 navbar navbar-dark">
-    <a class="navbar-brand" href="">MySiteUI</a>
-    <button class="navbar-toggler" @onclick="ToggleNavMenu">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-</div>
-
-<div class="@NavMenuCssClass" @onclick="ToggleNavMenu">
-    <ul class="nav flex-column">
-        <li class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="oi oi-home" aria-hidden="true"></span> Home
-            </NavLink>
-        </li>
-        <li class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="oi oi-plus" aria-hidden="true"></span> Counter
-            </NavLink>
-        </li>
-        <li class="nav-item px-3">
-            <NavLink class="nav-link" href="fetchdata">
-                <span class="oi oi-list-rich" aria-hidden="true"></span> Fetch data
-            </NavLink>
-        </li>
-    </ul>
-</div>*@
+﻿@inherits NavMenuComponent
 
 <!-- Main menu -->
 <ul id="nav" class="site-main-menu">
-    <li>
-        <NavLink href="" class="pt-trigger" data-animation="21" Match="NavLinkMatch.All">
+    <li class="@LinksCssClasses[LinkName.Home]">
+        <NavLink @onclick="@(() => ClickTest(LinkName.Home))" href="" class="pt-trigger" data-animation="21" Match="NavLinkMatch.All">
             <i class="menu-icon pe-7s-icon pe-7s-home"></i>Home
         </NavLink>
     </li>
-    <li>
-        <NavLink href="aboutMe" class="pt-trigger" data-animation="17">
+    <li class="@LinksCssClasses[LinkName.AboutMe]">
+        <NavLink @onclick="@(() => ClickTest(LinkName.AboutMe))" href="aboutMe" class="pt-trigger" data-animation="17">
             <i class="menu-icon pe-7s-icon pe-7s-user"></i>About me
         </NavLink>
     </li>
-    <li>
-        <NavLink href="resume" class="pt-trigger" data-animation="18">
+    <li class="@LinksCssClasses[LinkName.Resume]">
+        <NavLink @onclick="@(() => ClickTest(LinkName.Resume))" href="resume" class="pt-trigger" data-animation="18">
             <i class="menu-icon pe-7s-icon pe-7s-id"></i>Resume
         </NavLink>
     </li>
-    <li>
-        <NavLink href="contact" class="pt-trigger" data-animation="20">
+    <li class="@LinksCssClasses[LinkName.Contact]">
+        <NavLink @onclick="@(() => ClickTest(LinkName.Contact))" href="contact" class="pt-trigger" data-animation="20">
             <i class="menu-icon pe-7s-icon pe-7s-mail"></i>Contact
         </NavLink>
     </li>
 </ul>
 <!-- /Main menu -->
-
-@code {
-    private bool collapseNavMenu = true;
-
-    private string NavMenuCssClass => collapseNavMenu ? "collapse" : null;
-
-    private void ToggleNavMenu()
-    {
-        collapseNavMenu = !collapseNavMenu;
-    }
-}
