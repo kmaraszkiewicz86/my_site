@@ -7,14 +7,22 @@ namespace MySiteUI.Components
     public class NavMenuComponent : ComponentBase
     {
         [Inject]
-        public NavigationManager NavigationManager { get; set; }
+        public INavigationCssForLinkBridge NavigationCssForLinkCache { get; set; }
 
-        [Inject]
-        public INavigationCssForLinkCache NavigationCssForLinkCache { get; set; }
+        protected override void OnInitialized()
+        {
+            NavigationCssForLinkCache.SetUpActiveLinkNameBasedOnUrl();
+        }
+
+        public void ClickOnLink(LinkName linkName)
+        {
+            NavigationCssForLinkCache.CurrentLinkName = linkName;
+            StateHasChanged();
+        }
 
         public string GetCssValueForLink(LinkName linkName)
         {
-            return NavigationCssForLinkCache.GetCssForLink(linkName);
+            return NavigationCssForLinkCache.GetCssActiveClassOrDefaultForLink(linkName);
         }
     }
 }

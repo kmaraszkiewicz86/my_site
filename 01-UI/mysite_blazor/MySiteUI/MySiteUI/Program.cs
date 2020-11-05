@@ -21,7 +21,7 @@ namespace MySiteUI
             builder.Services.AddHttpClient<IPersonalDataService, PersonalDataService>(client =>
                 client.BaseAddress = new Uri(_baseUrl));
 
-            builder.Services.AddScoped<INavigationCssForLinkCache, NavigationCssForLinkCache>();
+            builder.Services.AddScoped<INavigationCssForLinkBridge, NavigationCssForLinkBridge>();
 
             await builder.Build().RunAsync();
         }
