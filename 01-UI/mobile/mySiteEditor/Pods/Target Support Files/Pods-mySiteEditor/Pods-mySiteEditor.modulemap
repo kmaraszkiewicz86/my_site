@@ -1,0 +1,6 @@
+module Pods_mySiteEditor {
+  umbrella header "Pods-mySiteEditor-umbrella.h"
+
+  export *
+  module * { export * }
+}

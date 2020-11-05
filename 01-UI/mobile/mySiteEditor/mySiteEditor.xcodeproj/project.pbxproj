@@ -15,6 +15,8 @@
 		682FC76D2549FD3400E36519 /* mySiteEditorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682FC76C2549FD3400E36519 /* mySiteEditorUITests.swift */; };
 		682FC77F254A001C00E36519 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682FC77E254A001C00E36519 /* LoginViewModel.swift */; };
 		682FC792254A1D9000E36519 /* DefaultTextFieldStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682FC791254A1D9000E36519 /* DefaultTextFieldStyle.swift */; };
+		684B620C25548430002ED160 /* TokenService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684B620B25548430002ED160 /* TokenService.swift */; };
+		7001ED51B628F82A26EC81B5 /* libPods-mySiteEditor.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 097C446181C6515AABD1AB6B /* libPods-mySiteEditor.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,6 +37,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		097C446181C6515AABD1AB6B /* libPods-mySiteEditor.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-mySiteEditor.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3323BEEC2169DE17B38A03A8 /* Pods-mySiteEditor.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-mySiteEditor.release.xcconfig"; path = "Target Support Files/Pods-mySiteEditor/Pods-mySiteEditor.release.xcconfig"; sourceTree = "<group>"; };
 		682FC74C2549FD3300E36519 /* mySiteEditor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = mySiteEditor.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		682FC74F2549FD3300E36519 /* mySiteEditorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mySiteEditorApp.swift; sourceTree = "<group>"; };
 		682FC7512549FD3300E36519 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -49,6 +53,8 @@
 		682FC76E2549FD3400E36519 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		682FC77E254A001C00E36519 /* LoginViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
 		682FC791254A1D9000E36519 /* DefaultTextFieldStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultTextFieldStyle.swift; sourceTree = "<group>"; };
+		684B620B25548430002ED160 /* TokenService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokenService.swift; sourceTree = "<group>"; };
+		9D29F3A06CFA68756FCC9099 /* Pods-mySiteEditor.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-mySiteEditor.debug.xcconfig"; path = "Target Support Files/Pods-mySiteEditor/Pods-mySiteEditor.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,6 +62,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7001ED51B628F82A26EC81B5 /* libPods-mySiteEditor.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -83,6 +90,8 @@
 				682FC7602549FD3400E36519 /* mySiteEditorTests */,
 				682FC76B2549FD3400E36519 /* mySiteEditorUITests */,
 				682FC74D2549FD3300E36519 /* Products */,
+				E3E495B575A090A037802EDB /* Pods */,
+				EB409A9F0D9EE675018A7B15 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -99,6 +108,7 @@
 		682FC74E2549FD3300E36519 /* mySiteEditor */ = {
 			isa = PBXGroup;
 			children = (
+				684B62072554836A002ED160 /* Services */,
 				682FC790254A1D5C00E36519 /* Styles */,
 				682FC77D2549FFFB00E36519 /* ViewModels */,
 				682FC74F2549FD3300E36519 /* mySiteEditorApp.swift */,
@@ -152,6 +162,31 @@
 			path = Styles;
 			sourceTree = "<group>";
 		};
+		684B62072554836A002ED160 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				684B620B25548430002ED160 /* TokenService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		E3E495B575A090A037802EDB /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				9D29F3A06CFA68756FCC9099 /* Pods-mySiteEditor.debug.xcconfig */,
+				3323BEEC2169DE17B38A03A8 /* Pods-mySiteEditor.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		EB409A9F0D9EE675018A7B15 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				097C446181C6515AABD1AB6B /* libPods-mySiteEditor.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -159,6 +194,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 682FC7712549FD3400E36519 /* Build configuration list for PBXNativeTarget "mySiteEditor" */;
 			buildPhases = (
+				AB400B3B9D4F8A7E8145D05D /* [CP] Check Pods Manifest.lock */,
 				682FC7482549FD3300E36519 /* Sources */,
 				682FC7492549FD3300E36519 /* Frameworks */,
 				682FC74A2549FD3300E36519 /* Resources */,
@@ -276,6 +312,31 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		AB400B3B9D4F8A7E8145D05D /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-mySiteEditor-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		682FC7482549FD3300E36519 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -285,6 +346,7 @@
 				682FC792254A1D9000E36519 /* DefaultTextFieldStyle.swift in Sources */,
 				682FC7502549FD3300E36519 /* mySiteEditorApp.swift in Sources */,
 				682FC77F254A001C00E36519 /* LoginViewModel.swift in Sources */,
+				684B620C25548430002ED160 /* TokenService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -438,6 +500,7 @@
 		};
 		682FC7722549FD3400E36519 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9D29F3A06CFA68756FCC9099 /* Pods-mySiteEditor.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -460,6 +523,7 @@
 		};
 		682FC7732549FD3400E36519 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3323BEEC2169DE17B38A03A8 /* Pods-mySiteEditor.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

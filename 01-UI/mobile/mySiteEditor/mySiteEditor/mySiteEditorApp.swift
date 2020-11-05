@@ -11,7 +11,7 @@ import SwiftUI
 struct mySiteEditorApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView(loginViewModel: LoginViewModel())
+            ContentView(loginViewModel: LoginViewModel(tokenServiceProtocol: TokenService()))
         }
     }
 }

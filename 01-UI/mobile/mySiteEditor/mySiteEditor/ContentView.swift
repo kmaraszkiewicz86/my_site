@@ -35,6 +35,8 @@ struct ContentView: View {
                     Spacer()
                     Button("Login") {
                         self.showAlert = true
+                        
+                        self.loginViewModel.login()
                     }
                     .alert(isPresented: $showAlert, content: {
                         return Alert(title: Text("Result"), message: Text("User: \(String(describing: self.loginViewModel.username)); Password: \(String(describing: self.loginViewModel.password))"), dismissButton: .cancel(Text("OK")))
@@ -55,6 +57,6 @@ struct ContentView: View {
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView(loginViewModel: LoginViewModel())
+        ContentView(loginViewModel: LoginViewModel(tokenServiceProtocol: TokenService()))
     }
 }
