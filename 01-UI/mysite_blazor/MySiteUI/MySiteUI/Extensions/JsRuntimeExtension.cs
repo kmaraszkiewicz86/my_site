@@ -5,7 +5,7 @@ namespace MySiteUI.Extensions
     public static class JsRuntimeExtension
     {
         private static readonly string[] _scriptPaths = new string[] {
-                "customScroll"
+                "scriptInitializer"
         };
 
         public static void ExecuteRequiredJavascriptFunctions(this IJSRuntime jsRuntime)

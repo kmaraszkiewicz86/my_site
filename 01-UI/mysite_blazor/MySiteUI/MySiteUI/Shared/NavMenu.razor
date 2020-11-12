@@ -3,7 +3,7 @@
 @inherits NavMenuComponent
 
 <!-- Main menu -->
-<ul id="nav" class="site-main-menu">
+<ul id="nav" class="site-main-menu" onclick="onHideMenu()">
     <li @onclick="(() => ClickOnLink(LinkName.Home))" class="@GetCssValueForLink(LinkName.Home)">
         <NavLink href="" class="pt-trigger" data-animation="21" Match="NavLinkMatch.All">
             <i class="menu-icon pe-7s-icon pe-7s-home"></i>Home
