@@ -33,7 +33,7 @@ namespace MySiteWebApi
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["PLMFUL90017"]);
+                    .GetSection("StringConnections")["iMacIzabelaMaraszkiewiczIt"]);
             });
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>
