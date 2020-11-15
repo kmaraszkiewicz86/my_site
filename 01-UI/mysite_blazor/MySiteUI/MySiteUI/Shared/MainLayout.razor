@@ -1,0 +1,59 @@
+﻿@inherits MainLayoutComponent
+
+<div id="page" class="page template-style-dark">
+    <!-- Header -->
+    <header id="site_header" class="header mobile-menu-hide header-color-dark">
+        <div class="my-photo tilt-effect">
+            <img src="main_photo.jpg" alt="image">
+        </div>
+
+        <div class="site-title-block">
+            <h1 class="site-title">Krzysztof M.</h1>
+        </div>
+
+        <!-- Navigation -->
+        <div class="site-nav">
+            <NavMenu />
+        </div>
+        <!-- Navigation -->
+    </header>
+    <!-- /Header -->
+    <!-- Mobile Header -->
+    <div class="mobile-header mobile-visible">
+        <div class="mobile-logo-container">
+            <div class="mobile-site-title">Krzysztof M.</div>
+        </div>
+
+        <a class="menu-toggle mobile-visible">
+            <i class="fa fa-bars"></i>
+        </a>
+    </div>
+    <!-- /Mobile Header -->
+    <!-- Arrows Nav -->
+    <div class="lmpixels-arrows-nav">
+        <div class="lmpixels-arrow-left"><i class="pe-7s-icon pe-7s-angle-left"></i></div>
+        <div class="lmpixels-arrow-right"><i class="pe-7s-icon pe-7s-angle-right"></i></div>
+    </div>
+    <!-- /Arrows Nav -->
+    <!-- Main Content -->
+
+
+    <div id="main" class="site-main">
+        <!-- Page changer wrapper -->
+        <div class="pt-wrapper" style="background-image: url(main_bg_light.jpg);">
+            <!-- Subpages -->
+            <div class="subpages">
+
+                @Body
+
+                <div id="page-ajax-loaded" class="page-ajax-loaded animated rotateInDownRight"></div>
+            </div>
+        </div>
+        <!-- /Page changer wrapper -->
+    </div>
+    <!-- /Main Content -->
+</div>
+
+@code {
+
+}

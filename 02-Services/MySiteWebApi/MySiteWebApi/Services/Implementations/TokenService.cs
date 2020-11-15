@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
-using MySiteWebApi.Models;
+using MySiteShared.Models;
 using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Services.Implementations

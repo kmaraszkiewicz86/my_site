@@ -6,6 +6,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MySiteWebApi", "MySiteWebAp
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MySiteWebApi.Tests", "..\..\04-Tests\MySiteWebApiTests\MySiteWebApi.Tests.csproj", "{2C653984-5EDC-4481-95CA-DE04E36102E1}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MySiteShared", "..\..\03-Shared\MySiteShared\MySiteShared.csproj", "{121B1598-4A65-4E8F-BF55-ED5E43D7A7E2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,6 +22,10 @@ Global
 		{2C653984-5EDC-4481-95CA-DE04E36102E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2C653984-5EDC-4481-95CA-DE04E36102E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2C653984-5EDC-4481-95CA-DE04E36102E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{121B1598-4A65-4E8F-BF55-ED5E43D7A7E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{121B1598-4A65-4E8F-BF55-ED5E43D7A7E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{121B1598-4A65-4E8F-BF55-ED5E43D7A7E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{121B1598-4A65-4E8F-BF55-ED5E43D7A7E2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,7 +1,7 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using MySiteShared.Models;
 using MySiteWebApi.Extensions;
-using MySiteWebApi.Models;
 using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Controllers

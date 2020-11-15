@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using MySiteWebApi.Models.ResumeModels.Entities;
+using MySiteShared.Models.ResumeModels.Entities;
 
 namespace MySiteWebApi.Helpers
 {

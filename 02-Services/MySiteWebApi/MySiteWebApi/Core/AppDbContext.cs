@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using MySiteWebApi.Models.ResumeModels.Entities;
-using MySiteWebApi.Models.PersonalDataModels.Entities;
-using MySiteWebApi.Helpers;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using MySiteShared.Models.PersonalDataModels.Entities;
+using MySiteShared.Models.ResumeModels.Entities;
+using MySiteWebApi.Helpers;
 
 namespace MySiteWebApi.Core
 {

@@ -1,4 +1,4 @@
-using MySiteWebApi.Models.Email.Request;
+using MySiteShared.Models.Email.Request;
 
 namespace MySiteWebApi.Services.Interfaces
 {

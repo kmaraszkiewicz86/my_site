@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using MySiteWebApi.Models.PersonalDataModels.Entities;
+using MySiteShared.Models.PersonalDataModels.Entities;
 
 namespace MySiteWebApi.Helpers
 {

@@ -1,4 +1,4 @@
-﻿using MySiteWebApi.Models.PersonalDataModels.ResponseModels;
+﻿using MySiteShared.Models.PersonalDataModels.ResponseModels;
 
 namespace MySiteWebApi.Services.Interfaces
 {
