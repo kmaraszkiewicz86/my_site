@@ -4,14 +4,18 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="mySiteKM.UserControls.LoginContentView">
     <ContentView.Content>
-        <StackLayout>
-            <StackLayout Orientation="Horizontal">
+        <StackLayout Margin="10">
+            <StackLayout>
                 <Label Text="Username" />
                 <Editor />
             </StackLayout>
-            <StackLayout Orientation="Horizontal">
+            <StackLayout>
                 <Label Text="Password" />
-                <Editor />
+                <BoxView >
+                    
+                </BoxView>
+
+                <Editor/>
             </StackLayout>
         </StackLayout>
     </ContentView.Content>

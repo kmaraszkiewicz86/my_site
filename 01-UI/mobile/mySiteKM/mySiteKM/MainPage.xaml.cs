@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using mySiteKM.ViewModels;
 using Xamarin.Forms;
 
 namespace mySiteKM
@@ -13,6 +14,7 @@ namespace mySiteKM
         public MainPage()
         {
             InitializeComponent();
+
         }
     }
 }
