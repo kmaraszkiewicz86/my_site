@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using MySiteShared.Models.PersonalDataModels.Entities;
-using MySiteShared.Models.ResumeModels.Entities;
+using MySiteShared.Entities;
 using MySiteWebApi.Helpers;
 
 namespace MySiteWebApi.Core
@@ -37,14 +36,14 @@ namespace MySiteWebApi.Core
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             new PersonalDataModelBuilderHelper(modelBuilder)
-                .AddMainEntity()
+                .AddBasicData()
                 .AddMainRoles()
                 .AddPersonalDataDescriptionLines()
                 .AddServices()
                 .Build();
 
             new ResumeModelBuilderHelper(modelBuilder)
-                .AddMainEntity()
+                .AddBasicData()
                 .AddEducationItems()
                 .AddExpiriences()
                 .AddSkills()

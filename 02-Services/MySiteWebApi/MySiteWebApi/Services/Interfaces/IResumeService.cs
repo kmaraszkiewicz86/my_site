@@ -1,4 +1,4 @@
-﻿using MySiteShared.Models.ResumeModels.ResponseModels;
+﻿using MySiteShared.Models.Responses;
 
 namespace MySiteWebApi.Services.Interfaces
 {

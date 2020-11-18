@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.Mail;
 using Microsoft.Extensions.Options;
 using MySiteShared.Models;
-using MySiteShared.Models.Email.Request;
+using MySiteShared.Models.Requests;
 using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Services.Implementations

@@ -1,8 +1,8 @@
 ﻿using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
-using MySiteShared.Models.ResumeModels.Entities;
+using MySiteShared.Entities;
 
 namespace MySiteWebApi.Helpers
 {
@@ -290,7 +290,7 @@ namespace MySiteWebApi.Helpers
             return this;
         }
 
-        public override ResumeModelBuilderHelper AddMainEntity()
+        public override ResumeModelBuilderHelper AddBasicData()
         {
             _entities.Add(new Resume
             {

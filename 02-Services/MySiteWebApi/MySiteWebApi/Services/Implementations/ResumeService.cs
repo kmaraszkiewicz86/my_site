@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using MySiteShared.Models.Converters.ResumeModels;
-using MySiteShared.Models.ResumeModels.ResponseModels;
+using MySiteShared.Helpers;
+using MySiteShared.Models.Responses;
 using MySiteWebApi.Core;
 using MySiteWebApi.Services.Interfaces;
 

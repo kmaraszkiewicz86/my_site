@@ -2,7 +2,7 @@ using System;
 using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
-using MySiteShared.Models.Email.Request;
+using MySiteShared.Models.Requests;
 using MySiteWebApi.Controllers;
 using MySiteWebApi.Services.Interfaces;
 using NUnit.Framework;

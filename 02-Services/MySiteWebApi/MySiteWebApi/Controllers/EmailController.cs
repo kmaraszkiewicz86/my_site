@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using MySiteShared.Models.Email.Request;
+using MySiteShared.Models.Requests;
 using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Controllers
