@@ -124,7 +124,7 @@ namespace MySiteWebApi.Helpers
             _entities.Add(new PersonalData
             {
                 Id = 1,
-                //Name = "Krzysztof M.",
+                Name = "Krzysztof M.",
                 MainDescription = "I am Web and .NET Developer",
                 PhotoPath = "assets/main_photo.jpg",
                 Age = 34,

@@ -233,214 +233,7 @@ namespace MySiteWebApi.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.PersonalDataModels.Entities.MainRole", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("PersonalDataId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Priority")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PersonalDataId");
-
-                    b.HasIndex("Priority");
-
-                    b.ToTable("MainRoles");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = ".net Developer",
-                            PersonalDataId = 1,
-                            Priority = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Web developer",
-                            PersonalDataId = 1,
-                            Priority = 1
-                        });
-                });
-
-            modelBuilder.Entity("MySiteWebApi.Models.PersonalDataModels.Entities.PersonalData", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Addres")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("Age")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("GitHub")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("LinkedIn")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("MainDescription")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Phone")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PhotoPath")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Residance")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("PersonalData");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Addres = "Poznan",
-                            Age = 34,
-                            Email = "kmaraszkiewicz86@gmail.com",
-                            GitHub = "https://github.com/kmaraszkiewicz86",
-                            LinkedIn = "https://www.linkedin.com/in/krzysztof-maras-86b02a67",
-                            MainDescription = "I am Web and .NET Developer",
-                            Phone = "+48 693 699 809",
-                            PhotoPath = "assets/main_photo.jpg",
-                            Residance = "Poland"
-                        });
-                });
-
-            modelBuilder.Entity("MySiteWebApi.Models.PersonalDataModels.Entities.PersonalDataDescriptionLine", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Line")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("PersonalDataId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Priority")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PersonalDataId");
-
-                    b.HasIndex("Priority");
-
-                    b.ToTable("PersonalDataDescriptionLines");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Line = "My main programming section is .NET programming language. I love to work with ASP.NET Core framework using Entity Framework or nHibernate Frameworks as database frameworks.",
-                            PersonalDataId = 1,
-                            Priority = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Line = "I create web sites using Javascript framework like Angular that I extend with JQuery and Bootstrap frameworks",
-                            PersonalDataId = 1,
-                            Priority = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Line = "My next programming language that I want to include to my services is IOS developing for build apps for mobile phones",
-                            PersonalDataId = 1,
-                            Priority = 1
-                        });
-                });
-
-            modelBuilder.Entity("MySiteWebApi.Models.PersonalDataModels.Entities.Service", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("IconName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("PersonalDataId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Priority")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PersonalDataId");
-
-                    b.HasIndex("Priority");
-
-                    b.ToTable("Services");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Description = "It's my main programming that I love to develop with.",
-                            IconName = "pe-7s-config",
-                            PersonalDataId = 1,
-                            Priority = 1,
-                            Title = ".NET Developer"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Description = "I develop using JQuery, Typescript and Angular framework and ASP.NET Core as Web API service",
-                            IconName = "pe-7s-browser",
-                            PersonalDataId = 1,
-                            Priority = 1,
-                            Title = "Web Developer"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Description = "I have started creating apps for IOS mobile device for 1 year.",
-                            IconName = "pe-7s-phone",
-                            PersonalDataId = 1,
-                            Priority = 1,
-                            Title = "IOS Developer"
-                        });
-                });
-
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.Education", b =>
+            modelBuilder.Entity("MySiteShared.Entities.Education", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -498,7 +291,7 @@ namespace MySiteWebApi.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.EducationDescriptionLine", b =>
+            modelBuilder.Entity("MySiteShared.Entities.EducationDescriptionLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -532,7 +325,7 @@ namespace MySiteWebApi.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.Expirience", b =>
+            modelBuilder.Entity("MySiteShared.Entities.Expirience", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -627,7 +420,7 @@ namespace MySiteWebApi.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.ExpirienceDescriptionLine", b =>
+            modelBuilder.Entity("MySiteShared.Entities.ExpirienceDescriptionLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -703,7 +496,155 @@ namespace MySiteWebApi.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.Resume", b =>
+            modelBuilder.Entity("MySiteShared.Entities.MainRole", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PersonalDataId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonalDataId");
+
+                    b.HasIndex("Priority");
+
+                    b.ToTable("MainRoles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = ".net Developer",
+                            PersonalDataId = 1,
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Web developer",
+                            PersonalDataId = 1,
+                            Priority = 1
+                        });
+                });
+
+            modelBuilder.Entity("MySiteShared.Entities.PersonalData", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Addres")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Age")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GitHub")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LinkedIn")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MainDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhotoPath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Residance")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PersonalData");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Addres = "Poznan",
+                            Age = 34,
+                            Email = "kmaraszkiewicz86@gmail.com",
+                            GitHub = "https://github.com/kmaraszkiewicz86",
+                            LinkedIn = "https://www.linkedin.com/in/krzysztof-maras-86b02a67",
+                            MainDescription = "I am Web and .NET Developer",
+                            Name = "Krzysztof M.",
+                            Phone = "+48 693 699 809",
+                            PhotoPath = "assets/main_photo.jpg",
+                            Residance = "Poland"
+                        });
+                });
+
+            modelBuilder.Entity("MySiteShared.Entities.PersonalDataDescriptionLine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Line")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PersonalDataId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonalDataId");
+
+                    b.HasIndex("Priority");
+
+                    b.ToTable("PersonalDataDescriptionLines");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Line = "My main programming section is .NET programming language. I love to work with ASP.NET Core framework using Entity Framework or nHibernate Frameworks as database frameworks.",
+                            PersonalDataId = 1,
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Line = "I create web sites using Javascript framework like Angular that I extend with JQuery and Bootstrap frameworks",
+                            PersonalDataId = 1,
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Line = "My next programming language that I want to include to my services is IOS developing for build apps for mobile phones",
+                            PersonalDataId = 1,
+                            Priority = 1
+                        });
+                });
+
+            modelBuilder.Entity("MySiteShared.Entities.Resume", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -730,7 +671,70 @@ namespace MySiteWebApi.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.Skill", b =>
+            modelBuilder.Entity("MySiteShared.Entities.Service", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("IconName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PersonalDataId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonalDataId");
+
+                    b.HasIndex("Priority");
+
+                    b.ToTable("Services");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "It's my main programming that I love to develop with.",
+                            IconName = "pe-7s-config",
+                            PersonalDataId = 1,
+                            Priority = 1,
+                            Title = ".NET Developer"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "I develop using JQuery, Typescript and Angular framework and ASP.NET Core as Web API service",
+                            IconName = "pe-7s-browser",
+                            PersonalDataId = 1,
+                            Priority = 1,
+                            Title = "Web Developer"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "I have started creating apps for IOS mobile device for 1 year.",
+                            IconName = "pe-7s-phone",
+                            PersonalDataId = 1,
+                            Priority = 1,
+                            Title = "IOS Developer"
+                        });
+                });
+
+            modelBuilder.Entity("MySiteShared.Entities.Skill", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -949,72 +953,72 @@ namespace MySiteWebApi.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.PersonalDataModels.Entities.MainRole", b =>
+            modelBuilder.Entity("MySiteShared.Entities.Education", b =>
                 {
-                    b.HasOne("MySiteWebApi.Models.PersonalDataModels.Entities.PersonalData", "PersonalData")
-                        .WithMany("MainRoles")
-                        .HasForeignKey("PersonalDataId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("MySiteWebApi.Models.PersonalDataModels.Entities.PersonalDataDescriptionLine", b =>
-                {
-                    b.HasOne("MySiteWebApi.Models.PersonalDataModels.Entities.PersonalData", "PersonalData")
-                        .WithMany("PersonalDataDescriptionLines")
-                        .HasForeignKey("PersonalDataId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("MySiteWebApi.Models.PersonalDataModels.Entities.Service", b =>
-                {
-                    b.HasOne("MySiteWebApi.Models.PersonalDataModels.Entities.PersonalData", "PersonalData")
-                        .WithMany("Services")
-                        .HasForeignKey("PersonalDataId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.Education", b =>
-                {
-                    b.HasOne("MySiteWebApi.Models.ResumeModels.Entities.Resume", "Resume")
+                    b.HasOne("MySiteShared.Entities.Resume", "Resume")
                         .WithMany("Education")
                         .HasForeignKey("ResumeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.EducationDescriptionLine", b =>
+            modelBuilder.Entity("MySiteShared.Entities.EducationDescriptionLine", b =>
                 {
-                    b.HasOne("MySiteWebApi.Models.ResumeModels.Entities.Education", "Education")
+                    b.HasOne("MySiteShared.Entities.Education", "Education")
                         .WithMany("EducationDescriptionLines")
                         .HasForeignKey("EducationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.Expirience", b =>
+            modelBuilder.Entity("MySiteShared.Entities.Expirience", b =>
                 {
-                    b.HasOne("MySiteWebApi.Models.ResumeModels.Entities.Resume", "Resume")
+                    b.HasOne("MySiteShared.Entities.Resume", "Resume")
                         .WithMany("Expirience")
                         .HasForeignKey("ResumeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.ExpirienceDescriptionLine", b =>
+            modelBuilder.Entity("MySiteShared.Entities.ExpirienceDescriptionLine", b =>
                 {
-                    b.HasOne("MySiteWebApi.Models.ResumeModels.Entities.Expirience", "Education")
+                    b.HasOne("MySiteShared.Entities.Expirience", "Education")
                         .WithMany("ExpirienceDescriptionLines")
                         .HasForeignKey("ExpirienceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MySiteWebApi.Models.ResumeModels.Entities.Skill", b =>
+            modelBuilder.Entity("MySiteShared.Entities.MainRole", b =>
                 {
-                    b.HasOne("MySiteWebApi.Models.ResumeModels.Entities.Resume", "Resume")
+                    b.HasOne("MySiteShared.Entities.PersonalData", "PersonalData")
+                        .WithMany("MainRoles")
+                        .HasForeignKey("PersonalDataId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MySiteShared.Entities.PersonalDataDescriptionLine", b =>
+                {
+                    b.HasOne("MySiteShared.Entities.PersonalData", "PersonalData")
+                        .WithMany("PersonalDataDescriptionLines")
+                        .HasForeignKey("PersonalDataId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MySiteShared.Entities.Service", b =>
+                {
+                    b.HasOne("MySiteShared.Entities.PersonalData", "PersonalData")
+                        .WithMany("Services")
+                        .HasForeignKey("PersonalDataId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MySiteShared.Entities.Skill", b =>
+                {
+                    b.HasOne("MySiteShared.Entities.Resume", "Resume")
                         .WithMany("Skills")
                         .HasForeignKey("ResumeId")
                         .OnDelete(DeleteBehavior.Cascade)

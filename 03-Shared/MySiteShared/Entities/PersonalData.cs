@@ -6,6 +6,8 @@ namespace MySiteShared.Entities
     {
         public int Id { get; set; }
 
+        public string Name { get; set; }
+
         public string MainDescription { get; set; }
 
         public string PhotoPath { get; set; }

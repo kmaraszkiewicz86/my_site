@@ -13,6 +13,7 @@ namespace MySiteShared.Helpers
             return new PersonalDataResponse
             {
                 Id = personalData.Id,
+                Name = personalData.Name,
                 Residance = personalData.Residance,
                 Addres = personalData.Addres,
                 Age = personalData.Age,
