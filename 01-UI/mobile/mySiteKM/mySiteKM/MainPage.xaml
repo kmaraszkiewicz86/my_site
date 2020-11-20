@@ -5,10 +5,6 @@
              xmlns:viewModels="clr-namespace:mySiteKM.ViewModels"
              x:Class="mySiteKM.MainPage">
 
-    <ContentPage.BindingContext>
-        <viewModels:MainPageViewModel />
-    </ContentPage.BindingContext>
-
     <ContentPage.ToolbarItems>
         <ToolbarItem
             Text="Login"

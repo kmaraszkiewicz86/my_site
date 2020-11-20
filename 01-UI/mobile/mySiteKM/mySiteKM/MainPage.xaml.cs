@@ -14,7 +14,7 @@ namespace mySiteKM
         public MainPage()
         {
             InitializeComponent();
-
+            BindingContext = new MainPageViewModel(Navigation);
         }
     }
 }
