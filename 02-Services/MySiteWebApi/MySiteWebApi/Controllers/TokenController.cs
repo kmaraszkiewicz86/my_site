@@ -1,6 +1,7 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using MySiteShared.Models;
+using MySiteShared.Models.Requests;
 using MySiteWebApi.Extensions;
 using MySiteWebApi.Services.Interfaces;
 

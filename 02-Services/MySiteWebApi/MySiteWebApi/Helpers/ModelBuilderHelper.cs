@@ -29,6 +29,6 @@ namespace MySiteWebApi.Helpers
             _modelBuilder.Entity<TEntity>().HasData(_entities);
         }
 
-        public abstract TReturnClass AddMainEntity();
+        public abstract TReturnClass AddBasicData();
     }
 }

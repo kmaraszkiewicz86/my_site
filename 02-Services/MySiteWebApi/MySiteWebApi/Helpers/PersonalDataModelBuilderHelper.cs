@@ -1,7 +1,7 @@
-﻿using System.Linq;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
-using MySiteShared.Models.PersonalDataModels.Entities;
+using MySiteShared.Entities;
 
 namespace MySiteWebApi.Helpers
 {
@@ -119,11 +119,12 @@ namespace MySiteWebApi.Helpers
             return this;
         }
 
-        public override PersonalDataModelBuilderHelper AddMainEntity()
+        public override PersonalDataModelBuilderHelper AddBasicData()
         {
             _entities.Add(new PersonalData
             {
                 Id = 1,
+                Name = "Krzysztof M.",
                 MainDescription = "I am Web and .NET Developer",
                 PhotoPath = "assets/main_photo.jpg",
                 Age = 34,
