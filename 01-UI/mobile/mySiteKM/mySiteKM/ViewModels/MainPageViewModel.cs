@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using mySiteKM.Logic.Adapters.Interfaces;
+using mySiteKM.Pages;
 using Xamarin.Forms;
 
 namespace mySiteKM.ViewModels
@@ -31,21 +31,31 @@ namespace mySiteKM.ViewModels
 
         private string _message;
 
-        private readonly INavigation _navigation;
+        private readonly INavigationPageAdapter _navigationPageAdapter;
 
-        public MainPageViewModel(INavigation navigation)
+        private readonly INavigationServiceAdapter _navigationServiceAdapter;
+
+        private readonly LoginPage _loginPage;
+
+        public MainPageViewModel(
+            INavigationServiceAdapter navigationServiceAdapter,
+            INavigationPageAdapter navigationPageAdapter,
+            LoginPage loginPage)
         {
             LoginCommand = new Command(execute: () =>
             {
-                Message = "Clicked On button";
+                RedirectToLoginPage();
             });
 
-            _navigation = navigation;
+            _navigationPageAdapter = navigationPageAdapter;
+            _navigationServiceAdapter = navigationServiceAdapter;
+            _loginPage = loginPage;
         }
 
         private void RedirectToLoginPage()
         {
-            //_navigation.PushAsync(new NavigationPage());
+            _navigationServiceAdapter.CurrentNavigation
+                .PushAsync(_navigationPageAdapter.CreateNewNavigationPage(_loginPage));
         }
 
         private void OnPropertyChanged([CallerMemberName] string propertName = null)

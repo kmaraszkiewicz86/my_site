@@ -2,6 +2,10 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using mySiteKM.Logic.Adapters.Implementations;
+using mySiteKM.Logic.Adapters.Interfaces;
+using mySiteKM.Pages;
+using mySiteKM.ViewModels;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 
@@ -22,13 +26,24 @@ namespace mySiteKM
                 })
                 .ConfigureServices((serviceCollection) =>
                 {
-                    serviceCollection.AddScoped<NavigationPage>(service => new NavigationPage(new MainPage()));
+                    serviceCollection.AddSingleton<INavigationPageAdapter, NavigationPageAdapter>();
+                    serviceCollection.AddSingleton<INavigationServiceAdapter, NavigationServiceAdapter>();
+
+                    serviceCollection.AddScoped<LoginPage>();
+                    serviceCollection.AddScoped<MainPage>();
+
+                    serviceCollection.AddScoped<MainPageViewModel>();
+
+
                 })
                 .Build();
 
             ServiceProvider = host.Services;
 
-            MainPage = ServiceProvider.GetService<NavigationPage>();
+            var mainPage = ServiceProvider.GetService<MainPage>();
+
+            MainPage = ServiceProvider.GetService<INavigationPageAdapter>()
+                .CreateNewNavigationPage(mainPage);
         }
 
         protected override void OnStart()
