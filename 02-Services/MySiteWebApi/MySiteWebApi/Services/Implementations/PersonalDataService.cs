@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Helpers;
 using MySiteShared.Models.Responses;
@@ -23,5 +24,18 @@ namespace MySiteWebApi.Services.Implementations
                 .Include(p => p.PersonalDataDescriptionLines)
                 .ToPersonalDataResponseList();
         }
+
+        public BasicPersonalDataResponse GetBasicData()
+        {
+            return _db.PersonalData
+                .Include(p => p.MainRoles)
+                .Select(p => new BasicPersonalDataResponse
+                {
+                    Name = p.Name,
+                    MainRoles = p.MainRoles.OrderBy(m => m.Priority).Select(m => m.Name)
+                })
+                .FirstOrDefault();
+        }
+
     }
 }

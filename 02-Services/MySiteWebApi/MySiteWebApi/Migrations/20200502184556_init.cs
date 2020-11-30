@@ -256,7 +256,7 @@ namespace MySiteWebApi.Migrations
                 values: new object[,]
                 {
                     { 1, ".net Developer", 1, 1 },
-                    { 2, "Web developer", 1, 1 }
+                    { 2, "Web developer", 1, 2 }
                 });
 
             migrationBuilder.InsertData(

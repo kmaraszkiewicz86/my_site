@@ -33,7 +33,7 @@ namespace MySiteWebApi
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["PLMFUL90017"]);
+                    .GetSection("StringConnections")["kmaraszkiewicz86windows"]);
             });
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>
@@ -67,7 +67,7 @@ namespace MySiteWebApi
             {
                 options.AddPolicy("localhost", builder =>
                 {
-                    builder.WithOrigins("http://localhost:4200", "http://kmaraszkiewicz86.pl")
+                    builder.WithOrigins("http://localhost:5000", "http://kmaraszkiewicz86.pl")
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials();
@@ -78,8 +78,6 @@ namespace MySiteWebApi
             {
                 options.HeaderName = "X-XSRF-TOKEN";
             });
-
-            
 
             services.Configure<EmailSettings>(Configuration.GetSection(nameof(EmailSettings)));
 
@@ -106,7 +104,7 @@ namespace MySiteWebApi
 
             app.UseRouting();
 
-            app.UseCors();
+            app.UseCors("localhost");
 
             app.UseAuthentication();
 

@@ -12,7 +12,7 @@
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,
-      "launchUrl": "api/PersonalData",
+      "launchUrl": "api/BasicData",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
@@ -20,8 +20,8 @@
     "MySiteWebApi": {
       "commandName": "Project",
       "launchBrowser": true,
-      "launchUrl": "api/PersonalData",
-      "applicationUrl": "http://localhost:5000",
+      "launchUrl": "api/BasicData",
+      "applicationUrl": "http://localhost:5555",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

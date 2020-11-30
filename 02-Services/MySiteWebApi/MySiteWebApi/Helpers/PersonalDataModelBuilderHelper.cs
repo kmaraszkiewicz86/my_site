@@ -76,7 +76,7 @@ namespace MySiteWebApi.Helpers
                     Id = 2,
                     Name = "Web developer",
                     PersonalDataId = _entities.First().Id,
-                    Priority = 1
+                    Priority = 2
                 }
             };
 

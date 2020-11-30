@@ -1,18 +1,18 @@
 ﻿@page "/"
 
-@inherits SharedComponent
+@inherits IndexComponent
 
 <section class="pt-page pt-page-1 section-without-bg section-paddings-0 table pt-page-current" data-id="home">
     <div class="section-inner">
         <div class="home-page-block">
-            <h2>Krzysztof M.</h2>
+            <h2>@BasicPersonalData.Name</h2>
             <div class="owl-carousel text-rotation">
-                <div class="item">
-                    <p class="home-page-description">.NET Developer</p>
-                </div>
-                <div class="item">
-                    <p class="home-page-description">Web Developer</p>
-                </div>
+                @foreach (var mainRole in BasicPersonalData.MainRoles)
+                {
+                    <div class="item">
+                        <p class="home-page-description">@mainRole</p>
+                    </div>
+                }
             </div>
         </div>
     </div>

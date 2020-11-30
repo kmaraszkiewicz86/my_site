@@ -2,7 +2,8 @@
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
-using MySiteShared.Models.PersonalDataModels.ResponseModels;
+using MySiteShared.Models.Responses;
+using MySiteUI.Services.Interfaces;
 
 namespace MySiteUI.Services.Implementations
 {
