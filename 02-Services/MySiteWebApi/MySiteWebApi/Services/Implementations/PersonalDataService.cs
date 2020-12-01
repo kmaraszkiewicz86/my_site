@@ -17,12 +17,14 @@ namespace MySiteWebApi.Services.Implementations
             _db = db;
         }
 
-        public IEnumerable<PersonalDataResponse> GetAll()
+        public PersonalDataResponse Get()
         {
-            return _db.PersonalData.Include(p => p.MainRoles)
+            return _db.PersonalData
+                .Include(p => p.MainRoles)
                 .Include(p => p.Services)
                 .Include(p => p.PersonalDataDescriptionLines)
-                .ToPersonalDataResponseList();
+                .FirstOrDefault()
+                .ToPersonalDataResponse();
         }
 
         public BasicPersonalDataResponse GetBasicData()

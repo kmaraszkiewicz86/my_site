@@ -126,7 +126,7 @@ namespace MySiteWebApi.Helpers
                 Id = 1,
                 Name = "Krzysztof M.",
                 MainDescription = "I am Web and .NET Developer",
-                PhotoPath = "assets/main_photo.jpg",
+                PhotoPath = "main_photo.jpg",
                 Age = 34,
                 Residance = "Poland",
                 Addres = "Poznan",

@@ -10,6 +10,9 @@ namespace MySiteShared.Helpers
         public static PersonalDataResponse ToPersonalDataResponse(
             this PersonalData personalData)
         {
+            if (personalData == null)
+                return new PersonalDataResponse();
+
             return new PersonalDataResponse
             {
                 Id = personalData.Id,
@@ -23,18 +26,12 @@ namespace MySiteShared.Helpers
                 GitHub = personalData.GitHub,
                 LinkedIn = personalData.LinkedIn,
                 MainDescription = personalData.MainDescription,
+                MainRoleNames = personalData.MainRoles.ToMainRoleNamesInString(),
                 MainRoles = personalData.MainRoles.ToMainRoleResponseList(),
                 PersonalDataDescriptionLines = personalData.PersonalDataDescriptionLines
                     .ToPersonalDataDescriptionLineResponseList(),
                 Services = personalData.Services.ToServiceResponseList()
             };
-        }
-
-        public static IEnumerable<PersonalDataResponse> ToPersonalDataResponseList(
-            this IEnumerable<PersonalData> personalDataItems)
-        {
-            return personalDataItems?.Select(ToPersonalDataResponse)
-                ?? new List<PersonalDataResponse>();
         }
     }
 }

@@ -29,6 +29,8 @@ namespace MySiteShared.Models.Responses
 
         public string LinkedIn { get; set; }
 
+        public string MainRoleNames { get; set; }
+
         public IEnumerable<MainRoleResponse> MainRoles { get; set; }
 
         public IEnumerable<ServiceResponse> Services { get; set; }

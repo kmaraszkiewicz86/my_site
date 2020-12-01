@@ -296,7 +296,7 @@ namespace MySiteWebApi.Helpers
             {
                 Id = 1,
                 YearsOfExpirience = 10,
-                CvPath = "assets/files/cv_en.pdf"
+                CvPath = "files/cv_en.pdf"
             });
 
             return this;

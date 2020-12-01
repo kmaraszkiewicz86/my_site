@@ -24,6 +24,6 @@ namespace MySiteShared.Models.Responses
         [Required]
         public ResumeResponse Resume { get; set; }
 
-        public IEnumerable<EducationDescriptionLineResponse> EducationDescriptionLines { get; set; }
+        public string EducationDescription { get; set; }
     }
 }

@@ -24,5 +24,14 @@ namespace MySiteShared.Helpers
         {
             return mainRoles?.Select(ToMainRoleResponse) ?? new List<MainRoleResponse>();
         }
+
+        public static string ToMainRoleNamesInString(
+            this IEnumerable<MainRole> mainRoles)
+        {
+            if (mainRoles == null)
+                return string.Empty;
+
+            return string.Join(", ", mainRoles?.Select(m => m.Name));
+        }
     }
 }

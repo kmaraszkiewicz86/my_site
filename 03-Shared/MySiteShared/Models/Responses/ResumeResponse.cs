@@ -14,9 +14,9 @@ namespace MySiteShared.Models.Responses
         [Required]
         public string CvPath { get; set; }
 
-        public IEnumerable<EducationResponse> Education { get; set; }
+        public IEnumerable<EducationResponse> Educations { get; set; }
 
-        public IEnumerable<ExpirienceResponse> Expirience { get; set; }
+        public IEnumerable<ExpirienceResponse> Expiriences { get; set; }
 
         public IEnumerable<SkillResponse> Skills { get; set; }
     }

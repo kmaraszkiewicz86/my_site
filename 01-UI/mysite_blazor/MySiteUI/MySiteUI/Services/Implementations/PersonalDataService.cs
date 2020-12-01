@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Net.Http;
+﻿using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using MySiteShared.Models.Responses;
@@ -18,9 +17,9 @@ namespace MySiteUI.Services.Implementations
             _httpClient = httpClient;
         }
 
-        public async Task<IEnumerable<PersonalDataResponse>> GetAllAsync()
+        public async Task<PersonalDataResponse> GetAsync()
         {
-            return await JsonSerializer.DeserializeAsync<IEnumerable<PersonalDataResponse>>(
+            return await JsonSerializer.DeserializeAsync<PersonalDataResponse>(
                 await _httpClient.GetStreamAsync(ControllerApiUrl),
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
         }

@@ -1,6 +1,3 @@
-using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MySiteWebApi.Services.Interfaces;
 
@@ -22,18 +19,8 @@ namespace MySiteWebApi.Controllers
         {
             return OnWork(() =>
             {
-                var result = _service.GetAll();
+                var result = _service.Get();
                 return Ok(result);
-            });
-        }
-
-        [HttpPost]
-        [Authorize]
-        public IActionResult AddNew()
-        {
-            return Ok(new
-            {
-                ClaimsValues = User.Claims.Select(claim => claim.Value)
             });
         }
     }

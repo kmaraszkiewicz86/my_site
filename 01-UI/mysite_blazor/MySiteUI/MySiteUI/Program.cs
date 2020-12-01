@@ -23,6 +23,9 @@ namespace MySiteUI
             builder.Services.AddHttpClient<IBasicPersonalDataService, BasicPersonalDataService>(client =>
                 client.BaseAddress = new Uri(_baseUrl));
 
+            builder.Services.AddHttpClient<IResumeService, ResumeService>(client =>
+                client.BaseAddress = new Uri(_baseUrl));
+
             builder.Services.AddScoped<INavigationCssForLinkBridge, NavigationCssForLinkBridge>();
 
             await builder.Build().RunAsync();

@@ -2,8 +2,8 @@
 
 namespace MySiteWebApi.Services.Interfaces
 {
-    public interface IResumeService: IBaseService<ResumeResponse>
+    public interface IResumeService
     {
-        
+        ResumeResponse Get();
     }
 }

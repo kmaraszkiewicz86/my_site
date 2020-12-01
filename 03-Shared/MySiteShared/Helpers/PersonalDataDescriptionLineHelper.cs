@@ -22,7 +22,8 @@ namespace MySiteShared.Helpers
         public static IEnumerable<PersonalDataDescriptionLineResponse> ToPersonalDataDescriptionLineResponseList(
             this IEnumerable<PersonalDataDescriptionLine> personalDataDescriptionLines)
         {
-            return personalDataDescriptionLines?.Select(ToPersonalDataDescriptionLineResponse) ?? new List<PersonalDataDescriptionLineResponse>();
+            return personalDataDescriptionLines?.Select(ToPersonalDataDescriptionLineResponse) 
+                ?? new List<PersonalDataDescriptionLineResponse>();
         }
     }
 }

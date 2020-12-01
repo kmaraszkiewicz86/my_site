@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using MySiteWebApi.Services.Interfaces;
 
@@ -18,7 +17,7 @@ namespace MySiteWebApi.Controllers
         [HttpGet]
         public IActionResult GetAll()
         {
-            return OnWork(() => Ok(_service.GetAll()));
+            return OnWork(() => Ok(_service.Get()));
         }
     }
 }
