@@ -7,5 +7,7 @@ namespace MySiteWebApi.Services.Interfaces
         PersonalDataResponse Get();
 
         BasicPersonalDataResponse GetBasicData();
+
+        ContactResponse GetContactData();
     }
 }

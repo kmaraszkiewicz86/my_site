@@ -6,15 +6,12 @@ using MySiteUI.Services.Interfaces;
 
 namespace MySiteUI.Services.Implementations
 {
-    public class PersonalDataService : IPersonalDataService
+    public class PersonalDataService : BaseService, IPersonalDataService
     {
-        private readonly string ControllerApiUrl = "api/PersonalData";
+        protected override string ControllerApiUrl => "api/PersonalData";
 
-        private readonly HttpClient _httpClient;
-
-        public PersonalDataService(HttpClient httpClient)
+        public PersonalDataService(HttpClient httpClient) : base(httpClient)
         {
-            _httpClient = httpClient;
         }
 
         public async Task<PersonalDataResponse> GetAsync()

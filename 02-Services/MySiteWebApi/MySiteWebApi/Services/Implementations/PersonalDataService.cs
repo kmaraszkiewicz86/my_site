@@ -38,6 +38,17 @@ namespace MySiteWebApi.Services.Implementations
                 })
                 .FirstOrDefault();
         }
-
+        
+        public ContactResponse GetContactData()
+        {
+            return _db.PersonalData
+                .Select(p => new ContactResponse
+                {
+                    Residance = p.Residance,
+                    Email = p.Email,
+                    Phone = p.Phone
+                })
+                .FirstOrDefault();
+        }
     }
 }

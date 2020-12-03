@@ -10,6 +10,8 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using MySiteShared.Models;
 using MySiteWebApi.Core;
+using MySiteWebApi.Filters;
+using MySiteWebApi.Midlewares;
 using MySiteWebApi.Services.Implementations;
 using MySiteWebApi.Services.Interfaces;
 
@@ -89,8 +91,8 @@ namespace MySiteWebApi
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IResumeService, ResumeService>();
 
-            services.AddMvc();
-            services.AddControllers();
+            services.AddMvc(options => options.Filters.Add<ModalStateActionFilter>());
+            services.AddControllers(options => options.AllowEmptyInputInBodyModelBinding = true);
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -101,6 +103,8 @@ namespace MySiteWebApi
                 app.UseDeveloperExceptionPage();
                 app.UseStatusCodePages();
             }
+
+            app.UseMiddleware(typeof(ExceptionHandlerMiddleware));
 
             app.UseRouting();
 
