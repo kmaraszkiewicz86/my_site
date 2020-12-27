@@ -19,6 +19,7 @@ namespace MySiteUI
             builder.AddHttpService<IBasicPersonalDataService, BasicPersonalDataService>();
             builder.AddHttpService<IResumeService, ResumeService>();
             builder.AddHttpService<IContactDataService, ContactDataService>();
+            builder.AddHttpService<IEmailService, EmailService>();
 
             builder.Services.AddScoped<INavigationCssForLinkBridge, NavigationCssForLinkBridge>();
 
