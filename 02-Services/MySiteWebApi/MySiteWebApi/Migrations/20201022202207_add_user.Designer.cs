@@ -326,7 +326,7 @@ namespace MySiteWebApi.Migrations
                             LinkedIn = "https://www.linkedin.com/in/krzysztof-maras-86b02a67",
                             MainDescription = "I am Web and .NET Developer",
                             Phone = "+48 693 699 809",
-                            PhotoPath = "assets/main_photo.jpg",
+                            PhotoPath = "main_photo.jpg",
                             Residance = "Poland"
                         });
                 });
@@ -727,7 +727,7 @@ namespace MySiteWebApi.Migrations
                         new
                         {
                             Id = 1,
-                            CvPath = "assets/files/cv_en.pdf",
+                            CvPath = "files/cv_en.pdf",
                             YearsOfExpirience = 10
                         });
                 });

@@ -591,7 +591,7 @@ namespace MySiteWebApi.Migrations
                             MainDescription = "I am Web and .NET Developer",
                             Name = "Krzysztof M.",
                             Phone = "+48 693 699 809",
-                            PhotoPath = "assets/main_photo.jpg",
+                            PhotoPath = "main_photo.jpg",
                             Residance = "Poland"
                         });
                 });
@@ -666,7 +666,7 @@ namespace MySiteWebApi.Migrations
                         new
                         {
                             Id = 1,
-                            CvPath = "assets/files/cv_en.pdf",
+                            CvPath = "files/cv_en.pdf",
                             YearsOfExpirience = 10
                         });
                 });

@@ -1,7 +1,10 @@
 ﻿using System;
+using System.IO;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using MySiteShared.Models.Responses;
+using MySiteUI.Extensions;
 using MySiteUI.Services.Interfaces;
 
 namespace MySiteUI.Components
@@ -9,20 +12,24 @@ namespace MySiteUI.Components
     public class ResumeComponent : SharedComponent
     {
         [Inject]
-        public IResumeService _resumeService { get; set; }
+        public IResumeService ResumeService { get; set; }
+
+        [Inject]
+        public NavigationManager NavigationManager { get; set; }
 
         public ResumeResponse ResumeResponse { get; set; }
 
         protected override async Task OnInitializedAsync()
         {
-            ResumeResponse = await _resumeService.GetAsync();
+            ResumeResponse = await ResumeService.GetAsync();
         }
 
-        public void DownloadCV()
+        public async Task DownloadCV()
         {
-            var cvToDownload = ResumeResponse.CvPath;
+            var pdfpath = Path.Combine(NavigationManager.BaseUri, ResumeResponse.CvPath);
 
-            //todo: add some logic for download cv file
+            await JsRuntime.InvokeVoidAsync("downloadPdf",
+                new string[] { pdfpath });
         }
 
         public string PrintDate(DateTime? datetime)

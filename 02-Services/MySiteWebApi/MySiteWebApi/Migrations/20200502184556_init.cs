@@ -222,12 +222,12 @@ namespace MySiteWebApi.Migrations
             migrationBuilder.InsertData(
                 table: "PersonalData",
                 columns: new[] { "Id", "Addres", "Age", "Email", "GitHub", "LinkedIn", "MainDescription", "Phone", "PhotoPath", "Residance" },
-                values: new object[] { 1, "Poznan", 34, "kmaraszkiewicz86@gmail.com", "https://github.com/kmaraszkiewicz86", "https://www.linkedin.com/in/krzysztof-maras-86b02a67", "I am Web and .NET Developer", "+48 693 699 809", "assets/main_photo.jpg", "Poland" });
+                values: new object[] { 1, "Poznan", 34, "kmaraszkiewicz86@gmail.com", "https://github.com/kmaraszkiewicz86", "https://www.linkedin.com/in/krzysztof-maras-86b02a67", "I am Web and .NET Developer", "+48 693 699 809", "main_photo.jpg", "Poland" });
 
             migrationBuilder.InsertData(
                 table: "Resumes",
                 columns: new[] { "Id", "CvPath", "YearsOfExpirience" },
-                values: new object[] { 1, "assets/files/cv_en.pdf", 10 });
+                values: new object[] { 1, "files/cv_en.pdf", 10 });
 
             migrationBuilder.InsertData(
                 table: "Educations",
