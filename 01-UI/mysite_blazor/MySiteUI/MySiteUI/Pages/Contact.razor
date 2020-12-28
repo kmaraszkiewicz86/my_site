@@ -46,53 +46,7 @@
                     </div>
                 </div>
 
-                <div class="col-sm-6 col-md-6 subpage-block">
-                    <div class="block-title">
-                        <h3>Contact Form</h3>
-                    </div>
-
-                    <EditForm Model="EmailRequest"
-                              OnInvalidSubmit="@OnValidEmailSendSubmit"
-                              class="contact-form">
-
-
-                        <DataAnnotationsValidator />
-                        <ValidationSummary></ValidationSummary>
-
-                        @if (!IsValid)
-                        {
-                            <div class="messages">
-                                <p>@Message</p>
-                            </div>
-                        }
-
-                        <div class="controls">
-                            <div class="form-group">
-                                <InputText @bind-Value="@EmailRequest.Name" id="form_name" type="text" name="name" class="form-control" placeholder="Full Name" required="required" data-error="Name is required." />
-                                <div class="form-control-border"></div>
-                                <i class="form-control-icon pe-7s-user"></i>
-                                <div class="help-block with-errors"></div>
-                            </div>
-
-                            <div class="form-group">
-                                <InputText @bind-Value="@EmailRequest.Email" id="form_name" type="text" name="name" class="form-control" placeholder="Full Name" required="required" data-error="Name is required." />
-                                <div class="form-control-border"></div>
-                                <i class="form-control-icon pe-7s-mail"></i>
-                                <div class="help-block with-errors"></div>
-                            </div>
-
-                            <div class="form-group">
-                                <InputTextArea @bind-Value="@EmailRequest.Message" id="form_name" type="text" name="name" class="form-control" placeholder="Full Name" required="required" data-error="Name is required." />
-                                <div class="form-control-border"></div>
-                                <i class="form-control-icon pe-7s-comment"></i>
-                                <div class="help-block with-errors"></div>
-                            </div>
-
-                            <input type="submit" class="button btn-send" value="Send message">
-                        </div>
-
-                    </EditForm>
-                </div>
+                <EmailForm />
             </div>
         </div>
     </section>

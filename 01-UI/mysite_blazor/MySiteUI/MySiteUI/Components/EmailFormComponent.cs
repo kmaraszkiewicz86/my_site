@@ -2,6 +2,7 @@
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using MySiteShared.Models.Requests;
+using MySiteUI.Exceptions;
 using MySiteUI.Services.Interfaces;
 
 namespace MySiteUI.Components
@@ -11,33 +12,34 @@ namespace MySiteUI.Components
         [Inject]
         public IEmailService EmailService { get; set; }
 
-        public EmailRequest EmailRequest { get; set; } = new EmailRequest();
+        protected EmailRequest emailRequest = new EmailRequest();
 
-        public string Message { get; private set; }
+        protected string errorMessage;
 
-        public bool IsValid { get; private set; }
+        protected bool isValid;
 
-        public async Task OnValidEmailSendSubmit()
+        protected bool isSent;
+
+        public async Task OnValidEmailSendSubmitAsync()
         {
             try
             {
-                string errorMessage = await EmailService.SendAsync(EmailRequest);
+                await EmailService.SendAsync(emailRequest);
 
-                if (string.IsNullOrWhiteSpace(errorMessage))
-                {
-                    Message = "Email sent with success";
-                    IsValid = true;
-                }
-                else
-                {
-                    Message = errorMessage;
-                    IsValid = false;
-                }
+                isValid = true;
+                isSent = true;
             }
-            catch (Exception err)
+            catch (ResponseErrorException responseErrorException)
             {
-                IsValid = false;
-                Message = err.Message;
+                isValid = false;
+                isSent = true;
+                errorMessage = responseErrorException.Message;
+            }
+            catch
+            {
+                isValid = false;
+                isSent = true;
+                errorMessage = "The unknown errors occoured. Please try again later.";
             }
         }
     }

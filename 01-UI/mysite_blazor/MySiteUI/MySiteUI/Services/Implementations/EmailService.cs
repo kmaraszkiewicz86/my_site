@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using MySiteShared.Models.Requests;
+using MySiteUI.Exceptions;
 using MySiteUI.Services.Interfaces;
 
 namespace MySiteUI.Services.Implementations
@@ -16,35 +17,23 @@ namespace MySiteUI.Services.Implementations
         {
         }
 
-        public async Task<string> SendAsync(EmailRequest emailRequest)
+        public async Task SendAsync(EmailRequest emailRequest)
         {
             var content = new StringContent(JsonSerializer.Serialize(emailRequest),
-                Encoding.UTF8, "application/json");
+                    Encoding.UTF8, "application/json");
 
             HttpResponseMessage response = await _httpClient.PostAsync(ControllerApiUrl,
                     content);
 
             if (response.IsSuccessStatusCode)
             {
-                return string.Empty;
+                return;
             }
 
-            var defaultMessage = $"The unknown errors occoured with status code {response.StatusCode} " +
-                $"and reason pharse {response?.ReasonPhrase ?? ""}";
+            string responseMessage = await response.Content.ReadAsStringAsync();
 
-            if (response == null)
-            {
-                return defaultMessage;
-            }
-
-            var responseMessage = await response.RequestMessage?.Content?.ReadAsStringAsync() ?? string.Empty;
-
-            if (string.IsNullOrWhiteSpace(responseMessage))
-            {
-                return defaultMessage;
-            }
-
-            return responseMessage;
+            throw new ResponseErrorException($"The unknown errors occoured with status code {response?.StatusCode.ToString() ?? ""} " +
+                $"and response message {responseMessage}");
         }
     }
 }

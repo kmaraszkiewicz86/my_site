@@ -1,0 +1,15 @@
+﻿@inherits EmailErrorComponent
+
+@if (!IsValid && IsSent)
+{
+    <div class="messages">
+        <p>@ErrorMessage</p>
+    </div>
+}
+
+@if (IsValid && IsSent)
+{
+    <div class="messages">
+        <p>The email message sent with success</p>
+    </div>
+}

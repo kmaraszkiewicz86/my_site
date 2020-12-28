@@ -17,4 +17,7 @@
     <ProjectReference Include="..\..\..\..\03-Shared\MySiteShared\MySiteShared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Exceptions\" />
+  </ItemGroup>
 </Project>

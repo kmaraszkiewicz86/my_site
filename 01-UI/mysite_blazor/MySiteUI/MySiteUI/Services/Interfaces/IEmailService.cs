@@ -5,6 +5,6 @@ namespace MySiteUI.Services.Interfaces
 {
     public interface IEmailService
     {
-        Task<string> SendAsync(EmailRequest emailRequest);
+        Task SendAsync(EmailRequest emailRequest);
     }
 }
