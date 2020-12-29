@@ -17,8 +17,5 @@ namespace MySiteShared.Models.Responses
         public string IconName { get; set; }
 
         public int PersonalDataId { get; set; }
-
-        [Required]
-        public PersonalDataResponse PersonalData { get; set; }
     }
 }

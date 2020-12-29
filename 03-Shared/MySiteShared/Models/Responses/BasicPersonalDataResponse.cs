@@ -6,6 +6,8 @@ namespace MySiteShared.Models.Responses
     {
         public string Name { get; set; }
 
-        public IEnumerable<string> MainRoles { get; set; }
+        public IEnumerable<PersonalDataDescriptionLineResponse> PersonalDataDescriptionLines { get; set; }
+
+        public string PhotoPath { get; set; }
     }
 }

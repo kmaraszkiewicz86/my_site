@@ -10,11 +10,11 @@ namespace MySiteUI.Components
         [Inject]
         public IBasicPersonalDataService BasicPersonalDataService { get; set; }
 
-        public BasicPersonalDataResponse BasicPersonalData { get; set; }
+        protected BasicPersonalDataResponse basicPersonalDataResponse;
 
         protected override async Task OnInitializedAsync()
         {
-            BasicPersonalData = await BasicPersonalDataService.GetAllAsync();
+            basicPersonalDataResponse = await BasicPersonalDataService.GetAllAsync();
         }
     }
 }

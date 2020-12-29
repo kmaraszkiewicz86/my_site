@@ -17,26 +17,25 @@ namespace MySiteWebApi.Services.Implementations
             _db = db;
         }
 
-        public PersonalDataResponse Get()
-        {
-            return _db.PersonalData
-                .Include(p => p.MainRoles)
-                .Include(p => p.Services)
-                .Include(p => p.PersonalDataDescriptionLines)
-                .FirstOrDefault()
-                .ToPersonalDataResponse();
-        }
-
         public BasicPersonalDataResponse GetBasicData()
         {
-            return _db.PersonalData
-                .Include(p => p.MainRoles)
-                .Select(p => new BasicPersonalDataResponse
+            var basicDataFromDb = _db.PersonalData
+                .Include(p => p.PersonalDataDescriptionLines)
+                .Select(p => new
                 {
                     Name = p.Name,
-                    MainRoles = p.MainRoles.OrderBy(m => m.Priority).Select(m => m.Name)
+                    PersonalDataDescriptionLines = p.PersonalDataDescriptionLines,
+                    PhotoPath = p.PhotoPath
                 })
                 .FirstOrDefault();
+
+            return new BasicPersonalDataResponse
+            {
+                Name = basicDataFromDb.Name,
+                PersonalDataDescriptionLines = basicDataFromDb.PersonalDataDescriptionLines
+                        .ToPersonalDataDescriptionLineResponseList(),
+                PhotoPath = basicDataFromDb.PhotoPath
+            };
         }
         
         public ContactResponse GetContactData()

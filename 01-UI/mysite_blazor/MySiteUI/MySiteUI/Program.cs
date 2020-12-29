@@ -15,7 +15,6 @@ namespace MySiteUI
             WebAssemblyHostBuilder builder = WebAssemblyHostBuilder.CreateDefault(args);
             builder.RootComponents.Add<App>("app");
 
-            builder.AddHttpService<IPersonalDataService, PersonalDataService>();
             builder.AddHttpService<IBasicPersonalDataService, BasicPersonalDataService>();
             builder.AddHttpService<IResumeService, ResumeService>();
             builder.AddHttpService<IContactDataService, ContactDataService>();
