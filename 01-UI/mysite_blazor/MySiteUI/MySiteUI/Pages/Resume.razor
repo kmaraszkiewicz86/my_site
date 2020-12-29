@@ -4,83 +4,134 @@
 
 @if (ResumeResponse != null)
 {
-    <section class="pt-page pt-page-3 pt-page-current" data-id="resume">
-        <div class="border-block-top-110"></div>
-        <div class="section-inner">
-            <div class="section-title-block">
-                <div class="section-title-wrapper">
-                    <h2 class="section-title">Resume</h2>
-                    <h5 class="section-description">@ResumeResponse.YearsOfExpirience Years of Experience</h5>
-                </div>
-            </div>
+    <section class="title-section text-left text-sm-center revealator-slideup revealator-once revealator-delay1">
+        <h1>ABOUT <span>ME</span></h1>
+        <span class="title-bg">Resume</span>
+    </section>
 
+    <section class="main-content revealator-slideup revealator-once revealator-delay1">
+        <div class="container">
             <div class="row">
-                <div class="col-sm-6 col-md-4 subpage-block">
-                    <div class="block-title">
-                        <h3>Education</h3>
-                    </div>
-                    <div class="timeline">
-                        <!-- Single event -->
-
-                        @foreach (var eductation in ResumeResponse.Educations)
-                        {
-                            <div class="timeline-event te-primary">
-                                <h5 class="event-date">@eductation.StartYear - @eductation.EndYear</h5>
-                                <h4 class="event-name">Specialization Course</h4>
-                                <span class="event-description">@eductation.SchoolName</span>
-                                <p>@eductation.EducationDescription</p>
-                            </div>
-                        }
-                    </div>
-                </div>
-
-                <div class="col-sm-6 col-md-4 subpage-block">
-                    <div class="block-title">
-                        <h3>Experience</h3>
-                    </div>
-                    <div class="timeline">
-
-                        @foreach (var expirience in ResumeResponse.Expiriences)
-                        {
-                            <div class="timeline-event te-primary">
-                                <h5 class="event-date">@PrintDate(expirience.StartDate) - @PrintDate(expirience.EndDate)</h5>
-                                <h4 class="event-name">@expirience.Position</h4>
-                                <span class="event-description">@expirience.CompanyName</span>
-
-                                @foreach(var description in expirience.ExpirienceDescriptionLines)
-                                {
-                                    <p>@description.Line</p>
-                                }
-
-                                <p>@expirience.UsedSkills</p>
-                            </div>
-                        }
+                <!-- Personal Info Starts -->
+                <div class="col-12 col-lg-5 col-xl-6">
+                    <div class="row">
+                        <div class="col-12">
+                            <h3 class="text-uppercase custom-title mb-0 ft-wt-600">personal infos</h3>
+                        </div>
+                        <div class="col-12 d-block d-sm-none">
+                            <img src="http://via.placeholder.com/300x300.jpg" class="img-fluid main-img-mobile" alt="my picture" />
+                        </div>
+                        <div class="col-6">
+                            <ul class="about-list list-unstyled open-sans-font">
+                                <li> <span class="title">first name :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Steve</span> </li>
+                                <li> <span class="title">last name :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Milner</span> </li>
+                                <li> <span class="title">Age :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">27 Years</span> </li>
+                                <li> <span class="title">Nationality :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Tunisian</span> </li>
+                                <li> <span class="title">Freelance :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Available</span> </li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="about-list list-unstyled open-sans-font">
+                                <li> <span class="title">Address :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">Tunis</span> </li>
+                                <li> <span class="title">phone :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">+21621184010</span> </li>
+                                <li> <span class="title">Email :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">you@mail.com</span> </li>
+                                <li> <span class="title">Skype :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">steve.milner</span> </li>
+                                <li> <span class="title">langages :</span> <span class="value d-block d-sm-inline-block d-lg-block d-xl-inline-block">French, English</span> </li>
+                            </ul>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <a @onclick="async () => await DownloadCV()" class="btn btn-download">Download CV</a>
+                        </div>
                     </div>
                 </div>
-
-                <div class="col-sm-6 col-md-4 subpage-block">
-                    <div class="block-title">
-                        <h3>Coding Skills</h3>
-                    </div>
-                    <div class="skills-info">
-
-                        @foreach (var skill in ResumeResponse.Skills)
-                        {
-                            <h4>@skill.Name</h4>
-                            <div class="skill-container">
-                                <div class="skill-percentage skill-9"></div>
+                <!-- Personal Info Ends -->
+                <!-- Boxes Starts -->
+                <div class="col-12 col-lg-7 col-xl-6 mt-5 mt-lg-0">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="box-stats with-margin">
+                                <h3 class="poppins-font position-relative">@ResumeResponse.YearsOfExpirience</h3>
+                                <p class="open-sans-font m-0 position-relative text-uppercase">years of <span class="d-block">experience</span></p>
                             </div>
-                        }
+                        </div>
                     </div>
                 </div>
+                <!-- Boxes Ends -->
             </div>
+            <hr class="separator">
+            <!-- Skills Starts -->
             <div class="row">
-                <div class="col-sm-12 col-md-12">
-                    <div class="download-cv-block">
-                        <a class="button" target="_blank" @onclick="async () => await DownloadCV()" >Download CV</a>
+                <div class="col-12">
+                    <h3 class="text-uppercase pb-4 pb-sm-5 mb-3 mb-sm-0 text-left text-sm-center custom-title ft-wt-600">My Skills</h3>
+                </div>
+
+                @foreach (var skill in ResumeResponse.Skills)
+                {
+                    <div class="col-6 col-md-3 mb-3 mb-sm-5">
+                        <div class="c100 p25">
+                            <span>100%</span>
+                            <div class="slice">
+                                <div class="bar"></div>
+                                <div class="fill"></div>
+                            </div>
+                        </div>
+                        <h6 class="text-uppercase open-sans-font text-center mt-2 mt-sm-4">@skill.Name</h6>
+                    </div>
+
+                    <h4></h4>
+                    <div class="skill-container">
+                        <div class="skill-percentage skill-9"></div>
+                    </div>
+                }
+            </div>
+            <!-- Skills Ends -->
+            <hr class="separator mt-1">
+            <!-- Experience & Education Starts -->
+            <div class="row">
+                <div class="col-12">
+                    <h3 class="text-uppercase pb-5 mb-0 text-left text-sm-center custom-title ft-wt-600">Experience <span>&</span> Education</h3>
+                </div>
+                <div class="col-lg-6 m-15px-tb">
+                    <div class="resume-box">
+                        <ul>
+                            @foreach (var expirience in ResumeResponse.Expiriences)
+                            {
+                                <li>
+                                    <div class="icon">
+                                        <i class="fa fa-briefcase"></i>
+                                    </div>
+                                    <span class="time open-sans-font text-uppercase">@PrintDate(expirience.StartDate) - @PrintDate(expirience.EndDate)</span>
+                                    <h5 class="poppins-font text-uppercase">@expirience.Position <span class="place open-sans-font">@expirience.CompanyName</span></h5>
+                                    @foreach (var description in expirience.ExpirienceDescriptionLines)
+                                    {
+                                        <p>@description.Line</p>
+                                    }
+
+                                    <p class="open-sans-font">@expirience.UsedSkills </p>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6 m-15px-tb">
+                    <div class="resume-box">
+                        <ul>
+                            @foreach (var eductation in ResumeResponse.Educations)
+                            {
+                                <li>
+                                    <div class="icon">
+                                        <i class="fa fa-graduation-cap"></i>
+                                    </div>
+                                    <span class="time open-sans-font text-uppercase">@eductation.StartYear - @eductation.EndYear</span>
+                                    <h5 class="poppins-font text-uppercase">Specialization Course <span class="place open-sans-font">@eductation.SchoolName</span></h5>
+                                    <p class="open-sans-font">@eductation.EducationDescription</p>
+                                </li>
+                            }
+                        </ul>
                     </div>
                 </div>
             </div>
+            <!-- Experience & Education Ends -->
         </div>
     </section>
 }

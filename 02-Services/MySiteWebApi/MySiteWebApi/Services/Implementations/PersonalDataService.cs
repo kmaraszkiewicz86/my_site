@@ -21,18 +21,13 @@ namespace MySiteWebApi.Services.Implementations
         {
             var basicDataFromDb = _db.PersonalData
                 .Include(p => p.PersonalDataDescriptionLines)
-                .Select(p => new
-                {
-                    Name = p.Name,
-                    PersonalDataDescriptionLines = p.PersonalDataDescriptionLines,
-                    PhotoPath = p.PhotoPath
-                })
                 .FirstOrDefault();
 
             return new BasicPersonalDataResponse
             {
                 Name = basicDataFromDb.Name,
                 PersonalDataDescriptionLines = basicDataFromDb.PersonalDataDescriptionLines
+                        .OrderBy(p => p.Priority)
                         .ToPersonalDataDescriptionLineResponseList(),
                 PhotoPath = basicDataFromDb.PhotoPath
             };

@@ -20,10 +20,10 @@
                     @foreach (var personalDataDescriptionLine in basicPersonalDataResponse.PersonalDataDescriptionLines)
                     {
                         <p class="open-sans-font">
-                            @personalDataDescriptionLine
+                            @personalDataDescriptionLine.Line
                         </p>
                     }
-                    <NavLink href="@LinkName.AboutMe" class="btn btn-about">
+                    <NavLink href="@LinkName.Resume" class="btn btn-about">
                         more about me
                     </NavLink>
                 </div>

@@ -10,9 +10,9 @@
                 <h2>Home</h2>
             </NavLink>
         </li>
-        <li @onclick="(() => ClickOnLink(LinkName.AboutMe))" class="icon-box @GetCssValueForLink(LinkName.AboutMe)">
+        <li @onclick="(() => ClickOnLink(LinkName.Resume))" class="icon-box @GetCssValueForLink(LinkName.Resume)">
             <i class="fa fa-user"></i>
-            <NavLink href="@LinkName.AboutMe">
+            <NavLink href="@LinkName.Resume">
                 <h2>About</h2>
             </NavLink>
         </li>
@@ -37,8 +37,8 @@
                         <i class="fa fa-home"></i><span>Home</span>
                     </NavLink>
                 </li>
-                <li @onclick="(() => ClickOnLink(LinkName.AboutMe))" class="@GetCssValueForLink(LinkName.AboutMe)" >
-                    <NavLink href="@LinkName.AboutMe">
+                <li @onclick="(() => ClickOnLink(LinkName.Resume))" class="@GetCssValueForLink(LinkName.Resume)" >
+                    <NavLink href="@LinkName.Resume">
                         <i class="fa fa-user"></i><span>About</span>
                     </NavLink>
                 </li>

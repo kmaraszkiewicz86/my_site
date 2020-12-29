@@ -1,42 +1,26 @@
 ﻿@inherits EmailFormComponent
 
-<div class="col-sm-6 col-md-6 subpage-block">
-    <div class="block-title">
-        <h3>Contact Form</h3>
-    </div>
+<EditForm Model="emailRequest"
+          OnValidSubmit="@OnValidEmailSendSubmitAsync"
+          class="contactform">
 
-    <EditForm Model="emailRequest"
-              OnValidSubmit="@OnValidEmailSendSubmitAsync"
-              class="contact-form">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <EmailError IsSent="@isSent" IsValid="@isValid" ErrorMessage="@errorMessage" />
 
-        <DataAnnotationsValidator />
-        <ValidationSummary />
-        <EmailError IsSent="@isSent" IsValid="@isValid" ErrorMessage="@errorMessage" />
-
-        <div class="controls">
-            <div class="form-group">
-                <InputText @bind-Value="@emailRequest.Name" id="form_name" type="text" name="name" class="form-control" placeholder="Full Name" required="required" data-error="Name is required." />
-                <div class="form-control-border"></div>
-                <i class="form-control-icon pe-7s-user"></i>
-                <div class="help-block with-errors"></div>
-            </div>
-
-            <div class="form-group">
-                <InputText @bind-Value="@emailRequest.Email" id="form_name" type="text" name="name" class="form-control" placeholder="Full Name" required="required" data-error="Name is required." />
-                <div class="form-control-border"></div>
-                <i class="form-control-icon pe-7s-mail"></i>
-                <div class="help-block with-errors"></div>
-            </div>
-
-            <div class="form-group">
-                <InputTextArea @bind-Value="@emailRequest.Message" id="form_name" type="text" name="name" class="form-control" placeholder="Full Name" required="required" data-error="Name is required." />
-                <div class="form-control-border"></div>
-                <i class="form-control-icon pe-7s-comment"></i>
-                <div class="help-block with-errors"></div>
-            </div>
-
-            <input type="submit" class="button btn-send" value="Send message">
+    <div class="row">
+        <div class="col-12 col-md-4">
+            <InputText @bind-Value="@emailRequest.Name" placeholder="YOUR NAME" />
         </div>
-
-    </EditForm>
-</div>
+        <div class="col-12 col-md-4">
+            <InputText @bind-Value="@emailRequest.Email" placeholder="YOUR EMAIL" />
+        </div>
+        <div class="col-12">
+            <InputTextArea @bind-Value="@emailRequest.Message" placeholder="YOUR MESSAGE" />
+            <button type="submit" class="btn btn-contact">Send Message</button>
+        </div>
+        <div class="col-12 form-message">
+            <span class="output_message text-center font-weight-600 text-uppercase"></span>
+        </div>
+    </div>
+</EditForm>
