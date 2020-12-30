@@ -1,4 +1,5 @@
-﻿using Microsoft.JSInterop;
+﻿using System.Threading.Tasks;
+using Microsoft.JSInterop;
 
 namespace MySiteUI.Extensions
 {
@@ -8,11 +9,11 @@ namespace MySiteUI.Extensions
                 "scriptInitializer"
         };
 
-        public static void ExecuteRequiredJavascriptFunctions(this IJSRuntime jsRuntime)
+        public static async Task ExecuteRequiredJavascriptFunctionsAsync(this IJSRuntime jsRuntime)
         {
             foreach (var scriptPath in _scriptPaths)
             {
-                jsRuntime.InvokeVoidAsync(scriptPath);
+                await jsRuntime.InvokeVoidAsync(scriptPath);
             }
         }
     }

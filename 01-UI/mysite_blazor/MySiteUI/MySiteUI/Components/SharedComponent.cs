@@ -1,21 +1,20 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using System.Threading.Tasks;
+using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
-using MySiteUI.Extensions;
 
 namespace MySiteUI.Components
 {
-    public class SharedComponent: ComponentBase
+    public abstract class SharedComponent: ComponentBase
     {
         [Inject]
         public IJSRuntime JsRuntime { get; set; }
 
-        protected override void OnAfterRender(bool firstRender)
+        protected abstract string BodyClassName { get; }
+
+        protected override async Task OnAfterRenderAsync(bool firstRender)
         {
-            if (firstRender)
-            {
-                JsRuntime.ExecuteRequiredJavascriptFunctions();
-                StateHasChanged();
-            }
+            await JsRuntime.InvokeVoidAsync("changeBodyClassName", new string[] { BodyClassName });
+            await base.OnAfterRenderAsync(firstRender);
         }
     }
 }

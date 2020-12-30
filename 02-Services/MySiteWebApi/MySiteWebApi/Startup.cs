@@ -10,6 +10,8 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using MySiteShared.Models;
 using MySiteWebApi.Core;
+using MySiteWebApi.Filters;
+using MySiteWebApi.Midlewares;
 using MySiteWebApi.Services.Implementations;
 using MySiteWebApi.Services.Interfaces;
 
@@ -33,7 +35,7 @@ namespace MySiteWebApi
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["iMacIzabelaMaraszkiewiczIt"]);
+                    .GetSection("StringConnections")["Production"]);
             });
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>
@@ -67,7 +69,7 @@ namespace MySiteWebApi
             {
                 options.AddPolicy("localhost", builder =>
                 {
-                    builder.WithOrigins("http://localhost:4200", "http://kmaraszkiewicz86.pl")
+                    builder.WithOrigins("http://localhost:5000", "http://kmaraszkiewicz86.pl")
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials();
@@ -79,8 +81,6 @@ namespace MySiteWebApi
                 options.HeaderName = "X-XSRF-TOKEN";
             });
 
-            
-
             services.Configure<EmailSettings>(Configuration.GetSection(nameof(EmailSettings)));
 
             services.AddScoped<IUserService, UserService>();
@@ -91,8 +91,8 @@ namespace MySiteWebApi
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IResumeService, ResumeService>();
 
-            services.AddMvc();
-            services.AddControllers();
+            services.AddMvc(options => options.Filters.Add<ModalStateActionFilter>());
+            services.AddControllers(options => options.AllowEmptyInputInBodyModelBinding = true);
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -104,9 +104,11 @@ namespace MySiteWebApi
                 app.UseStatusCodePages();
             }
 
+            app.UseMiddleware(typeof(ExceptionHandlerMiddleware));
+
             app.UseRouting();
 
-            app.UseCors();
+            app.UseCors("localhost");
 
             app.UseAuthentication();
 

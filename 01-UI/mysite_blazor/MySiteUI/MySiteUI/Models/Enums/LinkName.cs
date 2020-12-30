@@ -4,8 +4,7 @@
     {
         None = 0,
         Home = 1,
-        AboutMe = 2,
-        Resume = 3,
-        Contact = 4
+        Resume = 2,
+        Contact = 3
     }
 }

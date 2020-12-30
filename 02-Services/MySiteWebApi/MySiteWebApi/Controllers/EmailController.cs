@@ -15,7 +15,6 @@ namespace MySiteWebApi.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public IActionResult Send([FromBody] EmailRequest model)
         {
             return OnWork(() =>

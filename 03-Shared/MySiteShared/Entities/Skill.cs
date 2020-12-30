@@ -9,6 +9,9 @@ namespace MySiteShared.Entities
         [Required]
         public string Name { get; set; }
 
+        [Required]
+        public int Percentages { get; set; }
+
         public int ResumeId { get; set; }
 
         [Required]

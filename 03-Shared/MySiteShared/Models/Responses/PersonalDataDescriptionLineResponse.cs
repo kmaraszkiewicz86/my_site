@@ -9,8 +9,5 @@ namespace MySiteShared.Models.Responses
         public string Line { get; set; }
 
         public int PersonalDataId { get; set; }
-
-        public PersonalDataResponse PersonalData { get; set; }
-
     }
 }

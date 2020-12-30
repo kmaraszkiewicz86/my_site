@@ -1,0 +1,32 @@
+﻿@inherits EmailFormComponent
+
+<EditForm Model="emailRequest"
+          OnValidSubmit="@OnValidEmailSendSubmitAsync"
+          class="contactform">
+
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    @if (!string.IsNullOrWhiteSpace(message))
+    {
+        <div class="messages">
+            <p class="highlighted-text">@message</p>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-12 col-md-4">
+            <InputText @bind-Value="@emailRequest.Name" type="text" placeholder="YOUR NAME" />
+        </div>
+        <div class="col-12 col-md-4">
+            <InputText @bind-Value="@emailRequest.Email" type="text" placeholder="YOUR EMAIL" />
+        </div>
+        <div class="col-12">
+            <InputTextArea @bind-Value="@emailRequest.Message" placeholder="YOUR MESSAGE" />
+            <button type="submit" class="btn btn-contact">Send Message</button>
+        </div>
+        <div class="col-12 form-message">
+            <span class="output_message text-center font-weight-600 text-uppercase"></span>
+        </div>
+    </div>
+</EditForm>

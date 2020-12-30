@@ -2,7 +2,10 @@
 
 namespace MySiteWebApi.Services.Interfaces
 {
-    public interface IPersonalDataService: IBaseService<PersonalDataResponse>
+    public interface IPersonalDataService
     {
+        BasicPersonalDataResponse GetBasicData();
+
+        ContactResponse GetContactData();
     }
 }

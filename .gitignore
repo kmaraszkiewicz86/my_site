@@ -51,3 +51,6 @@ obj
 /01-UI/mySite/debug.log
 MySiteWebApi.csproj
 /02-Services/MySiteWebApi/MySiteWebApi/MySiteWebApi.csproj.user
+/01-UI/mysite_blazor/MySiteUI/MySiteUI/MySiteUI.csproj.user
+/01-UI/mobile/mySiteKM/mySiteKM.iOS/mySiteKM.iOS.csproj.user
+/01-UI/mobile/mySiteKM/mySiteKM.Android/mySiteKM.Android.csproj.user

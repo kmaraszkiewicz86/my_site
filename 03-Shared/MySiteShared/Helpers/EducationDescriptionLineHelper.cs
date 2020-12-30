@@ -25,5 +25,14 @@ namespace MySiteShared.Helpers
             return expirienceDescriptionLine?.Select(ToEducationDescriptionLineResponse)
                 ?? new List<EducationDescriptionLineResponse>();
         }
+
+        public static string ToEducationDescriptionInString(
+            this IEnumerable<EducationDescriptionLine> expirienceDescriptionLine)
+        {
+            if (expirienceDescriptionLine == null)
+                return string.Empty;
+
+            return string.Join(", ", expirienceDescriptionLine?.Select(e => e.Line));
+        }
     }
 }

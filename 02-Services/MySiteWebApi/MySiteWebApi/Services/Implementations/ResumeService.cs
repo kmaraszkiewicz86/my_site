@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Helpers;
 using MySiteShared.Models.Responses;
@@ -16,14 +17,17 @@ namespace MySiteWebApi.Services.Implementations
             _db = db;
         }
 
-        public IEnumerable<ResumeResponse> GetAll()
+        public ResumeResponse Get()
         {
+            var personalData = _db.PersonalData.FirstOrDefault();
+
             return _db.Resumes.Include(r => r.Skills)
                 .Include(r => r.Expirience)
                 .ThenInclude(e => e.ExpirienceDescriptionLines)
                 .Include(r => r.Education)
                 .ThenInclude(e => e.EducationDescriptionLines)
-                .ToEducationResponseList();
+                .FirstOrDefault()
+                .ToEducationResponse(personalData);
         }
     }
 }

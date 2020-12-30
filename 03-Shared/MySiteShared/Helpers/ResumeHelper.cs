@@ -1,30 +1,33 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using MySiteShared.Entities;
+﻿using MySiteShared.Entities;
 using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Helpers
 {
     public static class ResumeHelper
     {
-        public static ResumeResponse ToSkillResponse(
-            this Resume resume)
+        public static ResumeResponse ToEducationResponse(
+            this Resume resume, 
+            PersonalData personalData)
         {
+            if (resume == null)
+                return new ResumeResponse();
+
             return new ResumeResponse
             {
                 Id = resume.Id,
+                Name = personalData.Name,
+                Age = personalData.Age,
+                Residence = personalData.Residance,
+                PhotoPath = personalData.PhotoPath,
+                Address = personalData.Addres,
+                Phone = personalData.Phone,
+                Email = personalData.Email,
                 YearsOfExpirience = resume.YearsOfExpirience,
                 CvPath = resume.CvPath,
                 Skills = resume.Skills.ToSkillResponseList(),
-                Education = resume.Education.ToEducationResponseList(),
-                Expirience = resume.Expirience.ToExpirienceResponseList()
+                Educations = resume.Education.ToEducationResponseList(),
+                Expiriences = resume.Expirience.ToExpirienceResponseList()
             };
-        }
-
-        public static IEnumerable<ResumeResponse> ToEducationResponseList(
-            this IEnumerable<Resume> resumeItems)
-        {
-            return resumeItems?.Select(ToSkillResponse) ?? new List<ResumeResponse>();
         }
     }
 }

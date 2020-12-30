@@ -19,8 +19,8 @@ namespace MySiteShared.Helpers
                 SpecializationName = education.SpecializationName,
                 Priority = education.Priority,
                 ResumeId = education.ResumeId,
-                EducationDescriptionLines = education.EducationDescriptionLines
-                    .ToEducationDescriptionLineResponseList()
+                EducationDescription = education.EducationDescriptionLines
+                    .ToEducationDescriptionInString()
 
             };
         }
