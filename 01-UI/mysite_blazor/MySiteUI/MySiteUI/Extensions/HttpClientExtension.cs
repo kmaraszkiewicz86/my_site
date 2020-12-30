@@ -6,7 +6,7 @@ namespace MySiteUI.Extensions
 {
     public static class HttpClientExtension
     {
-        private static string _baseUrl = "http://localhost:5555/";
+        private static string _baseUrl = "http://mysite.kmaraszkiewicz86.pl/";
 
         public static void AddHttpService<TClient, TImplementation>(this WebAssemblyHostBuilder builder)
             where TClient : class

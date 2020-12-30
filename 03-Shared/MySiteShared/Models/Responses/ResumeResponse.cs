@@ -19,6 +19,8 @@ namespace MySiteShared.Models.Responses
 
         public string Email { get; set; }
 
+        public string PhotoPath { get; set; }
+
         [Required]
         [Range(1, 100)]
         public int YearsOfExpirience { get; set; }

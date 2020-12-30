@@ -18,6 +18,7 @@ namespace MySiteShared.Helpers
                 Name = personalData.Name,
                 Age = personalData.Age,
                 Residence = personalData.Residance,
+                PhotoPath = personalData.PhotoPath,
                 Address = personalData.Addres,
                 Phone = personalData.Phone,
                 Email = personalData.Email,

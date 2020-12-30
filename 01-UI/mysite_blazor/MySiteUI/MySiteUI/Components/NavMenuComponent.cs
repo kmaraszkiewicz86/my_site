@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using System.Threading.Tasks;
+using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using MySiteUI.Models.Enums;
 using MySiteUI.Services.Caches;
 
@@ -7,11 +9,32 @@ namespace MySiteUI.Components
     public class NavMenuComponent : ComponentBase
     {
         [Inject]
+        public NavigationManager NavigationManager { get; set; }
+
+        [Inject]
         public INavigationCssForLinkBridge NavigationCssForLinkCache { get; set; }
+
+        [Inject]
+        public IJSRuntime JSRuntime { get; set; }
+
+        protected bool hideMobileMenu = true;
+
+        protected string mobileMenuStyle
+        {
+            get
+            {
+                return hideMobileMenu ? "display: none;" : "";
+            }
+        }
 
         protected override void OnInitialized()
         {
             NavigationCssForLinkCache.SetUpActiveLinkNameBasedOnUrl();
+        }
+
+        protected override void OnAfterRender(bool firstRender)
+        {
+            hideMobileMenu = true;
         }
 
         public void ClickOnLink(LinkName linkName)
@@ -20,8 +43,16 @@ namespace MySiteUI.Components
             StateHasChanged();
         }
 
+        public void ToggleMobileMenu()
+        {
+            hideMobileMenu = !hideMobileMenu;
+            StateHasChanged();
+        }
+
         public string GetCssValueForLink(LinkName linkName)
         {
+            var uri = NavigationManager.Uri;
+
             return NavigationCssForLinkCache.GetCssActiveClassOrDefaultForLink(linkName);
         }
     }
