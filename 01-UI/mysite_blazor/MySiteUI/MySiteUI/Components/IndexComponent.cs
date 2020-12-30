@@ -5,12 +5,14 @@ using MySiteUI.Services.Interfaces;
 
 namespace MySiteUI.Components
 {
-    public class IndexComponent : ComponentBase
+    public class IndexComponent : SharedComponent
     {
         [Inject]
         public IBasicPersonalDataService BasicPersonalDataService { get; set; }
 
         protected BasicPersonalDataResponse basicPersonalDataResponse;
+
+        protected override string BodyClassName => "home";
 
         protected override async Task OnInitializedAsync()
         {

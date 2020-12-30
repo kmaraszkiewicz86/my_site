@@ -2,7 +2,12 @@
 /* YELLOW #ffb400
 ====================================================================== */
 
+.highlighted-text, .validation-message {
+	color: #ffb400;
+}
+
 .home h1,
+.title p,
 .about .box-stats h3,
 .title-section h1 span,
 #menu li.active a,
@@ -13,7 +18,7 @@ body.light #menu li.active a,
 .portfolio .slideshow figcaption h3,
 .portfolio .slideshow a,
 .portfolio .grid figure:hover figcaption,
-.blog-post .meta i{
+.blog-post .meta i {
 	color: #ffb400;
 }
 .about .resume-box .icon,

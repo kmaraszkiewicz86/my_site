@@ -1,5 +1,4 @@
-﻿using System;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using MySiteShared.Models.Requests;
 using MySiteUI.Exceptions;
@@ -14,11 +13,7 @@ namespace MySiteUI.Components
 
         protected EmailRequest emailRequest = new EmailRequest();
 
-        protected string errorMessage;
-
-        protected bool isValid;
-
-        protected bool isSent;
+        protected string message;
 
         public async Task OnValidEmailSendSubmitAsync()
         {
@@ -26,20 +21,15 @@ namespace MySiteUI.Components
             {
                 await EmailService.SendAsync(emailRequest);
 
-                isValid = true;
-                isSent = true;
+                message = "The email sent with success";
             }
             catch (ResponseErrorException responseErrorException)
             {
-                isValid = false;
-                isSent = true;
-                errorMessage = responseErrorException.Message;
+                message = $"The email doesnt sent, server return error: {responseErrorException.Message}";
             }
             catch
             {
-                isValid = false;
-                isSent = true;
-                errorMessage = "The unknown errors occoured. Please try again later.";
+                message = "The unknown errors occoured. Please try again later.";
             }
         }
     }

@@ -6,14 +6,20 @@
 
     <DataAnnotationsValidator />
     <ValidationSummary />
-    <EmailError IsSent="@isSent" IsValid="@isValid" ErrorMessage="@errorMessage" />
+
+    @if (!string.IsNullOrWhiteSpace(message))
+    {
+        <div class="messages">
+            <p class="highlighted-text">@message</p>
+        </div>
+    }
 
     <div class="row">
         <div class="col-12 col-md-4">
-            <InputText @bind-Value="@emailRequest.Name" placeholder="YOUR NAME" />
+            <InputText @bind-Value="@emailRequest.Name" type="text" placeholder="YOUR NAME" />
         </div>
         <div class="col-12 col-md-4">
-            <InputText @bind-Value="@emailRequest.Email" placeholder="YOUR EMAIL" />
+            <InputText @bind-Value="@emailRequest.Email" type="text" placeholder="YOUR EMAIL" />
         </div>
         <div class="col-12">
             <InputTextArea @bind-Value="@emailRequest.Message" placeholder="YOUR MESSAGE" />
