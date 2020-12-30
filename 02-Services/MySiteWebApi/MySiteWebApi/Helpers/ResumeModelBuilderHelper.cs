@@ -146,140 +146,184 @@ namespace MySiteWebApi.Helpers
                     Id = 1,
                     Name = ".NET, .NET Core (C#)",
                     ResumeId = _entities.First().Id,
+                    Percentages = 90,
                     Priority = 1
                 },
                 new Skill
                 {
                     Id = 2,
-                    Name = "IOS Development / Swift",
+                    Name = "Xamarin Forms",
                     ResumeId = _entities.First().Id,
+                    Percentages = 60,
                     Priority = 2
                 },
                 new Skill
                 {
                     Id = 3,
-                    Name = "ASP.NET Core",
+                    Name = ".Blazor",
                     ResumeId = _entities.First().Id,
+                    Percentages = 70,
                     Priority = 3
                 },
                 new Skill
                 {
                     Id = 4,
-                    Name = "ASP.NET MVC 5",
+                    Name = "IOS Development / Swift",
                     ResumeId = _entities.First().Id,
+                    Percentages = 50,
                     Priority = 4
                 },
                 new Skill
                 {
                     Id = 5,
-                    Name = "Windows Forms",
+                    Name = "ASP.NET Core",
                     ResumeId = _entities.First().Id,
+                    Percentages = 80,
                     Priority = 5
                 },
                 new Skill
                 {
                     Id = 6,
-                    Name = "SQL Server / TSQL",
+                    Name = "ASP.NET MVC 5",
                     ResumeId = _entities.First().Id,
+                    Percentages = 60,
                     Priority = 6
                 },
                 new Skill
                 {
                     Id = 7,
-                    Name = "Entity Framework",
+                    Name = "Windows Forms",
                     ResumeId = _entities.First().Id,
+                    Percentages = 60,
                     Priority = 7
                 },
                 new Skill
                 {
                     Id = 8,
-                    Name = "nHibernate",
+                    Name = "SQL Server / TSQL",
                     ResumeId = _entities.First().Id,
+                    Percentages = 70,
                     Priority = 8
                 },
                 new Skill
                 {
                     Id = 9,
-                    Name = "Angular",
+                    Name = "Oracle / PL SQL",
                     ResumeId = _entities.First().Id,
+                    Percentages = 70,
                     Priority = 9
                 },
                 new Skill
                 {
                     Id = 10,
-                    Name = "jQuery",
+                    Name = "Entity Framework",
                     ResumeId = _entities.First().Id,
+                    Percentages = 70,
                     Priority = 10
                 },
                 new Skill
                 {
                     Id = 11,
-                    Name = "Typescript",
+                    Name = "nHibernate",
                     ResumeId = _entities.First().Id,
+                    Percentages = 60,
                     Priority = 11
                 },
                 new Skill
                 {
                     Id = 12,
-                    Name = "Microsoft AZURE",
+                    Name = "Angular",
                     ResumeId = _entities.First().Id,
+                    Percentages = 30,
                     Priority = 12
                 },
                 new Skill
                 {
                     Id = 13,
-                    Name = "Redis",
+                    Name = "jQuery",
                     ResumeId = _entities.First().Id,
+                    Percentages = 50,
                     Priority = 13
                 },
                 new Skill
                 {
                     Id = 14,
-                    Name = "RabitMQ",
+                    Name = "Typescript",
                     ResumeId = _entities.First().Id,
+                    Percentages = 40,
                     Priority = 14
                 },
                 new Skill
                 {
                     Id = 15,
-                    Name = "SignalR",
+                    Name = "Microsoft AZURE",
                     ResumeId = _entities.First().Id,
+                    Percentages = 20,
                     Priority = 15
                 },
                 new Skill
                 {
                     Id = 16,
-                    Name = "Swagger",
+                    Name = "Redis",
                     ResumeId = _entities.First().Id,
+                    Percentages = 20,
                     Priority = 16
                 },
                 new Skill
                 {
                     Id = 17,
-                    Name = "Visual Studio",
+                    Name = "RabitMQ",
                     ResumeId = _entities.First().Id,
+                    Percentages = 30,
                     Priority = 17
                 },
                 new Skill
                 {
                     Id = 18,
-                    Name = "Rider / Resharper",
+                    Name = "SignalR",
                     ResumeId = _entities.First().Id,
+                    Percentages = 30,
                     Priority = 18
                 },
                 new Skill
                 {
                     Id = 19,
-                    Name = "Windows",
+                    Name = "Swagger",
                     ResumeId = _entities.First().Id,
+                    Percentages = 90,
                     Priority = 19
                 },
                 new Skill
                 {
                     Id = 20,
+                    Name = "Visual Studio",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 80,
+                    Priority = 20
+                },
+                new Skill
+                {
+                    Id = 21,
+                    Name = "Rider / Resharper",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 50,
+                    Priority = 21
+                },
+                new Skill
+                {
+                    Id = 22,
+                    Name = "Windows",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 80,
+                    Priority = 22
+                },
+                new Skill
+                {
+                    Id = 23,
                     Name = "MacOs / Unix systems",
                     ResumeId = _entities.First().Id,
-                    Priority = 20
+                    Percentages = 60,
+                    Priority = 23
                 }
 
             };

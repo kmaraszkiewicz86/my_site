@@ -38,6 +38,8 @@ namespace MySiteWebApi.Services.Implementations
             return _db.PersonalData
                 .Select(p => new ContactResponse
                 {
+                    Github = p.GitHub,
+                    LinkedIn = p.LinkedIn,
                     Residance = p.Residance,
                     Email = p.Email,
                     Phone = p.Phone

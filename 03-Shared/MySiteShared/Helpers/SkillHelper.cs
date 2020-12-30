@@ -14,6 +14,7 @@ namespace MySiteShared.Helpers
             {
                 Id = skill.Id,
                 Name = skill.Name,
+                Precentages = skill.Percentages,
                 Priority = skill.Priority,
                 ResumeId = skill.ResumeId
             };

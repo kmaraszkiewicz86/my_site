@@ -7,10 +7,22 @@ namespace MySiteShared.Models.Responses
     {
         public int Id { get; set; }
 
+        public string Name { get; set; }
+
+        public int Age { get; set; }
+
+        public string Residence { get; set; }
+
+        public string Address { get; set; }
+
+        public string Phone { get; set; }
+
+        public string Email { get; set; }
+
         [Required]
         [Range(1, 100)]
         public int YearsOfExpirience { get; set; }
-        
+
         [Required]
         public string CvPath { get; set; }
 

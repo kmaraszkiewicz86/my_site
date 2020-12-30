@@ -10,6 +10,9 @@ namespace MySiteShared.Models.Responses
         [Required]
         public string Name { get; set; }
 
+        [Required]
+        public int Precentages { get; set; }
+
         public int ResumeId { get; set; }
 
         [Required]

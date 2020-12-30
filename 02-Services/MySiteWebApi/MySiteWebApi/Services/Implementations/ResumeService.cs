@@ -19,13 +19,15 @@ namespace MySiteWebApi.Services.Implementations
 
         public ResumeResponse Get()
         {
+            var personalData = _db.PersonalData.FirstOrDefault();
+
             return _db.Resumes.Include(r => r.Skills)
                 .Include(r => r.Expirience)
                 .ThenInclude(e => e.ExpirienceDescriptionLines)
                 .Include(r => r.Education)
                 .ThenInclude(e => e.EducationDescriptionLines)
                 .FirstOrDefault()
-                .ToEducationResponse();
+                .ToEducationResponse(personalData);
         }
     }
 }
