@@ -27,7 +27,14 @@
     <!-- Mobile Menu Starts -->
     <nav role="navigation" class="d-block d-lg-none">
         <div id="menuToggle">
-            <input type="checkbox" @onclick="@ToggleMobileMenu" />
+            @if (hideMobileMenu)
+            {
+                <input type="checkbox" @onclick="@ToggleMobileMenu" />
+            }
+            else
+            {
+                <input type="checkbox" @onclick="@ToggleMobileMenu" checked />
+            }
             <span></span>
             <span></span>
             <span></span>
@@ -37,7 +44,7 @@
                         <i class="fa fa-home"></i><span>Home</span>
                     </NavLink>
                 </li>
-                <li @onclick="(() => ClickOnLink(LinkName.Resume))" class="@GetCssValueForLink(LinkName.Resume)" >
+                <li @onclick="(() => ClickOnLink(LinkName.Resume))" class="@GetCssValueForLink(LinkName.Resume)">
                     <NavLink href="@LinkName.Resume">
                         <i class="fa fa-user"></i><span>Resume</span>
                     </NavLink>

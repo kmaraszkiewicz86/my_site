@@ -1,5 +1,4 @@
-﻿using System.Threading.Tasks;
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using MySiteUI.Models.Enums;
 using MySiteUI.Services.Caches;
@@ -27,6 +26,14 @@ namespace MySiteUI.Components
             }
         }
 
+        protected string mobileMenuCheckboxValue
+        {
+            get
+            {
+                return hideMobileMenu ? "" : "checked";
+            }
+        }
+
         protected override void OnInitialized()
         {
             NavigationCssForLinkCache.SetUpActiveLinkNameBasedOnUrl();
@@ -40,6 +47,7 @@ namespace MySiteUI.Components
         public void ClickOnLink(LinkName linkName)
         {
             NavigationCssForLinkCache.CurrentLinkName = linkName;
+            hideMobileMenu = true;
             StateHasChanged();
         }
 
@@ -51,8 +59,6 @@ namespace MySiteUI.Components
 
         public string GetCssValueForLink(LinkName linkName)
         {
-            var uri = NavigationManager.Uri;
-
             return NavigationCssForLinkCache.GetCssActiveClassOrDefaultForLink(linkName);
         }
     }

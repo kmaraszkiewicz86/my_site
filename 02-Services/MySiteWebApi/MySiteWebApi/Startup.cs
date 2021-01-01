@@ -35,7 +35,7 @@ namespace MySiteWebApi
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["Production"]);
+                    .GetSection("StringConnections")["kmaraszkiewicz86windows"]);
             });
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>
