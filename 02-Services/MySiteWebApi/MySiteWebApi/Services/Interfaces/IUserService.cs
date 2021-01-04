@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using MySiteShared.Models;
 using MySiteShared.Models.Requests;
 
-namespace MySiteWebApi.Services.Interfaces
+namespace MySiteShared.Services.Interfaces
 {
     public interface IUserService
     {

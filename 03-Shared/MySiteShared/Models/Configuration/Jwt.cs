@@ -1,4 +1,4 @@
-﻿namespace MySiteWebApi.Models.Configuration
+﻿namespace MySiteShared.Models.Configuration
 {
     public class Jwt
     {

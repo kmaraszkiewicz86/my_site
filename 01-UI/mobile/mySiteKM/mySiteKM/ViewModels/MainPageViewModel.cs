@@ -1,15 +1,11 @@
-﻿using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using mySiteKM.Logic.Adapters.Interfaces;
+﻿using mySiteKM.Logic.Interfaces;
 using mySiteKM.Pages;
 using Xamarin.Forms;
 
 namespace mySiteKM.ViewModels
 {
-    public class MainPageViewModel : INotifyPropertyChanged
+    public class MainPageViewModel : BaseViewModel
     {
-        public event PropertyChangedEventHandler PropertyChanged;
-
         public Command LoginCommand
         {
             get => _loginCommand;
@@ -54,13 +50,7 @@ namespace mySiteKM.ViewModels
 
         private void RedirectToLoginPage()
         {
-            _navigationServiceAdapter.CurrentNavigation
-                .PushAsync(_navigationPageAdapter.CreateNewNavigationPage(_loginPage));
-        }
-
-        private void OnPropertyChanged([CallerMemberName] string propertName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertName));
+            _navigationServiceAdapter.CurrentNavigation.PushAsync(_loginPage);
         }
     }
 }

@@ -3,7 +3,7 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Entities;
 
-namespace MySiteWebApi.Helpers
+namespace MySiteShared.Helpers
 {
     public class PersonalDataModelBuilderHelper:
         ModelBuilderHelper<PersonalData, PersonalDataModelBuilderHelper>

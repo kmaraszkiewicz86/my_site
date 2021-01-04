@@ -1,4 +1,4 @@
-namespace MySiteWebApi.Services.Interfaces
+namespace MySiteShared.Services.Interfaces
 {
     public interface IStringCharactersRemover
     {

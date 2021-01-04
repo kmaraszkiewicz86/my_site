@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using MySiteWebApi.Core;
+using MySiteShared.Core;
 
-namespace MySiteWebApi.Migrations
+namespace MySiteShared.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20201118142214_add_name_column_for_presonal_data")]

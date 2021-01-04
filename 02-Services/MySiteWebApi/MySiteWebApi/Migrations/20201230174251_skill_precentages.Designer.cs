@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using MySiteWebApi.Core;
+using MySiteShared.Core;
 
-namespace MySiteWebApi.Migrations
+namespace MySiteShared.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20201230174251_skill_precentages")]

@@ -1,4 +1,5 @@
-﻿using Xamarin.Forms;
+﻿using mySiteKM.ViewModels;
+using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
 namespace mySiteKM.Pages
@@ -6,9 +7,11 @@ namespace mySiteKM.Pages
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class LoginPage : ContentPage
     {
-        public LoginPage()
+        public LoginPage(LoginPageViewModel loginPageViewModel)
         {
             InitializeComponent();
+
+            BindingContext = loginPageViewModel;
         }
     }
 }

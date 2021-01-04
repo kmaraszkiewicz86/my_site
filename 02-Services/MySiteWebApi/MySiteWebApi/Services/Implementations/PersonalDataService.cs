@@ -3,10 +3,10 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Helpers;
 using MySiteShared.Models.Responses;
-using MySiteWebApi.Core;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Core;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Services.Implementations
+namespace MySiteShared.Services.Implementations
 {
     public class PersonalDataService: IPersonalDataService
     {

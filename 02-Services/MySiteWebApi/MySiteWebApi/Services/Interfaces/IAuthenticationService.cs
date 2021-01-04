@@ -1,7 +1,7 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 
-namespace MySiteWebApi.Services.Interfaces
+namespace MySiteShared.Services.Interfaces
 {
     public interface IAuthenticationService
     {

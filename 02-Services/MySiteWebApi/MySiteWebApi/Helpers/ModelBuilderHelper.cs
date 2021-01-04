@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace MySiteWebApi.Helpers
+namespace MySiteShared.Helpers
 {
     public abstract class ModelBuilderHelper<TEntity, TReturnClass>
         where TEntity: class

@@ -2,9 +2,9 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Entities;
-using MySiteWebApi.Helpers;
+using MySiteShared.Helpers;
 
-namespace MySiteWebApi.Core
+namespace MySiteShared.Core
 {
     public class AppDbContext: IdentityDbContext<IdentityUser>
     {

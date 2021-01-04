@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace MySiteWebApi.Migrations
+namespace MySiteShared.Migrations
 {
     public partial class add_name_column_for_presonal_data : Migration
     {

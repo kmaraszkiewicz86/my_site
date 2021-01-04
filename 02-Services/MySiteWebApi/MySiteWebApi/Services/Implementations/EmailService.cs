@@ -4,9 +4,9 @@ using System.Net.Mail;
 using Microsoft.Extensions.Options;
 using MySiteShared.Models;
 using MySiteShared.Models.Requests;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Services.Implementations
+namespace MySiteShared.Services.Implementations
 {
     public class EmailService: IEmailService
     {

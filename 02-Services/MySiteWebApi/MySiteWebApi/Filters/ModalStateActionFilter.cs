@@ -2,9 +2,9 @@
 using System.Linq;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using MySiteWebApi.Exceptions;
+using MySiteShared.Exceptions;
 
-namespace MySiteWebApi.Filters
+namespace MySiteShared.Filters
 {
     public class ModalStateActionFilter : IActionFilter
     {

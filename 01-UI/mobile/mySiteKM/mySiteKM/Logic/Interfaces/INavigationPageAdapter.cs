@@ -1,6 +1,6 @@
 ﻿using Xamarin.Forms;
 
-namespace mySiteKM.Logic.Adapters.Interfaces    
+namespace mySiteKM.Logic.Interfaces    
 {
     public interface INavigationPageAdapter
     {

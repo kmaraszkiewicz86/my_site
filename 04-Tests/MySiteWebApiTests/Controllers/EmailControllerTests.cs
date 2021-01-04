@@ -3,11 +3,11 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using MySiteShared.Models.Requests;
-using MySiteWebApi.Controllers;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Controllers;
+using MySiteShared.Services.Interfaces;
 using NUnit.Framework;
 
-namespace MySiteWebApi.Tests.Controllers
+namespace MySiteShared.Tests.Controllers
 {
     [TestFixture]
     public class EmailControllerTests

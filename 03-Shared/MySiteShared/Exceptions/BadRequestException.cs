@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace MySiteWebApi.Exceptions
+namespace MySiteShared.Exceptions
 {
     public class BadRequestException : Exception
     {

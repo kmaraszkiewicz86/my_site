@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace MySiteWebApi.Services.Interfaces
+namespace MySiteShared.Services.Interfaces
 {
     public interface IBaseService<TReturnModel>
         where TReturnModel : class

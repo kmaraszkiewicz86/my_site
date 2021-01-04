@@ -4,7 +4,7 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Entities;
 
-namespace MySiteWebApi.Helpers
+namespace MySiteShared.Helpers
 {
     public class ResumeModelBuilderHelper:
         ModelBuilderHelper<Resume, ResumeModelBuilderHelper>

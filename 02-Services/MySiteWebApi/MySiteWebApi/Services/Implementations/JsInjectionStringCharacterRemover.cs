@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Services.Implementations
+namespace MySiteShared.Services.Implementations
 {
     public class JsInjectionStringCharacterRemover: IStringCharactersRemover
     {

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace MySiteWebApi.Controllers
+namespace MySiteShared.Controllers
 {
     [Route("api/AntiForgeryToken")]
     public class AntiForgeryTokenController: ControllerBase

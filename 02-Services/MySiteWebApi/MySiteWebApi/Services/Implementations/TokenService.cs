@@ -7,9 +7,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using MySiteShared.Models.Requests;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Exceptions;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Services.Implementations
+namespace MySiteShared.Services.Implementations
 {
     public class TokenService : ITokenService
     {
@@ -28,7 +29,18 @@ namespace MySiteWebApi.Services.Implementations
 
         public async Task<string> CreateTokenAsync(UserCredentials userCredentials)
         {
+            if (userCredentials == null)
+            {
+                throw new BadRequestException("The model from request body is required");
+            }
+
             IdentityUser user = await _userService.FindUserAsync(userCredentials);
+
+            if (user == null)
+            {
+                throw new BadRequestException("The username or password is invalid");
+            }
+
             await _authenticationService.SignInAsync(user, userCredentials.Password);
 
             return GenerateTokenString(user);

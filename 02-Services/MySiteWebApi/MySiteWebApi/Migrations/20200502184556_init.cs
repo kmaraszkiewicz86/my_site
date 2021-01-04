@@ -1,7 +1,7 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace MySiteWebApi.Migrations
+namespace MySiteShared.Migrations
 {
     public partial class init : Migration
     {

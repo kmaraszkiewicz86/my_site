@@ -2,9 +2,12 @@
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using MySiteShared.Models.Responses;
-using MySiteWebApi.Exceptions;
+using MySiteShared.Exceptions;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Hosting;
+using System;
 
-namespace MySiteWebApi.Midlewares
+namespace MySiteShared.Midlewares
 {
     public class ExceptionHandlerMiddleware
     {
@@ -21,6 +24,13 @@ namespace MySiteWebApi.Midlewares
             {
                 await _next(context);
             }
+            catch (BadRequestException badReuestException)
+            {
+                var response = new Response(false,
+                    badReuestException.Message);
+
+                await WriteBodyAsync(context, response, 400);
+            }
             catch (ModelStateErrorsException exception)
             {
                 var response = new Response(false, 
@@ -29,10 +39,9 @@ namespace MySiteWebApi.Midlewares
 
                 await WriteBodyAsync(context, response, 400);
             }
-            catch 
+            catch (Exception unknownException)
             {
-                var response = new Response(false, "The error ocoured when trying to processing request");
-
+                var response = new Response(false, unknownException.Message);
                 await WriteBodyAsync(context, response, 500);
             }
         }

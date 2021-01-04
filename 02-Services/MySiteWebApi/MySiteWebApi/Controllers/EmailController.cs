@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using MySiteShared.Models.Requests;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Controllers
+namespace MySiteShared.Controllers
 {
     [Route("api/Email")]
     public class EmailController : BaseApiController
@@ -17,11 +17,8 @@ namespace MySiteWebApi.Controllers
         [HttpPost]
         public IActionResult Send([FromBody] EmailRequest model)
         {
-            return OnWork(() =>
-            {
-                _service.Send(model);
-                return Ok();
-            });
+            _service.Send(model);
+            return Ok();
         }
     }
 }

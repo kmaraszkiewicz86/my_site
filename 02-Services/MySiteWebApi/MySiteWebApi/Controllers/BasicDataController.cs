@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Controllers
+namespace MySiteShared.Controllers
 {
     [Route("api/BasicData")]
     [ApiController]

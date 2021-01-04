@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Controllers
+namespace MySiteShared.Controllers
 {
     [Route("api/Resume")]
     [ApiController]
@@ -17,7 +17,7 @@ namespace MySiteWebApi.Controllers
         [HttpGet]
         public IActionResult GetAll()
         {
-            return OnWork(() => Ok(_service.Get()));
+            return Ok(_service.Get());
         }
     }
 }

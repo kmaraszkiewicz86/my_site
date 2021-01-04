@@ -3,10 +3,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using MySiteShared.Models;
 using MySiteShared.Models.Requests;
-using MySiteWebApi.Exceptions;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Exceptions;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Services.Implementations
+namespace MySiteShared.Services.Implementations
 {
     public class UserService : IUserService
     {

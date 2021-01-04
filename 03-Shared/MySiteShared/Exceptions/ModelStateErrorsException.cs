@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace MySiteWebApi.Exceptions
+namespace MySiteShared.Exceptions
 {
     public class ModelStateErrorsException : Exception
     {

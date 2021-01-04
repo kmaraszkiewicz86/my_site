@@ -3,6 +3,26 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="mySiteKM.App">
     <Application.Resources>
-
+        <Style x:Key="ContentPageStyle" TargetType="ContentPage">
+            <Setter Property="BackgroundColor" Value="#000" />
+        </Style>
+        <Style TargetType="NavigationPage" >
+            <Setter Property="BarBackground" Value="#ffb400" />
+            <Setter Property="BarTextColor" Value="#fff" />
+        </Style>
+        <Style TargetType="Button" >
+            <Setter Property="Background" Value="#ffb400" />
+            <Setter Property="TextColor" Value="#fff" />
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#fff" />
+        </Style>
+        <Style TargetType="Label" x:Key="ResponseMessageStyle">
+            <Setter Property="TextColor" Value="#ffb400" />
+        </Style>
+        <Style TargetType="Editor">
+            <Setter Property="BackgroundColor" Value="#252525" />
+            <Setter Property="TextColor" Value="#6c757d" />
+        </Style>
     </Application.Resources>
 </Application>

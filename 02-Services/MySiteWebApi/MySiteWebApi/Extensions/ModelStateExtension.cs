@@ -1,8 +1,8 @@
 ﻿using System.Text;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using MySiteWebApi.Exceptions;
+using MySiteShared.Exceptions;
 
-namespace MySiteWebApi.Extensions
+namespace MySiteShared.Extensions
 {
     public static class ModelStateExtension
     {

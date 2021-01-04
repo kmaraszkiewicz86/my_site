@@ -2,10 +2,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using MySiteWebApi.Extensions;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Models;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Controllers
+namespace MySiteShared.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -22,43 +22,29 @@ namespace MySiteWebApi.Controllers
             _authenticationService = authenticationService;
         }
 
-        //[HttpPost]
-        //public async Task<IActionResult> Create([FromBody] UserModel userModel)
-        //{
-        //    return await OnWorkAsync(async () =>
-        //    {
-        //        ModelState.ThrowWhenIsNotValid();
-
-        //        await _userService.CreateAsync(userModel);
-
-        //        return Ok("The user was created");
-        //    });
-        //}
+        [Authorize]
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] UserModel userModel)
+        {
+            await _userService.CreateAsync(userModel);
+            return Ok("The user was created");
+        }
 
         [Authorize]
         [HttpGet]
         public IActionResult GetUserInfo()
         {
-            return OnWork(() =>
+            return Ok(new
             {
-                return Ok(new
-                {
-                    Username = User.Claims.FirstOrDefault(claim => claim.Type.EndsWith("name"))?.Value ?? ""
-                });
+                Username = User.Claims.FirstOrDefault(claim => claim.Type.EndsWith("name"))?.Value ?? ""
             });
         }
 
         [HttpPost]
         public async Task<IActionResult> LogoutAsync()
         {
-            return await OnWorkAsync(async () =>
-            {
-                ModelState.ThrowWhenIsNotValid();
-
-                await _authenticationService.LogoutAsync();
-
-                return Ok("The user logged out");
-            });
+            await _authenticationService.LogoutAsync();
+            return Ok("The user logged out");
         }
     }
 }

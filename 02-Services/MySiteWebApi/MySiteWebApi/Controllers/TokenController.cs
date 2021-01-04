@@ -1,11 +1,9 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using MySiteShared.Models;
 using MySiteShared.Models.Requests;
-using MySiteWebApi.Extensions;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi.Controllers
+namespace MySiteShared.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -21,25 +19,10 @@ namespace MySiteWebApi.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateTokenAsync(UserCredentials userCredentials)
         {
-            return await OnWorkAsync(async () =>
+            return Ok(new
             {
-                ModelState.ThrowWhenIsNotValid();
-
-                return Ok(new
-                {
-                    Token = await _tokenService.CreateTokenAsync(userCredentials)
-                }); ;
+                Token = await _tokenService.CreateTokenAsync(userCredentials)
             });
-        }
-
-        private UserModel GetUser(string email, string password)
-        {
-            if (email == "kmaraszkiewicz86@gmail.com" && password == "test")
-            {
-                return new UserModel { Id = "123" };
-            }
-
-            return null;
         }
     }
 }

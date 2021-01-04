@@ -1,6 +1,6 @@
 ﻿using MySiteShared.Models.Responses;
 
-namespace MySiteWebApi.Services.Interfaces
+namespace MySiteShared.Services.Interfaces
 {
     public interface IResumeService
     {

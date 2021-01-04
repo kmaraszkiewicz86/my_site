@@ -27,5 +27,11 @@ namespace MySiteShared.Models.Responses
         {
             ModalStateErrors = modalStateErrors;
         }
+
+        public Response(Dictionary<string, string[]> modalStateErrors)
+            : this(false, string.Empty)
+        {
+            ModalStateErrors = modalStateErrors;
+        }
     }
 }

@@ -9,13 +9,13 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using MySiteShared.Models;
-using MySiteWebApi.Core;
-using MySiteWebApi.Filters;
-using MySiteWebApi.Midlewares;
-using MySiteWebApi.Services.Implementations;
-using MySiteWebApi.Services.Interfaces;
+using MySiteShared.Core;
+using MySiteShared.Filters;
+using MySiteShared.Midlewares;
+using MySiteShared.Services.Implementations;
+using MySiteShared.Services.Interfaces;
 
-namespace MySiteWebApi
+namespace MySiteShared
 {
     public class Startup
     {
@@ -35,7 +35,7 @@ namespace MySiteWebApi
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["kmaraszkiewicz86windows"]);
+                    .GetSection("StringConnections")["Dev"]);
             });
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>
