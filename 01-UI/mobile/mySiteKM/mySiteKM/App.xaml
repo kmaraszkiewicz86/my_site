@@ -20,9 +20,19 @@
         <Style TargetType="Label" x:Key="ResponseMessageStyle">
             <Setter Property="TextColor" Value="#ffb400" />
         </Style>
-        <Style TargetType="Editor">
+        <Style TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="#000" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style TargetType="Entry">
             <Setter Property="BackgroundColor" Value="#252525" />
             <Setter Property="TextColor" Value="#6c757d" />
+        </Style>
+        <Style TargetType="ProgressBar">
+            <Setter Property="BackgroundColor" Value="#252525" />
+            <Setter Property="ProgressColor" Value="#ffb400" />
+            <Setter Property="Margin" Value="10" />
         </Style>
     </Application.Resources>
 </Application>

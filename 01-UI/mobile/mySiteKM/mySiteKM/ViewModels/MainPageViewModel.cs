@@ -12,40 +12,46 @@ namespace mySiteKM.ViewModels
             set => _loginCommand = value;
         }
 
+        public Command OnAppearingCommand { get; set; }
+
         public string Message
         {
-            get => _message;
-            set
+            get
             {
-                _message = value;
-                OnPropertyChanged();
-
+                return _userDataService.LoggedUserData.IsLogged
+                    ? $"User logged with token {_userDataService.LoggedUserData.Token}"
+                    : "User not logged in";
             }
         }
 
         private Command _loginCommand;
 
-        private string _message;
-
-        private readonly INavigationPageAdapter _navigationPageAdapter;
-
         private readonly INavigationServiceAdapter _navigationServiceAdapter;
 
         private readonly LoginPage _loginPage;
 
+        private readonly IUserDataService _userDataService;
+
         public MainPageViewModel(
             INavigationServiceAdapter navigationServiceAdapter,
-            INavigationPageAdapter navigationPageAdapter,
-            LoginPage loginPage)
+            LoginPage loginPage, 
+            IUserDataService userDataService)
         {
             LoginCommand = new Command(execute: () =>
             {
                 RedirectToLoginPage();
             });
 
-            _navigationPageAdapter = navigationPageAdapter;
+            OnAppearingCommand = new Command(OnAppearingCommandAction);
+
             _navigationServiceAdapter = navigationServiceAdapter;
             _loginPage = loginPage;
+            _userDataService = userDataService;
+        }
+
+        private void OnAppearingCommandAction()
+        {
+            OnPropertyChanged(nameof(Message));
         }
 
         private void RedirectToLoginPage()

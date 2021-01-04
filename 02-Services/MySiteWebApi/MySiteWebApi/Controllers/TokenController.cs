@@ -1,6 +1,7 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using MySiteShared.Models.Requests;
+using MySiteShared.Models.Responses;
 using MySiteShared.Services.Interfaces;
 
 namespace MySiteShared.Controllers
@@ -19,7 +20,7 @@ namespace MySiteShared.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateTokenAsync(UserCredentials userCredentials)
         {
-            return Ok(new
+            return Ok(new TokenResponse
             {
                 Token = await _tokenService.CreateTokenAsync(userCredentials)
             });

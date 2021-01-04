@@ -33,16 +33,17 @@ namespace mySiteKM.Helpers
 
         private static void ConfigureServices(IServiceCollection serviceCollection)
         {
-            serviceCollection.AddAdapters();
+            serviceCollection.AddRequiredServices();
             serviceCollection.AddViewModels();
             serviceCollection.AddHttpSerices();
             serviceCollection.AddPages();
         }
 
-        private static void AddAdapters(this IServiceCollection serviceCollection)
+        private static void AddRequiredServices(this IServiceCollection serviceCollection)
         {
             serviceCollection.AddSingleton<INavigationPageAdapter, NavigationPageAdapter>();
             serviceCollection.AddSingleton<INavigationServiceAdapter, NavigationServiceAdapter>();
+            serviceCollection.AddSingleton<IUserDataService, UserDataService>();
         }
 
         private static void AddPages(this IServiceCollection serviceCollection)

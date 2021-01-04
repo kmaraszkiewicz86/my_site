@@ -5,13 +5,18 @@ using System.Threading.Tasks;
 using mySiteKM.Extensions;
 using mySiteKM.Logic.Interfaces;
 using MySiteShared.Models.Requests;
+using MySiteShared.Models.Responses;
 
 namespace mySiteKM.Logic.Implementations
 {
     public class LoginService : BaseService, ILoginService
     {
-        public LoginService(HttpClient httpClient) : base(httpClient)
+        private readonly IUserDataService _userDataService;
+
+        public LoginService(HttpClient httpClient, 
+            IUserDataService userDataService) : base(httpClient)
         {
+            _userDataService = userDataService;
         }
 
         public async Task LoginAsync(UserCredentials userCredentials)
@@ -23,7 +28,11 @@ namespace mySiteKM.Logic.Implementations
 
             HttpResponseMessage responseMessage = await httpClient.PostAsync("api/Token", stringContent);
 
-            await responseMessage.GetJsonReponseOrThrowError();
+            var responseJsonString = await responseMessage.GetJsonReponseOrThrowError();
+
+            TokenResponse tokenResponse = JsonSerializer.Deserialize<TokenResponse>(responseJsonString,
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            _userDataService.SetToken(tokenResponse.Token);
         }
     }
 }
