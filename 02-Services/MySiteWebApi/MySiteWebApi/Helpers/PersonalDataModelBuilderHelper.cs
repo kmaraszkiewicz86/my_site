@@ -93,21 +93,21 @@ namespace MySiteShared.Helpers
                 new PersonalDataDescriptionLine
                 {
                     Id = 1,
-                    Line = "My main programming section is .NET programming language. I love to work with ASP.NET Core framework using Entity Framework or nHibernate Frameworks as database frameworks.",
+                    Line = "I create web sites using Blazor framework and using with IT techs like JS or JQuery. I create mobile app for iOS or Android using Xamarin Forms.",
                     PersonalDataId = _entities.First().Id,
                     Priority = 1
                 },
                 new PersonalDataDescriptionLine
                 {
                     Id = 2,
-                    Line = "I create web sites using Javascript framework like Angular that I extend with JQuery and Bootstrap frameworks",
+                    Line = "I use MSSql Server or Oracle for managing data.",
                     PersonalDataId = _entities.First().Id,
                     Priority = 1
                 },
                 new PersonalDataDescriptionLine
                 {
                     Id = 3,
-                    Line = "My next programming language that I want to include to my services is IOS developing for build apps for mobile phones",
+                    Line = "I am focusing on learning Xamarin, Blazor and Wep API techs using .net core or .net standard frameworks.",
                     PersonalDataId = _entities.First().Id,
                     Priority = 1
                 }
@@ -125,7 +125,7 @@ namespace MySiteShared.Helpers
             {
                 Id = 1,
                 Name = "Krzysztof M.",
-                MainDescription = "I am Web and .NET Developer",
+                MainDescription = "I am .NET Developer (C#)",
                 PhotoPath = "main_photo.jpg",
                 Age = 34,
                 Residance = "Poland",

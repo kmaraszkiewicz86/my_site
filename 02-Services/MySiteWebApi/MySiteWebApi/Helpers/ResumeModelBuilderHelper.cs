@@ -39,7 +39,7 @@ namespace MySiteShared.Helpers
                     CompanyName = "Cryptomage",
                     Position = "C# programmer",
                     ExpirienceDescriptionLines = _expirienceDescriptionLines.Take(2),
-                    UsedSkills = "C#, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Selenium, xUnit, MSTest, Moq",
+                    UsedSkills = "C#, Xamarin, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Oracle, Selenium, xUnit, MSTest, Moq",
                     ResumeId = _entities.First().Id,
                     Priority = 1
                 },
@@ -160,7 +160,7 @@ namespace MySiteShared.Helpers
                 new Skill
                 {
                     Id = 3,
-                    Name = ".Blazor",
+                    Name = "Blazor",
                     ResumeId = _entities.First().Id,
                     Percentages = 70,
                     Priority = 3
@@ -168,23 +168,23 @@ namespace MySiteShared.Helpers
                 new Skill
                 {
                     Id = 4,
-                    Name = "IOS Development / Swift",
+                    Name = "ASP.NET Core",
                     ResumeId = _entities.First().Id,
-                    Percentages = 50,
+                    Percentages = 80,
                     Priority = 4
                 },
                 new Skill
                 {
                     Id = 5,
-                    Name = "ASP.NET Core",
+                    Name = "ASP.NET MVC 5",
                     ResumeId = _entities.First().Id,
-                    Percentages = 80,
+                    Percentages = 60,
                     Priority = 5
                 },
                 new Skill
                 {
                     Id = 6,
-                    Name = "ASP.NET MVC 5",
+                    Name = "Windows Forms",
                     ResumeId = _entities.First().Id,
                     Percentages = 60,
                     Priority = 6
@@ -192,15 +192,15 @@ namespace MySiteShared.Helpers
                 new Skill
                 {
                     Id = 7,
-                    Name = "Windows Forms",
+                    Name = "SQL Server / TSQL",
                     ResumeId = _entities.First().Id,
-                    Percentages = 60,
+                    Percentages = 70,
                     Priority = 7
                 },
                 new Skill
                 {
                     Id = 8,
-                    Name = "SQL Server / TSQL",
+                    Name = "Oracle / PL SQL",
                     ResumeId = _entities.First().Id,
                     Percentages = 70,
                     Priority = 8
@@ -208,7 +208,7 @@ namespace MySiteShared.Helpers
                 new Skill
                 {
                     Id = 9,
-                    Name = "Oracle / PL SQL",
+                    Name = "Entity Framework",
                     ResumeId = _entities.First().Id,
                     Percentages = 70,
                     Priority = 9
@@ -216,47 +216,47 @@ namespace MySiteShared.Helpers
                 new Skill
                 {
                     Id = 10,
-                    Name = "Entity Framework",
+                    Name = "nHibernate",
                     ResumeId = _entities.First().Id,
-                    Percentages = 70,
+                    Percentages = 60,
                     Priority = 10
                 },
                 new Skill
                 {
                     Id = 11,
-                    Name = "nHibernate",
+                    Name = "IOS Development / Swift",
                     ResumeId = _entities.First().Id,
-                    Percentages = 60,
+                    Percentages = 30,
                     Priority = 11
                 },
                 new Skill
                 {
                     Id = 12,
-                    Name = "Angular",
+                    Name = "jQuery",
                     ResumeId = _entities.First().Id,
-                    Percentages = 30,
+                    Percentages = 50,
                     Priority = 12
                 },
                 new Skill
                 {
                     Id = 13,
-                    Name = "jQuery",
+                    Name = "Typescript",
                     ResumeId = _entities.First().Id,
-                    Percentages = 50,
+                    Percentages = 40,
                     Priority = 13
                 },
                 new Skill
                 {
                     Id = 14,
-                    Name = "Typescript",
+                    Name = "Microsoft AZURE",
                     ResumeId = _entities.First().Id,
-                    Percentages = 40,
+                    Percentages = 20,
                     Priority = 14
                 },
                 new Skill
                 {
                     Id = 15,
-                    Name = "Microsoft AZURE",
+                    Name = "Redis",
                     ResumeId = _entities.First().Id,
                     Percentages = 20,
                     Priority = 15
@@ -264,15 +264,15 @@ namespace MySiteShared.Helpers
                 new Skill
                 {
                     Id = 16,
-                    Name = "Redis",
+                    Name = "RabitMQ",
                     ResumeId = _entities.First().Id,
-                    Percentages = 20,
+                    Percentages = 30,
                     Priority = 16
                 },
                 new Skill
                 {
                     Id = 17,
-                    Name = "RabitMQ",
+                    Name = "SignalR",
                     ResumeId = _entities.First().Id,
                     Percentages = 30,
                     Priority = 17
@@ -280,50 +280,42 @@ namespace MySiteShared.Helpers
                 new Skill
                 {
                     Id = 18,
-                    Name = "SignalR",
+                    Name = "Swagger",
                     ResumeId = _entities.First().Id,
-                    Percentages = 30,
+                    Percentages = 90,
                     Priority = 18
                 },
                 new Skill
                 {
                     Id = 19,
-                    Name = "Swagger",
+                    Name = "Visual Studio",
                     ResumeId = _entities.First().Id,
-                    Percentages = 90,
+                    Percentages = 80,
                     Priority = 19
                 },
                 new Skill
                 {
                     Id = 20,
-                    Name = "Visual Studio",
+                    Name = "Rider / Resharper",
                     ResumeId = _entities.First().Id,
-                    Percentages = 80,
+                    Percentages = 50,
                     Priority = 20
                 },
                 new Skill
                 {
                     Id = 21,
-                    Name = "Rider / Resharper",
+                    Name = "Windows",
                     ResumeId = _entities.First().Id,
-                    Percentages = 50,
+                    Percentages = 80,
                     Priority = 21
                 },
                 new Skill
                 {
                     Id = 22,
-                    Name = "Windows",
-                    ResumeId = _entities.First().Id,
-                    Percentages = 80,
-                    Priority = 22
-                },
-                new Skill
-                {
-                    Id = 23,
                     Name = "MacOs / Unix systems",
                     ResumeId = _entities.First().Id,
                     Percentages = 60,
-                    Priority = 23
+                    Priority = 22
                 }
 
             };
@@ -353,49 +345,84 @@ namespace MySiteShared.Helpers
                 new ExpirienceDescriptionLine
                 {
                     Id = 1,
-                    Line = "Create automation projects for testing web api, Azure Data Warehouse, Service Fabric projects",
+                    Line = "I create WPF application to manage transports materials by machine operators for diffrent machines in factory to produce tires",
                     ExpirienceId = 1,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = 2,
-                    Line = "Create Web API RESTful services using MSSql Database",
+                    Line = "I create WCF or Web API server to communicate with WPF applications or external services and storage data in Oracle Database using Entity Framework or nHibernate",
                     ExpirienceId = 1,
                     Priority = 2
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = 3,
-                    Line = "Developing and managed application to process transactions. Improved applications to worked with system bank websites",
+                    Line = "I create automation projects for testing web api, Azure Data Warehouse, Service Fabric projects",
+                    ExpirienceId = 1,
+                    Priority = 3
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = 4,
+                    Line = "I create Web API RESTful services using MSSql Database",
+                    ExpirienceId = 1,
+                    Priority = 4
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = 5,
+                    Line = "I was developing, managing and improving applications that work with bank websites.",
                     ExpirienceId = 2,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 4,
-                    Line = "Build and improve web sites based on PHP and Javascript languages",
-                    ExpirienceId = 3,
-                    Priority = 1
-                },
-                new ExpirienceDescriptionLine
-                {
-                    Id = 5,
-                    Line = "Developing, management and publish applications. Create sms sender service, application to show cpu usage in each host and service to shopping management",
-                    ExpirienceId = 3,
-                    Priority = 1
-                },
-                new ExpirienceDescriptionLine
-                {
                     Id = 6,
-                    Line = "Developing and create functionality for web site using PHP and Javascript frameworks",
+                    Line = "I was developing applications that fetching data from external services.",
+                    ExpirienceId = 2,
+                    Priority = 2
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = 7,
+                    Line = "I was developing ticket applications for theaters",
+                    ExpirienceId = 2,
+                    Priority = 3
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = 8,
+                    Line = "I was creating and developing application for print receipts from payment terminal.",
+                    ExpirienceId = 2,
+                    Priority = 4
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = 9,
+                    Line = "I was creating websites using PHP language and I started development using .net framework",
+                    ExpirienceId = 3,
+                    Priority = 1
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = 10,
+                    Line = "I was updating applications that create the annual budget for institutes like town hall.",
+                    ExpirienceId = 3,
+                    Priority = 2
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = 11,
+                    Line = "I was creating new functionalities for applications that helps shift managers with working in call center company.",
                     ExpirienceId = 4,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 7,
-                    Line = "Developing websites in Sharepoint Service 3.0 using EvenReceiver",
+                    Id = 12,
+                    Line = "The first company where I started application development. I was creating intranet website using Sharepoint and  I was using basic structure of C# language ",
                     ExpirienceId = 5,
                     Priority = 1
                 }
