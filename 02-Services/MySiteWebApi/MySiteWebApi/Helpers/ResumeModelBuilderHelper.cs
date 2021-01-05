@@ -359,14 +359,14 @@ namespace MySiteShared.Helpers
                 new ExpirienceDescriptionLine
                 {
                     Id = 3,
-                    Line = "I create automation projects for testing web api, Azure Data Warehouse, Service Fabric projects",
+                    Line = "I create automation projects for testing Web API, Azure Data Warehouse, Service Fabric functionalities",
                     ExpirienceId = 1,
                     Priority = 3
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = 4,
-                    Line = "I create Web API RESTful services using MSSql Database",
+                    Line = "I create Web API RESTful services using C# and manage data using Microsoft Sql Server Database",
                     ExpirienceId = 1,
                     Priority = 4
                 },
@@ -394,35 +394,35 @@ namespace MySiteShared.Helpers
                 new ExpirienceDescriptionLine
                 {
                     Id = 8,
-                    Line = "I was creating and developing application for print receipts from payment terminal.",
+                    Line = "I was creating and developing application for printing receipts from payment terminal.",
                     ExpirienceId = 2,
                     Priority = 4
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = 9,
-                    Line = "I was creating websites using PHP language and I started development using .net framework",
+                    Line = "I was creating websites using PHP language and I have started development using .net framework",
                     ExpirienceId = 3,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = 10,
-                    Line = "I was updating applications that create the annual budget for institutes like town hall.",
+                    Line = "I was updating applications that creating the annual budget for institutes like town hall.",
                     ExpirienceId = 3,
                     Priority = 2
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = 11,
-                    Line = "I was creating new functionalities for applications that helps shift managers with working in call center company.",
+                    Line = "I was creating new functionalities for applications that helps shift managers working with subordinates in call center company.",
                     ExpirienceId = 4,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = 12,
-                    Line = "The first company where I started application development. I was creating intranet website using Sharepoint and  I was using basic structure of C# language ",
+                    Line = "The first company where I have started application development. I was creating intranet website using Sharepoint and I was coding using basic structure of C# language ",
                     ExpirienceId = 5,
                     Priority = 1
                 }
@@ -440,7 +440,7 @@ namespace MySiteShared.Helpers
                 {
                     Id = 1,
                     Line = "BBA degree, Course: It specialist",
-                    EducationId = 2,
+                    EducationId = 1,
                     Priority = 1
                 }
             };

@@ -319,7 +319,7 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 1,
-                            EducationId = 2,
+                            EducationId = 1,
                             Line = "BBA degree, Course: It specialist",
                             Priority = 1
                         });
@@ -372,7 +372,7 @@ namespace MySiteShared.Migrations
                             Priority = 1,
                             ResumeId = 1,
                             StartDate = new DateTime(2017, 7, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            UsedSkills = "C#, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Selenium, xUnit, MSTest, Moq"
+                            UsedSkills = "C#, Xamarin, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Oracle, Selenium, xUnit, MSTest, Moq"
                         },
                         new
                         {
@@ -449,49 +449,84 @@ namespace MySiteShared.Migrations
                         {
                             Id = 1,
                             ExpirienceId = 1,
-                            Line = "Create automation projects for testing web api, Azure Data Warehouse, Service Fabric projects",
+                            Line = "I create WPF application to manage transports materials by machine operators for diffrent machines in factory to produce tires",
                             Priority = 1
                         },
                         new
                         {
                             Id = 2,
                             ExpirienceId = 1,
-                            Line = "Create Web API RESTful services using MSSql Database",
+                            Line = "I create WCF or Web API server to communicate with WPF applications or external services and storage data in Oracle Database using Entity Framework or nHibernate",
                             Priority = 2
                         },
                         new
                         {
                             Id = 3,
-                            ExpirienceId = 2,
-                            Line = "Developing and managed application to process transactions. Improved applications to worked with system bank websites",
-                            Priority = 1
+                            ExpirienceId = 1,
+                            Line = "I create automation projects for testing Web API, Azure Data Warehouse, Service Fabric functionalities",
+                            Priority = 3
                         },
                         new
                         {
                             Id = 4,
-                            ExpirienceId = 3,
-                            Line = "Build and improve web sites based on PHP and Javascript languages",
-                            Priority = 1
+                            ExpirienceId = 1,
+                            Line = "I create Web API RESTful services using C# and manage data using Microsoft Sql Server Database",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 5,
-                            ExpirienceId = 3,
-                            Line = "Developing, management and publish applications. Create sms sender service, application to show cpu usage in each host and service to shopping management",
+                            ExpirienceId = 2,
+                            Line = "I was developing, managing and improving applications that work with bank websites.",
                             Priority = 1
                         },
                         new
                         {
                             Id = 6,
-                            ExpirienceId = 4,
-                            Line = "Developing and create functionality for web site using PHP and Javascript frameworks",
-                            Priority = 1
+                            ExpirienceId = 2,
+                            Line = "I was developing applications that fetching data from external services.",
+                            Priority = 2
                         },
                         new
                         {
                             Id = 7,
+                            ExpirienceId = 2,
+                            Line = "I was developing ticket applications for theaters",
+                            Priority = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ExpirienceId = 2,
+                            Line = "I was creating and developing application for printing receipts from payment terminal.",
+                            Priority = 4
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ExpirienceId = 3,
+                            Line = "I was creating websites using PHP language and I have started development using .net framework",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ExpirienceId = 3,
+                            Line = "I was updating applications that creating the annual budget for institutes like town hall.",
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ExpirienceId = 4,
+                            Line = "I was creating new functionalities for applications that helps shift managers working with subordinates in call center company.",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 12,
                             ExpirienceId = 5,
-                            Line = "Developing websites in Sharepoint Service 3.0 using EvenReceiver",
+                            Line = "The first company where I have started application development. I was creating intranet website using Sharepoint and I was coding using basic structure of C# language ",
                             Priority = 1
                         });
                 });
@@ -588,7 +623,7 @@ namespace MySiteShared.Migrations
                             Email = "kmaraszkiewicz86@gmail.com",
                             GitHub = "https://github.com/kmaraszkiewicz86",
                             LinkedIn = "https://www.linkedin.com/in/krzysztof-maras-86b02a67",
-                            MainDescription = "I am Web and .NET Developer",
+                            MainDescription = "I am .NET Developer (C#)",
                             Name = "Krzysztof M.",
                             Phone = "+48 693 699 809",
                             PhotoPath = "main_photo.jpg",
@@ -624,23 +659,23 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 1,
-                            Line = "My main programming section is .NET programming language. I love to work with ASP.NET Core framework using Entity Framework or nHibernate Frameworks as database frameworks.",
+                            Line = "I create web sites using .net Blazor framework. I create mobile app for iOS or Android using Xamarin Forms. I communicate with applications using ASP.NET Web API",
                             PersonalDataId = 1,
                             Priority = 1
                         },
                         new
                         {
                             Id = 2,
-                            Line = "I create web sites using Javascript framework like Angular that I extend with JQuery and Bootstrap frameworks",
+                            Line = "I work with database models using Microsoft Sql Server or Oracle database and using Entity Framework or nHibernate to communicate database from .net language",
                             PersonalDataId = 1,
-                            Priority = 1
+                            Priority = 2
                         },
                         new
                         {
                             Id = 3,
-                            Line = "My next programming language that I want to include to my services is IOS developing for build apps for mobile phones",
+                            Line = "I am focusing on learning Xamarin, Blazor and Wep API techs using .net core or .net standard frameworks.",
                             PersonalDataId = 1,
-                            Priority = 1
+                            Priority = 3
                         });
                 });
 
@@ -782,7 +817,7 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 3,
-                            Name = ".Blazor",
+                            Name = "Blazor",
                             Percentages = 70,
                             Priority = 3,
                             ResumeId = 1
@@ -790,23 +825,23 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 4,
-                            Name = "IOS Development / Swift",
-                            Percentages = 50,
+                            Name = "ASP.NET Core",
+                            Percentages = 80,
                             Priority = 4,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 5,
-                            Name = "ASP.NET Core",
-                            Percentages = 80,
+                            Name = "ASP.NET MVC 5",
+                            Percentages = 60,
                             Priority = 5,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 6,
-                            Name = "ASP.NET MVC 5",
+                            Name = "Windows Forms",
                             Percentages = 60,
                             Priority = 6,
                             ResumeId = 1
@@ -814,15 +849,15 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 7,
-                            Name = "Windows Forms",
-                            Percentages = 60,
+                            Name = "SQL Server / TSQL",
+                            Percentages = 70,
                             Priority = 7,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 8,
-                            Name = "SQL Server / TSQL",
+                            Name = "Oracle / PL SQL",
                             Percentages = 70,
                             Priority = 8,
                             ResumeId = 1
@@ -830,7 +865,7 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 9,
-                            Name = "Oracle / PL SQL",
+                            Name = "Entity Framework",
                             Percentages = 70,
                             Priority = 9,
                             ResumeId = 1
@@ -838,47 +873,47 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 10,
-                            Name = "Entity Framework",
-                            Percentages = 70,
+                            Name = "nHibernate",
+                            Percentages = 60,
                             Priority = 10,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 11,
-                            Name = "nHibernate",
-                            Percentages = 60,
+                            Name = "IOS Development / Swift",
+                            Percentages = 30,
                             Priority = 11,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 12,
-                            Name = "Angular",
-                            Percentages = 30,
+                            Name = "jQuery",
+                            Percentages = 50,
                             Priority = 12,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 13,
-                            Name = "jQuery",
-                            Percentages = 50,
+                            Name = "Typescript",
+                            Percentages = 40,
                             Priority = 13,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 14,
-                            Name = "Typescript",
-                            Percentages = 40,
+                            Name = "Microsoft AZURE",
+                            Percentages = 20,
                             Priority = 14,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 15,
-                            Name = "Microsoft AZURE",
+                            Name = "Redis",
                             Percentages = 20,
                             Priority = 15,
                             ResumeId = 1
@@ -886,15 +921,15 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 16,
-                            Name = "Redis",
-                            Percentages = 20,
+                            Name = "RabitMQ",
+                            Percentages = 30,
                             Priority = 16,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 17,
-                            Name = "RabitMQ",
+                            Name = "SignalR",
                             Percentages = 30,
                             Priority = 17,
                             ResumeId = 1
@@ -902,49 +937,41 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 18,
-                            Name = "SignalR",
-                            Percentages = 30,
+                            Name = "Swagger",
+                            Percentages = 90,
                             Priority = 18,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 19,
-                            Name = "Swagger",
-                            Percentages = 90,
+                            Name = "Visual Studio",
+                            Percentages = 80,
                             Priority = 19,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 20,
-                            Name = "Visual Studio",
-                            Percentages = 80,
+                            Name = "Rider / Resharper",
+                            Percentages = 50,
                             Priority = 20,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 21,
-                            Name = "Rider / Resharper",
-                            Percentages = 50,
+                            Name = "Windows",
+                            Percentages = 80,
                             Priority = 21,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 22,
-                            Name = "Windows",
-                            Percentages = 80,
-                            Priority = 22,
-                            ResumeId = 1
-                        },
-                        new
-                        {
-                            Id = 23,
                             Name = "MacOs / Unix systems",
                             Percentages = 60,
-                            Priority = 23,
+                            Priority = 22,
                             ResumeId = 1
                         });
                 });

@@ -35,7 +35,7 @@ namespace MySiteShared
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["Dev"]);
+                    .GetSection("StringConnections")["Production"]);
             });
 
             services.AddIdentity<IdentityUser, IdentityRole>(options =>

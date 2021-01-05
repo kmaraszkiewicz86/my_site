@@ -93,23 +93,23 @@ namespace MySiteShared.Helpers
                 new PersonalDataDescriptionLine
                 {
                     Id = 1,
-                    Line = "I create web sites using Blazor framework and using with IT techs like JS or JQuery. I create mobile app for iOS or Android using Xamarin Forms.",
+                    Line = "I create web sites using .net Blazor framework. I create mobile app for iOS or Android using Xamarin Forms. I communicate with applications using ASP.NET Web API",
                     PersonalDataId = _entities.First().Id,
                     Priority = 1
                 },
                 new PersonalDataDescriptionLine
                 {
                     Id = 2,
-                    Line = "I use MSSql Server or Oracle for managing data.",
+                    Line = "I work with database models using Microsoft Sql Server or Oracle database and using Entity Framework or nHibernate to communicate database from .net language",
                     PersonalDataId = _entities.First().Id,
-                    Priority = 1
+                    Priority = 2
                 },
                 new PersonalDataDescriptionLine
                 {
                     Id = 3,
                     Line = "I am focusing on learning Xamarin, Blazor and Wep API techs using .net core or .net standard frameworks.",
                     PersonalDataId = _entities.First().Id,
-                    Priority = 1
+                    Priority = 3
                 }
             };
 
