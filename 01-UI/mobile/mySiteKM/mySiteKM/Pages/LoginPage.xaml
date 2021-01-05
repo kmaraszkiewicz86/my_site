@@ -10,12 +10,8 @@
         <behaviors:EventToCommandBehavior EventName="Appearing" Command="{Binding OnApearingCommand}" />
     </ContentPage.Behaviors>
     <ContentPage.Content>
-        <Grid Margin="10" IsEnabled="{Binding IsFormEnabled}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="6*" />
-            </Grid.RowDefinitions>
+        <Grid Margin="10" IsEnabled="{Binding IsFormEnabled}"
+              RowDefinitions="Auto,Auto,6*">
 
             <StackLayout Grid.Row="0" IsVisible="{Binding IsProcessingRequest}" Margin="5">
                 <ProgressBar  
@@ -37,16 +33,7 @@
             </StackLayout>
 
             <StackLayout Grid.Row="2">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="50" />
-                        <RowDefinition Height="50" />
-                    </Grid.RowDefinitions>
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
+                <Grid RowDefinitions="50, 50" ColumnDefinitions="Auto,*">
 
                     <Label Text="Username" Grid.Row="0"  Grid.Column="0" />
                     <Frame Grid.Row="0" Grid.Column="1" >
