@@ -12,7 +12,6 @@ namespace WebApiBenchmark
     {
         static void Main(string[] args)
         {
-            BenchmarkRunner.Run<BasicDataRunner>();
             BenchmarkRunner.Run<ResumeRunner>();
         }
     }

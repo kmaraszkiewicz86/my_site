@@ -494,8 +494,11 @@ body.light hr.separator {
   top: -50%;
 }
 
+img.main-photo {
+    padding: 0px;
+}
+
 .home .bg {
-  background-image: url(../main_photo.jpg);
   background-size: cover;
   background-repeat: no-repeat;
   background-position: top;
