@@ -1,9 +1,12 @@
 using System.Linq;
+using System.Net;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MySiteShared.Models;
+using MySiteShared.Models.Responses;
 using MySiteShared.Services.Interfaces;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace MySiteShared.Controllers
 {
@@ -24,27 +27,37 @@ namespace MySiteShared.Controllers
 
         [Authorize]
         [HttpPost]
+        [SwaggerResponse((int)HttpStatusCode.OK, Type = typeof(Response))]
+        [SwaggerResponse((int)HttpStatusCode.BadRequest, Type = typeof(Response))]
+        [SwaggerResponse((int)HttpStatusCode.InternalServerError, Type = typeof(Response))]
         public async Task<IActionResult> Create([FromBody] UserModel userModel)
         {
             await _userService.CreateAsync(userModel);
-            return Ok("The user was created");
+            return Ok(new Response { IsValid = true });
         }
 
         [Authorize]
         [HttpGet]
+        [SwaggerResponse((int)HttpStatusCode.OK, Type = typeof(GetUserInfoResponse))]
+        [SwaggerResponse((int)HttpStatusCode.BadRequest, Type = typeof(Response))]
+        [SwaggerResponse((int)HttpStatusCode.InternalServerError, Type = typeof(Response))]
         public IActionResult GetUserInfo()
         {
-            return Ok(new
+            return Ok(new GetUserInfoResponse
             {
                 Username = User.Claims.FirstOrDefault(claim => claim.Type.EndsWith("name"))?.Value ?? ""
             });
         }
 
-        [HttpPost]
+        [Authorize]
+        [HttpPost("Logout")]
+        [SwaggerResponse((int)HttpStatusCode.OK, Type = typeof(Response))]
+        [SwaggerResponse((int)HttpStatusCode.BadRequest, Type = typeof(Response))]
+        [SwaggerResponse((int)HttpStatusCode.InternalServerError, Type = typeof(Response))]
         public async Task<IActionResult> LogoutAsync()
         {
             await _authenticationService.LogoutAsync();
-            return Ok("The user logged out");
+            return Ok(new Response { IsValid = true });
         }
     }
 }

@@ -1,19 +1,12 @@
-using System.Text;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Microsoft.IdentityModel.Tokens;
-using MySiteShared.Models;
-using MySiteShared.Core;
 using MySiteShared.Filters;
 using MySiteShared.Midlewares;
-using MySiteShared.Services.Implementations;
-using MySiteShared.Services.Interfaces;
+using MySiteWebApi.Extensions.Configurations;
+using Microsoft.OpenApi.Models;
 
 namespace MySiteShared
 {
@@ -29,67 +22,14 @@ namespace MySiteShared
             _environment = env;
         }
         
-        // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddDbContext<AppDbContext>(options =>
-            {
-                options.UseSqlServer(Configuration
-                    .GetSection("StringConnections")["Production"]);
-            });
-
-            services.AddIdentity<IdentityUser, IdentityRole>(options =>
-            {
-                options.User.RequireUniqueEmail = true;
-                options.Password.RequiredLength = 3;
-                options.Password.RequireNonAlphanumeric = false;
-                options.Password.RequireLowercase = false;
-                options.Password.RequireUppercase = false;
-                options.Password.RequireDigit = false;
-
-            })
-            .AddEntityFrameworkStores<AppDbContext>();
-
-            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            .AddJwtBearer(options =>
-            {
-                options.RequireHttpsMetadata = false;
-                options.SaveToken = true;
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
-                    ValidAudience = Configuration["Jwt:Audience"],
-                    ValidIssuer = Configuration["Jwt:Issuer"],
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Configuration["Jwt:Key"]))
-                };
-            });
-
-            services.AddCors(options =>
-            {
-                options.AddPolicy("localhost", builder =>
-                {
-                    builder.WithOrigins("http://localhost:5000", "http://kmaraszkiewicz86.pl")
-                        .AllowAnyHeader()
-                        .AllowAnyMethod()
-                        .AllowCredentials();
-                });
-            });
-        
-            services.AddAntiforgery(options =>
-            {
-                options.HeaderName = "X-XSRF-TOKEN";
-            });
-
-            services.Configure<EmailSettings>(Configuration.GetSection(nameof(EmailSettings)));
-
-            services.AddScoped<IUserService, UserService>();
-            services.AddScoped<IAuthenticationService, AuthenticationService>();
-            services.AddScoped<ITokenService, TokenService>();
-            services.AddScoped<IPersonalDataService, PersonalDataService>();
-            services.AddScoped<IStringCharactersRemover, JsInjectionStringCharacterRemover>();
-            services.AddScoped<IEmailService, EmailService>();
-            services.AddScoped<IResumeService, ResumeService>();
+            services.ConfigureDatabase(Configuration);
+            services.ConfigureAuth(Configuration);
+            services.ConfigureCqrs();
+            services.MapConfigurationToObject(Configuration);
+            services.ConfigureRequiredServices();
+            services.ConfigureSwagger();
 
             services.AddMvc(options => options.Filters.Add<ModalStateActionFilter>());
             services.AddControllers(options => options.AllowEmptyInputInBodyModelBinding = true);
@@ -118,6 +58,8 @@ namespace MySiteShared
             {
                 endpoints.MapControllers();
             });
+
+            app.UseSwaggerHelper();
         }
     }
 }

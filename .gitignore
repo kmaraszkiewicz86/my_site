@@ -54,3 +54,4 @@ MySiteWebApi.csproj
 /01-UI/mysite_blazor/MySiteUI/MySiteUI/MySiteUI.csproj.user
 /01-UI/mobile/mySiteKM/mySiteKM.iOS/mySiteKM.iOS.csproj.user
 /01-UI/mobile/mySiteKM/mySiteKM.Android/mySiteKM.Android.csproj.user
+/02-Services/MySiteWebApi/debug.log

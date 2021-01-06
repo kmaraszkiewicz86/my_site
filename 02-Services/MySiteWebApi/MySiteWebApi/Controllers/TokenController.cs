@@ -1,8 +1,10 @@
-﻿using System.Threading.Tasks;
+﻿using System.Net;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using MySiteShared.Models.Requests;
 using MySiteShared.Models.Responses;
 using MySiteShared.Services.Interfaces;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace MySiteShared.Controllers
 {
@@ -18,6 +20,9 @@ namespace MySiteShared.Controllers
         }
 
         [HttpPost]
+        [SwaggerResponse((int)HttpStatusCode.OK, Type = typeof(TokenResponse))]
+        [SwaggerResponse((int)HttpStatusCode.BadRequest, Type = typeof(Response))]
+        [SwaggerResponse((int)HttpStatusCode.InternalServerError, Type = typeof(Response))]
         public async Task<IActionResult> CreateTokenAsync(UserCredentials userCredentials)
         {
             return Ok(new TokenResponse

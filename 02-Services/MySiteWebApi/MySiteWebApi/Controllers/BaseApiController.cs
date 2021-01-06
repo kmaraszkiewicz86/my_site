@@ -4,7 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace MySiteShared.Controllers
 {
     [EnableCors("localhost")]
-    public class BaseApiController: ControllerBase
+    [Produces("application/json")]
+    public abstract class BaseApiController: ControllerBase
     {
     }
 }

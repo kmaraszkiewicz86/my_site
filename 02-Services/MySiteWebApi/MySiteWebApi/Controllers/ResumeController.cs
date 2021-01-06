@@ -1,5 +1,8 @@
+using System.Net;
 using Microsoft.AspNetCore.Mvc;
+using MySiteShared.Models.Responses;
 using MySiteShared.Services.Interfaces;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace MySiteShared.Controllers
 {
@@ -15,6 +18,9 @@ namespace MySiteShared.Controllers
         }
 
         [HttpGet]
+        [SwaggerResponse((int)HttpStatusCode.OK, Type = typeof(ResumeResponse))]
+        [SwaggerResponse((int)HttpStatusCode.BadRequest, Type = typeof(Response))]
+        [SwaggerResponse((int)HttpStatusCode.InternalServerError, Type = typeof(Response))]
         public IActionResult GetAll()
         {
             return Ok(_service.Get());
