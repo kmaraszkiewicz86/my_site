@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:behaviors="clr-namespace:mySiteKM.Behaviors"
              xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core" 
+             xmlns:fontAwesome="clr-namespace:mySiteKM.Fonts"
              ios:Page.UseSafeArea="true"
              x:Class="mySiteKM.MainPage"
              Style="{StaticResource ContentPageStyle}">
@@ -11,9 +12,14 @@
         <behaviors:EventToCommandBehavior EventName="Appearing" Command="{Binding OnAppearingCommand}" />
     </ContentPage.Behaviors>
     <ContentPage.ToolbarItems>
-        <ToolbarItem
-            Text="Login"
-            Command="{Binding LoginCommand}" />
+        <ToolbarItem Command="{Binding LoginCommand}">
+            <ToolbarItem.IconImageSource>
+                <FontImageSource
+                    FontFamily="{StaticResource FontAwesomeSolid}"
+                    Glyph="{x:Static fontAwesome:IconFontAwesomeSolid.SignInAlt}"
+                    Size="Title" />
+            </ToolbarItem.IconImageSource>
+        </ToolbarItem>
     </ContentPage.ToolbarItems>
 
     <Grid>
