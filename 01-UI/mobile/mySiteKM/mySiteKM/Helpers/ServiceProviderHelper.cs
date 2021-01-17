@@ -41,8 +41,7 @@ namespace mySiteKM.Helpers
 
         private static void AddRequiredServices(this IServiceCollection serviceCollection)
         {
-            serviceCollection.AddSingleton<INavigationPageAdapter, NavigationPageAdapter>();
-            serviceCollection.AddSingleton<INavigationServiceAdapter, NavigationServiceAdapter>();
+            serviceCollection.AddSingleton<IApplicationAdapter, ApplicationAdapter>();
             serviceCollection.AddSingleton<IUserDataService, UserDataService>();
         }
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using mySiteKM.Logic.Interfaces;
@@ -86,19 +87,19 @@ namespace mySiteKM.ViewModels
 
         private readonly ILoginService _loginService;
 
-        private readonly INavigationServiceAdapter _navigationServiceAdapter;
+        private readonly IApplicationAdapter _applicationAdapter;
 
         public LoginPageViewModel(ILoginService loginService,
-            INavigationServiceAdapter navigationServiceAdapter)
+            IApplicationAdapter applicationAdapter)
         {
-            SubmitCommand = new Command(async () => await SubmitCommandActionAsync());
+            SubmitCommand = new Command(SubmitCommandAction);
             OnApearingCommand = new Command(OnApearingCommandAction);
 
             _loginService = loginService;
-            _navigationServiceAdapter = navigationServiceAdapter;
+            _applicationAdapter = applicationAdapter;
         }
 
-        public void OnApearingCommandAction()
+        private void OnApearingCommandAction()
         {
             Username = string.Empty;
             Password = string.Empty;
@@ -107,48 +108,70 @@ namespace mySiteKM.ViewModels
             ProgressBarProgress = 0.0d;
         }
 
-        private async Task SubmitCommandActionAsync()
+        private void SubmitCommandAction()
         {
-            CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-            CancellationToken cancellationToken = cancellationTokenSource.Token;
+            Task.Run(async () =>
+            {
+                var cancellationTokenSource = new CancellationTokenSource();
+                CancellationToken cancellationToken = cancellationTokenSource.Token;
 
-            try
+                try
+                {
+                    ClearResponseMessages();
+
+                    BeginProgressBarValueChanges(cancellationToken);
+
+                    await _loginService.LoginAsync(new UserCredentials
+                    {
+                        Username = Username,
+                        Password = Password
+                    });
+
+                    ClearFormValues();
+
+                    AddResponseMessages("Login success...");
+
+                    cancellationTokenSource.Cancel();
+
+                    await _applicationAdapter.CurrentNavigation.PopAsync();
+                }
+                catch (InvalidResponseException invalidResponseException)
+                {
+                    cancellationTokenSource.Cancel();
+
+                    AddResponseMessages(invalidResponseException.GetResponseMessages());
+                }
+            });
+        }
+        
+        
+        private void ClearResponseMessages()
+        {
+            _applicationAdapter.CurrentDispatcher.BeginInvokeOnMainThread(() =>
             {
                 ResponseMessages = new ObservableCollection<string>();
-
-                BeginProgressBarValueChanges(cancellationToken);
-
-                await _loginService.LoginAsync(new UserCredentials
-                {
-                    Username = Username,
-                    Password = Password
-                });
-
-                Username = string.Empty;
-                Password = string.Empty;
-
-                ResponseMessages = new ObservableCollection<string>(new List<string>
-                {
-                    "Login success..."
-                });
-
-                cancellationTokenSource.Cancel();
-
-                await _navigationServiceAdapter.CurrentNavigation.PopAsync();
-            }
-            catch (InvalidResponseException invalidResponseException)
-            {
-                cancellationTokenSource.Cancel();
-
-                ResponseMessages = new ObservableCollection<string>(invalidResponseException.GetResponseMessages());
-            }
+            });
         }
 
+        private void ClearFormValues()
+        {
+            Username = string.Empty;
+            Password = string.Empty;
+        }
+
+        private void AddResponseMessages(params string[] responseMessages)
+        {
+            _applicationAdapter.CurrentDispatcher.BeginInvokeOnMainThread(() =>
+            {
+                ResponseMessages = new ObservableCollection<string>(responseMessages);
+            });
+        }
+        
         private void BeginProgressBarValueChanges(CancellationToken cancellationToken)
         {
             IsProcessingRequest = true;
 
-            Task.Factory.StartNew(() =>
+            Task.Run(async () =>
             {
                 try
                 {
@@ -163,7 +186,7 @@ namespace mySiteKM.ViewModels
 
                         HandleProgressValueChange();
 
-                        Thread.Sleep(TimeSpan.FromSeconds(1));
+                        await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
                     }
                 }
                 finally
@@ -171,17 +194,20 @@ namespace mySiteKM.ViewModels
                     IsProcessingRequest = false;
                     ProgressBarProgress = 0;
                 }
-            });
+            }, cancellationToken);
         }
 
         private void HandleProgressValueChange()
         {
-            if (ProgressBarProgress >= 1)
+            _applicationAdapter.CurrentDispatcher.BeginInvokeOnMainThread(() =>
             {
-                ProgressBarProgress = 0;
-            }
+                if (ProgressBarProgress >= 1)
+                {
+                    ProgressBarProgress = 0;
+                }
 
-            ProgressBarProgress += 0.1;
+                ProgressBarProgress += 0.1;
+            });
         }
     }
 }

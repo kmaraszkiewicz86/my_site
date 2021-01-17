@@ -1,31 +1,28 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using MySiteShared.Exceptions;
 
 namespace MySiteShared.Extensions
 {
     public static class InvalidResponseExceptionExtension
     {
-        public static List<string> GetResponseMessages(this InvalidResponseException invalidResponseException)
+        public static string[] GetResponseMessages(this InvalidResponseException invalidResponseException)
         {
             var responseMessages = new List<string>();
 
             if (invalidResponseException.Response.ModalStateErrors.Count > 0)
             {
-                foreach (KeyValuePair<string, string[]> modalStateError
-                    in invalidResponseException.Response.ModalStateErrors)
-                {
-                    foreach (string errorMessage in modalStateError.Value)
-                    {
-                        var message = $"{modalStateError.Key}: {errorMessage}";
-                        responseMessages.Add(message);
-                    }
-                }
+                responseMessages.AddRange(from modalStateError 
+                    in invalidResponseException.Response.ModalStateErrors 
+                    from errorMessage 
+                        in modalStateError.Value 
+                    select $"{modalStateError.Key}: {errorMessage}");
 
-                return responseMessages;
+                return responseMessages.ToArray();
             }
 
             responseMessages.Add(invalidResponseException.Response.ErrorMessage);
-            return responseMessages;
+            return responseMessages.ToArray();
         }
     }
 }

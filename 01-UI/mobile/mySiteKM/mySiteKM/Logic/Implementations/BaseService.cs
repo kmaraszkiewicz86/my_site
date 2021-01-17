@@ -4,11 +4,11 @@ namespace mySiteKM.Logic.Implementations
 {
     public abstract class BaseService
     {
-        protected readonly HttpClient httpClient;
+        protected readonly HttpClient HttpClient;
 
-        public BaseService(HttpClient httpClient)
+        protected BaseService(HttpClient httpClient)
         {
-            this.httpClient = httpClient;
+            this.HttpClient = httpClient;
         }
     }
 }

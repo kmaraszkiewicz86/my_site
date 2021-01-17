@@ -26,12 +26,13 @@ namespace mySiteKM.Logic.Implementations
                 Encoding.UTF8,
                 "application/json");
 
-            HttpResponseMessage responseMessage = await httpClient.PostAsync("api/Token", stringContent);
+            HttpResponseMessage responseMessage = await HttpClient.PostAsync("api/Token", stringContent);
 
             var responseJsonString = await responseMessage.GetJsonReponseOrThrowError();
 
             TokenResponse tokenResponse = JsonSerializer.Deserialize<TokenResponse>(responseJsonString,
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            
             _userDataService.SetToken(tokenResponse.Token);
         }
     }

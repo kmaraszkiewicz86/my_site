@@ -2,8 +2,9 @@
 
 namespace mySiteKM.Logic.Interfaces
 {
-    public interface INavigationServiceAdapter
+    public interface IApplicationAdapter
     {
         INavigation CurrentNavigation { get; }
+        IDispatcher CurrentDispatcher { get; }
     }
 }

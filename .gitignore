@@ -46,6 +46,7 @@ testem.log
 Thumbs.db
 node_modules
 .vs
+.idea
 bin
 obj
 /01-UI/mySite/debug.log

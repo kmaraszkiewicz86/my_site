@@ -15,8 +15,7 @@ namespace mySiteKM
 
             var mainPage = ServiceProviderHelper.ServiceProvider.GetService<MainPage>();
 
-            MainPage = ServiceProviderHelper.ServiceProvider.GetService<INavigationPageAdapter>()
-                .CreateNewNavigationPage(mainPage);
+            MainPage = new NavigationPage(mainPage);
         }
 
         protected override void OnStart()

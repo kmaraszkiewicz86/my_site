@@ -26,14 +26,14 @@ namespace mySiteKM.ViewModels
 
         private Command _loginCommand;
 
-        private readonly INavigationServiceAdapter _navigationServiceAdapter;
+        private readonly IApplicationAdapter _applicationAdapter;
 
         private readonly LoginPage _loginPage;
 
         private readonly IUserDataService _userDataService;
 
         public MainPageViewModel(
-            INavigationServiceAdapter navigationServiceAdapter,
+            IApplicationAdapter applicationAdapter,
             LoginPage loginPage, 
             IUserDataService userDataService)
         {
@@ -44,7 +44,7 @@ namespace mySiteKM.ViewModels
 
             OnAppearingCommand = new Command(OnAppearingCommandAction);
 
-            _navigationServiceAdapter = navigationServiceAdapter;
+            _applicationAdapter = applicationAdapter;
             _loginPage = loginPage;
             _userDataService = userDataService;
         }
@@ -56,7 +56,7 @@ namespace mySiteKM.ViewModels
 
         private void RedirectToLoginPage()
         {
-            _navigationServiceAdapter.CurrentNavigation.PushAsync(_loginPage);
+            _applicationAdapter.CurrentNavigation.PushAsync(_loginPage);
         }
     }
 }
