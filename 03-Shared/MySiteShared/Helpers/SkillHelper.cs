@@ -23,7 +23,12 @@ namespace MySiteShared.Helpers
         public static IEnumerable<SkillResponse> ToSkillResponseList(
             this IEnumerable<Skill> skills)
         {
-            return skills?.Select(ToSkillResponse) ?? new List<SkillResponse>();
+            if (skills is null)
+            {
+                return Enumerable.Empty<SkillResponse>();
+            }
+
+            return skills.Select(ToSkillResponse).OrderBy(s => s.Priority);
         }
     }
 }

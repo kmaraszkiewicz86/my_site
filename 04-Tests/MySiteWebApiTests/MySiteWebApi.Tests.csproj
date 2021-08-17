@@ -15,7 +15,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\02-Services\MySiteWebApi\MySiteWebApi\MySiteWebApi.csproj" />
+      <ProjectReference Include="..\..\02-Services\MySiteWebApi\MySiteWebApi.csproj" />
     </ItemGroup>
 
 </Project>
