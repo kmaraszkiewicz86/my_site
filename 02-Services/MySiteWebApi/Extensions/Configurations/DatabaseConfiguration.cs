@@ -13,7 +13,7 @@ namespace MySiteWebApi.Extensions.Configurations
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(configuration
-                    .GetSection("StringConnections")["Dev"]);
+                    .GetSection("StringConnections")["Production"]);
             });
         }
     }
