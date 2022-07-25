@@ -5,6 +5,6 @@
   </PropertyGroup>
   <PropertyGroup>
     <ActiveDebugProfile>my_site</ActiveDebugProfile>
-    <NameOfLastUsedPublishProfile>C:\Repo\my_site\01-UI\blazor\Properties\PublishProfiles\my-site-ui - Web Deploy.pubxml</NameOfLastUsedPublishProfile>
+    <NameOfLastUsedPublishProfile>C:\Repo\my_site\01-UI\blazor\Properties\PublishProfiles\FolderProfile.pubxml</NameOfLastUsedPublishProfile>
   </PropertyGroup>
 </Project>

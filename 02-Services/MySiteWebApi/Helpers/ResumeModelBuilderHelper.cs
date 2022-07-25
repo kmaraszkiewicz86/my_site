@@ -30,22 +30,24 @@ namespace MySiteShared.Helpers
 
         public ResumeModelBuilderHelper AddExpiriences()
         {
+            var id = 1;
+
             _expiriences = new List<Expirience>
             {
                 new Expirience
                 {
-                    Id = 1,
+                    Id = id++,
                     StartDate = new DateTime(2017, 7, 1, 0, 0, 0, DateTimeKind.Utc),
                     CompanyName = "Cryptomage",
                     Position = "C# programmer",
                     ExpirienceDescriptionLines = _expirienceDescriptionLines.Take(2),
-                    UsedSkills = "C#, Xamarin, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Oracle, Selenium, xUnit, MSTest, Moq",
+                    UsedSkills = "C#, Xamarin, React, Angular, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Oracle, Selenium, xUnit, MSTest, Moq",
                     ResumeId = _entities.First().Id,
                     Priority = 1
                 },
                 new Expirience
                 {
-                    Id = 2,
+                    Id = id++,
                     StartDate = new DateTime(2013, 3, 1, 0, 0, 0, DateTimeKind.Utc),
                     EndDate = new DateTime(2017, 7, 1, 0, 0, 0, DateTimeKind.Utc),
                     CompanyName = "PayPro",
@@ -57,7 +59,7 @@ namespace MySiteShared.Helpers
                 },
                 new Expirience
                 {
-                    Id = 3,
+                    Id = id++,
                     StartDate = new DateTime(2012, 3, 1, 0, 0, 0, DateTimeKind.Utc),
                     EndDate = new DateTime(2013, 2, 1, 0, 0, 0, DateTimeKind.Utc),
                     CompanyName = "PBSG Sp. z o.o.",
@@ -69,7 +71,7 @@ namespace MySiteShared.Helpers
                 },
                 new Expirience
                 {
-                    Id = 4,
+                    Id = id++,
                     StartDate = new DateTime(2010, 10, 1, 0, 0, 0, DateTimeKind.Utc),
                     EndDate = new DateTime(2012, 1, 1, 0, 0, 0, DateTimeKind.Utc),
                     CompanyName = "Holicon",
@@ -81,7 +83,7 @@ namespace MySiteShared.Helpers
                 },
                 new Expirience
                 {
-                    Id = 5,
+                    Id = id++,
                     StartDate = new DateTime(2010, 6, 1, 0, 0, 0, DateTimeKind.Utc),
                     EndDate = new DateTime(2010, 10, 1, 0, 0, 0, DateTimeKind.Utc),
                     CompanyName = "Kronospan Szczecinek Sp. z o.o",
@@ -139,183 +141,209 @@ namespace MySiteShared.Helpers
 
         public ResumeModelBuilderHelper AddSkills()
         {
+            var id = 1;
+
             _skills = new List<Skill>
             {
                 new Skill
                 {
-                    Id = 1,
+                    Id = id++,
                     Name = ".NET, .NET Core (C#)",
                     ResumeId = _entities.First().Id,
                     Percentages = 90,
-                    Priority = 1
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 2,
+                    Id = id++,
                     Name = "Xamarin Forms",
                     ResumeId = _entities.First().Id,
                     Percentages = 60,
-                    Priority = 2
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 3,
+                    Id = id++,
+                    Name = "React",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 40,
+                    Priority = id
+                },
+                new Skill
+                {
+                    Id = id++,
                     Name = "Blazor",
                     ResumeId = _entities.First().Id,
                     Percentages = 70,
-                    Priority = 3
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 4,
+                    Id = id++,
                     Name = "ASP.NET Core",
                     ResumeId = _entities.First().Id,
                     Percentages = 80,
-                    Priority = 4
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 5,
+                    Id = id++,
+                    Name = "Microsoft Azure",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 40,
+                    Priority = id
+                },
+                new Skill
+                {
+                    Id = id++,
                     Name = "ASP.NET MVC 5",
                     ResumeId = _entities.First().Id,
                     Percentages = 60,
-                    Priority = 5
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 6,
+                    Id = id++,
                     Name = "Windows Forms",
                     ResumeId = _entities.First().Id,
                     Percentages = 60,
-                    Priority = 6
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 7,
+                    Id = id++,
                     Name = "SQL Server / TSQL",
                     ResumeId = _entities.First().Id,
                     Percentages = 70,
-                    Priority = 7
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 8,
+                    Id = id++,
                     Name = "Oracle / PL SQL",
                     ResumeId = _entities.First().Id,
                     Percentages = 70,
-                    Priority = 8
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 9,
+                    Id = id++,
                     Name = "Entity Framework",
                     ResumeId = _entities.First().Id,
                     Percentages = 70,
-                    Priority = 9
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 10,
+                    Id = id++,
                     Name = "nHibernate",
                     ResumeId = _entities.First().Id,
                     Percentages = 60,
-                    Priority = 10
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 11,
+                    Id = id++,
                     Name = "IOS Development / Swift",
                     ResumeId = _entities.First().Id,
                     Percentages = 30,
-                    Priority = 11
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 12,
+                    Id = id++,
                     Name = "jQuery",
                     ResumeId = _entities.First().Id,
                     Percentages = 50,
-                    Priority = 12
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 13,
+                    Id = id++,
                     Name = "Typescript",
                     ResumeId = _entities.First().Id,
                     Percentages = 40,
-                    Priority = 13
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 14,
-                    Name = "Microsoft AZURE",
-                    ResumeId = _entities.First().Id,
-                    Percentages = 20,
-                    Priority = 14
-                },
-                new Skill
-                {
-                    Id = 15,
+                    Id = id++,
                     Name = "Redis",
                     ResumeId = _entities.First().Id,
                     Percentages = 20,
-                    Priority = 15
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 16,
+                    Id = id++,
                     Name = "RabitMQ",
                     ResumeId = _entities.First().Id,
                     Percentages = 30,
-                    Priority = 16
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 17,
+                    Id = id++,
                     Name = "SignalR",
                     ResumeId = _entities.First().Id,
                     Percentages = 30,
-                    Priority = 17
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 18,
+                    Id = id++,
                     Name = "Swagger",
                     ResumeId = _entities.First().Id,
                     Percentages = 90,
-                    Priority = 18
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 19,
+                    Id = id++,
+                    Name = "Docker",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 40,
+                    Priority = id
+                },
+                new Skill
+                {
+                    Id = id++,
+                    Name = "Kubernates",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 10,
+                    Priority = id
+                },
+                new Skill
+                {
+                    Id = id++,
                     Name = "Visual Studio",
                     ResumeId = _entities.First().Id,
                     Percentages = 80,
-                    Priority = 19
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 20,
+                    Id = id++,
                     Name = "Rider / Resharper",
                     ResumeId = _entities.First().Id,
                     Percentages = 50,
-                    Priority = 20
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 21,
+                    Id = id++,
                     Name = "Windows",
                     ResumeId = _entities.First().Id,
                     Percentages = 80,
-                    Priority = 21
+                    Priority = id
                 },
                 new Skill
                 {
-                    Id = 22,
+                    Id = id++,
                     Name = "MacOs / Unix systems",
                     ResumeId = _entities.First().Id,
                     Percentages = 60,
-                    Priority = 22
+                    Priority = id
                 }
 
             };
@@ -340,88 +368,97 @@ namespace MySiteShared.Helpers
 
         private void AddExpirienceDescriptionLine()
         {
+            var id = 1;
+
             _expirienceDescriptionLines = new List<ExpirienceDescriptionLine>
             {
                 new ExpirienceDescriptionLine
                 {
-                    Id = 1,
+                    Id = id++,
                     Line = "I create WPF application to manage transports materials by machine operators for diffrent machines in factory to produce tires",
                     ExpirienceId = 1,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 2,
+                    Id = id++,
                     Line = "I create WCF or Web API server to communicate with WPF applications or external services and storage data in Oracle Database using Entity Framework or nHibernate",
                     ExpirienceId = 1,
                     Priority = 2
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 3,
+                    Id = id++,
                     Line = "I create automation projects for testing Web API, Azure Data Warehouse, Service Fabric functionalities",
                     ExpirienceId = 1,
                     Priority = 3
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 4,
+                    Id = id++,
                     Line = "I create Web API RESTful services using C# and manage data using Microsoft Sql Server Database",
                     ExpirienceId = 1,
                     Priority = 4
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 5,
+                    Id = id++,
+                    Line = "I ui using React, Angular framewroks with Typescript and javascript",
+                    ExpirienceId = 1,
+                    Priority = 4
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
                     Line = "I was developing, managing and improving applications that work with bank websites.",
                     ExpirienceId = 2,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 6,
+                    Id = id++,
                     Line = "I was developing applications that fetching data from external services.",
                     ExpirienceId = 2,
                     Priority = 2
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 7,
+                    Id = id++,
                     Line = "I was developing ticket applications for theaters",
                     ExpirienceId = 2,
                     Priority = 3
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 8,
+                    Id = id++,
                     Line = "I was creating and developing application for printing receipts from payment terminal.",
                     ExpirienceId = 2,
                     Priority = 4
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 9,
+                    Id = id++,
                     Line = "I was creating websites using PHP language and I have started development using .net framework",
                     ExpirienceId = 3,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 10,
+                    Id = id++,
                     Line = "I was updating applications that creating the annual budget for institutes like town hall.",
                     ExpirienceId = 3,
                     Priority = 2
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 11,
+                    Id = id++,
                     Line = "I was creating new functionalities for applications that helps shift managers working with subordinates in call center company.",
                     ExpirienceId = 4,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = 12,
+                    Id = id++,
                     Line = "The first company where I have started application development. I was creating intranet website using Sharepoint and I was coding using basic structure of C# language ",
                     ExpirienceId = 5,
                     Priority = 1

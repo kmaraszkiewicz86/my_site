@@ -14,7 +14,7 @@ namespace MySiteWebApi.Extensions.Configurations
             {
                 options.AddPolicy("localhost", builder =>
                 {
-                    builder.WithOrigins("http://localhost:5000", "http://kmaraszkiewicz86.pl", "http://my-site-ui.azurewebsites.net")
+                    builder.WithOrigins("http://localhost:5000", "http://kmaraszkiewicz86.pl", "http://kmaraszkiewicz86.pl.hostingasp.pl")
                         .AllowAnyHeader()
                         .AllowAnyMethod()
                         .AllowCredentials();

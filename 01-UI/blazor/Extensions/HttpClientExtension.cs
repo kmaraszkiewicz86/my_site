@@ -6,7 +6,7 @@ namespace MySiteUI.Extensions
 {
     public static class HttpClientExtension
     {
-        private static string _baseUrl = "http://my-site-api-service.azurewebsites.net/";
+        private static string _baseUrl = "http://api.kmaraszkiewicz86.pl.hostingasp.pl/";
 
         public static void AddHttpService<TClient, TImplementation>(this WebAssemblyHostBuilder builder)
             where TClient : class

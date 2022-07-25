@@ -15,7 +15,7 @@ namespace MySiteShared.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.1.9")
+                .HasAnnotation("ProductVersion", "3.1.27")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -372,7 +372,7 @@ namespace MySiteShared.Migrations
                             Priority = 1,
                             ResumeId = 1,
                             StartDate = new DateTime(2017, 7, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            UsedSkills = "C#, Xamarin, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Oracle, Selenium, xUnit, MSTest, Moq"
+                            UsedSkills = "C#, Xamarin, React, Angular, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Oracle, Selenium, xUnit, MSTest, Moq"
                         },
                         new
                         {
@@ -476,55 +476,62 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 5,
+                            ExpirienceId = 1,
+                            Line = "I ui using React, Angular framewroks with Typescript and javascript",
+                            Priority = 4
+                        },
+                        new
+                        {
+                            Id = 6,
                             ExpirienceId = 2,
                             Line = "I was developing, managing and improving applications that work with bank websites.",
                             Priority = 1
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 7,
                             ExpirienceId = 2,
                             Line = "I was developing applications that fetching data from external services.",
                             Priority = 2
                         },
                         new
                         {
-                            Id = 7,
+                            Id = 8,
                             ExpirienceId = 2,
                             Line = "I was developing ticket applications for theaters",
                             Priority = 3
                         },
                         new
                         {
-                            Id = 8,
+                            Id = 9,
                             ExpirienceId = 2,
                             Line = "I was creating and developing application for printing receipts from payment terminal.",
                             Priority = 4
                         },
                         new
                         {
-                            Id = 9,
+                            Id = 10,
                             ExpirienceId = 3,
                             Line = "I was creating websites using PHP language and I have started development using .net framework",
                             Priority = 1
                         },
                         new
                         {
-                            Id = 10,
+                            Id = 11,
                             ExpirienceId = 3,
                             Line = "I was updating applications that creating the annual budget for institutes like town hall.",
                             Priority = 2
                         },
                         new
                         {
-                            Id = 11,
+                            Id = 12,
                             ExpirienceId = 4,
                             Line = "I was creating new functionalities for applications that helps shift managers working with subordinates in call center company.",
                             Priority = 1
                         },
                         new
                         {
-                            Id = 12,
+                            Id = 13,
                             ExpirienceId = 5,
                             Line = "The first company where I have started application development. I was creating intranet website using Sharepoint and I was coding using basic structure of C# language ",
                             Priority = 1
@@ -570,6 +577,13 @@ namespace MySiteShared.Migrations
                             Name = "Web developer",
                             PersonalDataId = 1,
                             Priority = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Mobile developer",
+                            PersonalDataId = 1,
+                            Priority = 3
                         });
                 });
 
@@ -621,9 +635,9 @@ namespace MySiteShared.Migrations
                             Addres = "Poznan",
                             Age = 34,
                             Email = "kmaraszkiewicz86@gmail.com",
-                            GitHub = "https://github.com/kmaraszkiewicz86",
+                            GitHub = "https://gitlab.com/kmaraszkiewicz86",
                             LinkedIn = "https://www.linkedin.com/in/krzysztof-maras-86b02a67",
-                            MainDescription = "I am .NET Developer (C#)",
+                            MainDescription = "I am Fullstack Developer",
                             Name = "Krzysztof M.",
                             Phone = "+48 693 699 809",
                             PhotoPath = "main_photo.jpg",
@@ -673,9 +687,16 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 3,
-                            Line = "I am focusing on learning Xamarin, Blazor and Wep API techs using .net core or .net standard frameworks.",
+                            Line = "I know how to build a mobile application using Xamarin Forms, Swift language",
                             PersonalDataId = 1,
                             Priority = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Line = "I am currently focusing on learning Azure Services, Docker, Kubernetes and refreshing knowledge about React and typescript + javascript languages,  .",
+                            PersonalDataId = 1,
+                            Priority = 4
                         });
                 });
 
@@ -752,7 +773,7 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 2,
-                            Description = "I develop using JQuery, Typescript and Angular framework and ASP.NET Core as Web API service",
+                            Description = "I develop using React, Angular frameworks with Typescript and javascript and ASP.NET Core as Web API service",
                             IconName = "pe-7s-browser",
                             PersonalDataId = 1,
                             Priority = 1,
@@ -761,7 +782,7 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 3,
-                            Description = "I have started creating apps for IOS mobile device for 1 year.",
+                            Description = "I have skills to create an application with mainly Xamarin Forms but I also have knowladge in swift programming.",
                             IconName = "pe-7s-phone",
                             PersonalDataId = 1,
                             Priority = 1,
@@ -803,7 +824,7 @@ namespace MySiteShared.Migrations
                             Id = 1,
                             Name = ".NET, .NET Core (C#)",
                             Percentages = 90,
-                            Priority = 1,
+                            Priority = 2,
                             ResumeId = 1
                         },
                         new
@@ -811,167 +832,191 @@ namespace MySiteShared.Migrations
                             Id = 2,
                             Name = "Xamarin Forms",
                             Percentages = 60,
-                            Priority = 2,
-                            ResumeId = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "Blazor",
-                            Percentages = 70,
                             Priority = 3,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 4,
-                            Name = "ASP.NET Core",
-                            Percentages = 80,
+                            Id = 3,
+                            Name = "React",
+                            Percentages = 40,
                             Priority = 4,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 5,
-                            Name = "ASP.NET MVC 5",
-                            Percentages = 60,
+                            Id = 4,
+                            Name = "Blazor",
+                            Percentages = 70,
                             Priority = 5,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 6,
-                            Name = "Windows Forms",
-                            Percentages = 60,
+                            Id = 5,
+                            Name = "ASP.NET Core",
+                            Percentages = 80,
                             Priority = 6,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 7,
-                            Name = "SQL Server / TSQL",
-                            Percentages = 70,
+                            Id = 6,
+                            Name = "Microsoft Azure",
+                            Percentages = 40,
                             Priority = 7,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 8,
-                            Name = "Oracle / PL SQL",
-                            Percentages = 70,
+                            Id = 7,
+                            Name = "ASP.NET MVC 5",
+                            Percentages = 60,
                             Priority = 8,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 9,
-                            Name = "Entity Framework",
-                            Percentages = 70,
+                            Id = 8,
+                            Name = "Windows Forms",
+                            Percentages = 60,
                             Priority = 9,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 10,
-                            Name = "nHibernate",
-                            Percentages = 60,
+                            Id = 9,
+                            Name = "SQL Server / TSQL",
+                            Percentages = 70,
                             Priority = 10,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 11,
-                            Name = "IOS Development / Swift",
-                            Percentages = 30,
+                            Id = 10,
+                            Name = "Oracle / PL SQL",
+                            Percentages = 70,
                             Priority = 11,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 12,
-                            Name = "jQuery",
-                            Percentages = 50,
+                            Id = 11,
+                            Name = "Entity Framework",
+                            Percentages = 70,
                             Priority = 12,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 13,
-                            Name = "Typescript",
-                            Percentages = 40,
+                            Id = 12,
+                            Name = "nHibernate",
+                            Percentages = 60,
                             Priority = 13,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 14,
-                            Name = "Microsoft AZURE",
-                            Percentages = 20,
+                            Id = 13,
+                            Name = "IOS Development / Swift",
+                            Percentages = 30,
                             Priority = 14,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 15,
-                            Name = "Redis",
-                            Percentages = 20,
+                            Id = 14,
+                            Name = "jQuery",
+                            Percentages = 50,
                             Priority = 15,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 16,
-                            Name = "RabitMQ",
-                            Percentages = 30,
+                            Id = 15,
+                            Name = "Typescript",
+                            Percentages = 40,
                             Priority = 16,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 17,
-                            Name = "SignalR",
-                            Percentages = 30,
+                            Id = 16,
+                            Name = "Redis",
+                            Percentages = 20,
                             Priority = 17,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 18,
-                            Name = "Swagger",
-                            Percentages = 90,
+                            Id = 17,
+                            Name = "RabitMQ",
+                            Percentages = 30,
                             Priority = 18,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 19,
-                            Name = "Visual Studio",
-                            Percentages = 80,
+                            Id = 18,
+                            Name = "SignalR",
+                            Percentages = 30,
                             Priority = 19,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 20,
-                            Name = "Rider / Resharper",
-                            Percentages = 50,
+                            Id = 19,
+                            Name = "Swagger",
+                            Percentages = 90,
                             Priority = 20,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 21,
-                            Name = "Windows",
-                            Percentages = 80,
+                            Id = 20,
+                            Name = "Docker",
+                            Percentages = 40,
                             Priority = 21,
                             ResumeId = 1
                         },
                         new
                         {
+                            Id = 21,
+                            Name = "Kubernates",
+                            Percentages = 10,
+                            Priority = 22,
+                            ResumeId = 1
+                        },
+                        new
+                        {
                             Id = 22,
+                            Name = "Visual Studio",
+                            Percentages = 80,
+                            Priority = 23,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Name = "Rider / Resharper",
+                            Percentages = 50,
+                            Priority = 24,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Name = "Windows",
+                            Percentages = 80,
+                            Priority = 25,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 25,
                             Name = "MacOs / Unix systems",
                             Percentages = 60,
-                            Priority = 22,
+                            Priority = 26,
                             ResumeId = 1
                         });
                 });
