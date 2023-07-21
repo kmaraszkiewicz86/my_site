@@ -1,9 +1,10 @@
-﻿using MySiteShared.Models.Responses;
+﻿using System.Threading.Tasks;
+using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Services.Interfaces
 {
     public interface IResumeService
     {
-        ResumeResponse Get();
+        Task<ResumeResponse> GetAsync();
     }
 }

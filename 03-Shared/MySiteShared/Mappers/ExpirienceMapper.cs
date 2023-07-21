@@ -5,7 +5,7 @@ using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Helpers
 {
-    public static class ExpirienceHelper
+    public static class ExpirienceMapper
     {
         public static ExpirienceResponse ToExpirienceResponse(
             this Expirience expirience)

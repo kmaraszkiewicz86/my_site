@@ -1,11 +1,12 @@
-﻿using MySiteShared.Models.Responses;
+﻿using System.Threading.Tasks;
+using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Services.Interfaces
 {
     public interface IPersonalDataService
     {
-        BasicPersonalDataResponse GetBasicData();
+        Task<BasicPersonalDataResponse> GetBasicDataAsync();
 
-        ContactResponse GetContactData();
+        Task<ContactResponse> GetContactDataAsync();
     }
 }

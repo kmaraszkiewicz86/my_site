@@ -5,7 +5,7 @@ using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Helpers
 {
-    public static class ExpirienceDescriptionLineHelper
+    public static class ExpirienceDescriptionLineMapper
     {
         public static ExpirienceDescriptionLineResponse ToExpirienceDescriptionLineResponse(
             this ExpirienceDescriptionLine expirienceDescriptionLine)

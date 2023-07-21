@@ -2,11 +2,11 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Entities;
-using MySiteShared.Helpers;
+using MySiteWebApi.Database.Configurations;
 
-namespace MySiteShared.Core
+namespace MySiteWebApi.Database.DatabaseContexts
 {
-    public class AppDbContext: IdentityDbContext<IdentityUser>
+    public class AppDbContext : IdentityDbContext<IdentityUser>
     {
         public DbSet<PersonalDataDescriptionLine> PersonalDataDescriptionLines { get; set; }
 
@@ -28,7 +28,7 @@ namespace MySiteShared.Core
 
         public DbSet<Resume> Resumes { get; set; }
 
-        public AppDbContext(DbContextOptions options): base(options)
+        public AppDbContext(DbContextOptions options) : base(options)
         {
 
         }

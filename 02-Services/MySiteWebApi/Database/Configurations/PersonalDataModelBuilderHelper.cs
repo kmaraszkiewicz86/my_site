@@ -3,9 +3,9 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Entities;
 
-namespace MySiteShared.Helpers
+namespace MySiteWebApi.Database.Configurations
 {
-    public class PersonalDataModelBuilderHelper:
+    public class PersonalDataModelBuilderHelper :
         ModelBuilderHelper<PersonalData, PersonalDataModelBuilderHelper>
     {
         private List<Service> _services;
@@ -14,7 +14,7 @@ namespace MySiteShared.Helpers
 
         private List<PersonalDataDescriptionLine> _personalDataDescriptions;
 
-        public PersonalDataModelBuilderHelper(ModelBuilder modelBuilder): base(modelBuilder)
+        public PersonalDataModelBuilderHelper(ModelBuilder modelBuilder) : base(modelBuilder)
         {
             _services = new List<Service>();
             _mainRoles = new List<MainRole>();
@@ -57,7 +57,7 @@ namespace MySiteShared.Helpers
             };
 
             _modelBuilder.Entity<Service>().HasIndex(c => c.Priority);
-            MapEntities<Service>(_services);
+            MapEntities(_services);
 
             return this;
         }
@@ -92,7 +92,7 @@ namespace MySiteShared.Helpers
             };
 
             _modelBuilder.Entity<MainRole>().HasIndex(c => c.Priority);
-            MapEntities<MainRole>(_mainRoles);
+            MapEntities(_mainRoles);
 
             return this;
         }
@@ -133,7 +133,7 @@ namespace MySiteShared.Helpers
             };
 
             _modelBuilder.Entity<PersonalDataDescriptionLine>().HasIndex(c => c.Priority);
-            MapEntities<PersonalDataDescriptionLine>(_personalDataDescriptions);
+            MapEntities(_personalDataDescriptions);
 
             return this;
         }

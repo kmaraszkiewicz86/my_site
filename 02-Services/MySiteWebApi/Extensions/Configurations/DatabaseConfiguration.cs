@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using MySiteShared.Core;
+using MySiteWebApi.Database.DatabaseContexts;
 
 namespace MySiteWebApi.Extensions.Configurations
 {
@@ -13,7 +13,7 @@ namespace MySiteWebApi.Extensions.Configurations
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlServer(configuration
-                    .GetSection("StringConnections")["Production"]);
+                    .GetSection("StringConnections")["Dev"]);
             });
         }
     }

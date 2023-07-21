@@ -5,7 +5,7 @@ using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Helpers
 {
-    public static class ServiceHelper
+    public static class ServiceMapper
     {
         public static ServiceResponse ToServiceResponse(
             this Service service)

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace MySiteShared.Helpers
+namespace MySiteWebApi.Database.Configurations
 {
     public abstract class ModelBuilderHelper<TEntity, TReturnClass>
-        where TEntity: class
-        where TReturnClass: ModelBuilderHelper<TEntity, TReturnClass>
+        where TEntity : class
+        where TReturnClass : ModelBuilderHelper<TEntity, TReturnClass>
     {
         protected ModelBuilder _modelBuilder;
 
@@ -19,7 +19,7 @@ namespace MySiteShared.Helpers
         }
 
         protected void MapEntities<TChildEntity>(IList<TChildEntity> entities)
-            where TChildEntity: class
+            where TChildEntity : class
         {
             _modelBuilder.Entity<TChildEntity>().HasData(entities);
         }

@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using MySiteShared.Entities;
 using MySiteShared.Helpers;
 using MySiteShared.Models.Responses;
-using MySiteShared.Core;
 using MySiteShared.Services.Interfaces;
+using MySiteWebApi.Database.DatabaseContexts;
 
 namespace MySiteShared.Services.Implementations
 {
@@ -17,17 +19,19 @@ namespace MySiteShared.Services.Implementations
             _db = db;
         }
 
-        public ResumeResponse Get()
+        public async Task<ResumeResponse> GetAsync()
         {
-            var personalData = _db.PersonalData.FirstOrDefault();
-
-            return _db.Resumes
+            PersonalData personalData = await _db.PersonalData.FirstOrDefaultAsync();
+            Resume resume = await _db.Resumes
                 .Include(r => r.Skills)
                 .Include(r => r.Expirience)
                 .ThenInclude(e => e.ExpirienceDescriptionLines)
                 .Include(r => r.Education)
                 .ThenInclude(e => e.EducationDescriptionLines)
-                .FirstOrDefault()
+                .FirstOrDefaultAsync();
+
+
+            return resume
                 .ToEducationResponse(personalData);
         }
     }

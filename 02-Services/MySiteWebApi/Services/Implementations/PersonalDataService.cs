@@ -1,41 +1,39 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Helpers;
 using MySiteShared.Models.Responses;
-using MySiteShared.Core;
 using MySiteShared.Services.Interfaces;
+using MySiteWebApi.Database.DatabaseContexts;
 
 namespace MySiteShared.Services.Implementations
 {
     public class PersonalDataService: IPersonalDataService
     {
-        private readonly AppDbContext _db;
+        private readonly AppDbContext _dbContext;
 
         public PersonalDataService(AppDbContext db)
         {
-            _db = db;
+            _dbContext = db;
         }
 
-        public BasicPersonalDataResponse GetBasicData()
+        public async Task<BasicPersonalDataResponse> GetBasicDataAsync()
         {
-            var basicDataFromDb = _db.PersonalData
+            var basicDataFromDb = await _dbContext.PersonalData
                 .Include(p => p.PersonalDataDescriptionLines)
-                .FirstOrDefault();
+                .FirstOrDefaultAsync();
 
             return new BasicPersonalDataResponse
             {
                 Name = basicDataFromDb.Name,
-                PersonalDataDescriptionLines = basicDataFromDb.PersonalDataDescriptionLines
-                        .OrderBy(p => p.Priority)
+                PersonalDataDescriptionLines = basicDataFromDb.PersonalDataDescriptionLines.OrderBy(p => p.Priority)
                         .ToPersonalDataDescriptionLineResponseList(),
                 PhotoPath = basicDataFromDb.PhotoPath
             };
         }
-        
-        public ContactResponse GetContactData()
-        {
-            return _db.PersonalData
+
+        public async Task<ContactResponse> GetContactDataAsync()
+            => await _dbContext.PersonalData
                 .Select(p => new ContactResponse
                 {
                     Github = p.GitHub,
@@ -44,7 +42,6 @@ namespace MySiteShared.Services.Implementations
                     Email = p.Email,
                     Phone = p.Phone
                 })
-                .FirstOrDefault();
-        }
+                .FirstOrDefaultAsync();
     }
 }

@@ -3,7 +3,7 @@ using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Helpers
 {
-    public static class ResumeHelper
+    public static class ResumeMapper
     {
         public static ResumeResponse ToEducationResponse(
             this Resume resume, 

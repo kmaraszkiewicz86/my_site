@@ -4,9 +4,9 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Entities;
 
-namespace MySiteShared.Helpers
+namespace MySiteWebApi.Database.Configurations
 {
-    public class ResumeModelBuilderHelper:
+    public class ResumeModelBuilderHelper :
         ModelBuilderHelper<Resume, ResumeModelBuilderHelper>
     {
         private List<ExpirienceDescriptionLine> _expirienceDescriptionLines;
@@ -19,7 +19,7 @@ namespace MySiteShared.Helpers
 
         private List<Skill> _skills;
 
-        public ResumeModelBuilderHelper(ModelBuilder modelBuilder): base(modelBuilder)
+        public ResumeModelBuilderHelper(ModelBuilder modelBuilder) : base(modelBuilder)
         {
             _expirienceDescriptionLines = new List<ExpirienceDescriptionLine>();
             _educationDescriptionLines = new List<EducationDescriptionLine>();
@@ -96,14 +96,14 @@ namespace MySiteShared.Helpers
             };
 
             _modelBuilder.Entity<Expirience>().HasIndex(c => c.Priority);
-            MapEntities<Expirience>(_expiriences);
+            MapEntities(_expiriences);
 
             AddExpirienceDescriptionLine();
 
             return this;
         }
 
-        public ResumeModelBuilderHelper AddEducationItems ()
+        public ResumeModelBuilderHelper AddEducationItems()
         {
             _educationItems = new List<Education>
             {
@@ -128,11 +128,11 @@ namespace MySiteShared.Helpers
                     ResumeId = _entities.First().Id,
                     Priority = 2
                 }
-                
+
             };
 
             _modelBuilder.Entity<Education>().HasIndex(c => c.Priority);
-            MapEntities<Education>(_educationItems);
+            MapEntities(_educationItems);
 
             AddEducationDescriptionLines();
 
@@ -349,7 +349,7 @@ namespace MySiteShared.Helpers
             };
 
             _modelBuilder.Entity<Skill>().HasIndex(c => c.Priority);
-            MapEntities<Skill>(_skills);
+            MapEntities(_skills);
 
             return this;
         }
@@ -466,7 +466,7 @@ namespace MySiteShared.Helpers
             };
 
             _modelBuilder.Entity<ExpirienceDescriptionLine>().HasIndex(c => c.Priority);
-            MapEntities<ExpirienceDescriptionLine>(_expirienceDescriptionLines);
+            MapEntities(_expirienceDescriptionLines);
         }
 
         private void AddEducationDescriptionLines()
@@ -483,7 +483,7 @@ namespace MySiteShared.Helpers
             };
 
             _modelBuilder.Entity<EducationDescriptionLine>().HasIndex(c => c.Priority);
-            MapEntities<EducationDescriptionLine>(_educationDescriptionLines);
+            MapEntities(_educationDescriptionLines);
         }
     }
 }

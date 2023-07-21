@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using MySiteShared.Core;
+using MySiteWebApi.Database.DatabaseContexts;
 
 namespace MySiteWebApi.Extensions.Configurations
 {

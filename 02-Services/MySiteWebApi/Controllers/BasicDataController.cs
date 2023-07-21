@@ -1,4 +1,5 @@
 ﻿using System.Net;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using MySiteShared.Models.Responses;
 using MySiteShared.Services.Interfaces;
@@ -22,9 +23,11 @@ namespace MySiteShared.Controllers
         [SwaggerResponse((int)HttpStatusCode.OK, Type = typeof(BasicPersonalDataResponse))]
         [SwaggerResponse((int)HttpStatusCode.BadRequest, Type = typeof(Response))]
         [SwaggerResponse((int)HttpStatusCode.InternalServerError, Type = typeof(Response))]
-        public IActionResult Get()
+        public async Task<IActionResult> GetAsync()
         {
-            return Ok(_personalDataService.GetBasicData());
+            BasicPersonalDataResponse basicPersonalDataResponse = await _personalDataService.GetBasicDataAsync();
+
+            return Ok(basicPersonalDataResponse);
         }
     }
 }

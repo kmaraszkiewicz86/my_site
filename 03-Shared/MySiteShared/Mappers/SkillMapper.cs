@@ -5,7 +5,7 @@ using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Helpers
 {
-    public static class SkillHelper
+    public static class SkillMapper
     {
         public static SkillResponse ToSkillResponse(
             this Skill skill)

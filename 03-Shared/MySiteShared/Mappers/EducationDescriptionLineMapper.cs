@@ -5,7 +5,7 @@ using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Helpers
 {
-    public static class EducationDescriptionLineHelper
+    public static class EducationDescriptionLineMapper
     {
         public static EducationDescriptionLineResponse ToEducationDescriptionLineResponse(
             this EducationDescriptionLine educationDescriptionLine)
