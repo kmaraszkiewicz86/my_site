@@ -1,0 +1,46 @@
+<!-- @if (ContactResponse != null)
+{ -->
+    <section class="title-section text-left text-sm-center">
+        <h1>get in <span>touch</span></h1>
+        <span class="title-bg">contact</span>
+    </section>
+    <!-- Page Title Ends -->
+    <!-- Main Content Starts -->
+    <section class="main-content">
+        <div class="container">
+            <div class="row">
+                <!-- Left Side Starts -->
+                <div class="col-12 col-lg-4">
+                    <h3 class="text-uppercase custom-title mb-0 ft-wt-600 pb-3">Don't be shy !</h3>
+                    <p class="open-sans-font mb-3">Feel free to get in touch with me. I am always open to discussing new projects, creative ideas or opportunities to be part of your visions.</p>
+                    <p class="open-sans-font custom-span-contact position-relative">
+                        <i class="fa fa-envelope-open position-absolute"></i>
+                        <span class="d-block">mail me</span>kmaraszkiewicz86@gmail.com
+                    </p>
+                    <p class="open-sans-font custom-span-contact position-relative">
+                        <i class="fa fa-phone-square position-absolute"></i>
+                        <span class="d-block">call me</span>@ContactResponse.Phone
+                    </p>
+                    <ul class="social list-unstyled pt-1 mb-5">
+                        <li class="facebook">
+                            <a title="Github" target="_blank" href="@ContactResponse.Github"><i class="fa fa-github"></i></a>
+                        </li>
+                        <li class="twitter">
+                            <a title="LinkedIn" target="_blank" href="@ContactResponse.LinkedIn"><i class="fa fa-linkedin"></i></a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Left Side Ends -->
+                <!-- Contact Form Starts -->
+                <div class="col-12 col-lg-8">
+                    <app-email-form />
+                </div>
+                <!-- Contact Form Ends -->
+            </div>
+        </div>
+    </section>
+<!-- }
+else
+{
+    <LoadingPage />
+} -->
