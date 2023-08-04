@@ -13,6 +13,7 @@ import { ResumeComponent } from './features/resume/resume.component';
 import { NotFoundComponent } from './features/not-found/not-found.component';
 import { AboutState } from './state/about/about.state';
 import { ResumeState } from './state/resume/resume.state';
+import { ContactState } from './state/contact/contact.state';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,8 @@ import { ResumeState } from './state/resume/resume.state';
   imports: [
     NgxsModule.forRoot([
         AboutState,
-        ResumeState
+        ResumeState,
+        ContactState
       ]),
     BrowserModule,
     AppRoutingModule,
