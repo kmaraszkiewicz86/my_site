@@ -1,22 +1,17 @@
-<!-- @if (basicPersonalDataResponse != null)
-{ -->
-    <!-- Main Content Starts -->
-<section class="container-fluid main-container container-home p-0">
+<section *ngIf="data; else noData" class="container-fluid main-container container-home p-0">
     <div class="color-block d-none d-lg-block" > </div>
     <div class="row home-details-container align-items-center">
-        <img src="@basicPersonalDataResponse.PhotoPath" class="main-photo col-lg-4 bg position-fixed d-none d-lg-block" />
+        <img [src]="data.photoPath" class="main-photo col-lg-4 bg position-fixed d-none d-lg-block" />
         <div class="col-12 col-lg-8 offset-lg-4 home-details text-left text-sm-center text-lg-left">
             <div>
-                <img src="@basicPersonalDataResponse.PhotoPath" class="img-fluid main-img-mobile d-none d-sm-block d-lg-none" alt="my picture" />
+                <img [src]="data.photoPath" class="img-fluid main-img-mobile d-none d-sm-block d-lg-none" alt="my picture" />
                 <h6 class="text-uppercase open-sans-font mb-0 d-block d-sm-none d-lg-block">hi there !</h6>
-                <h1 class="text-uppercase poppins-font"><span>I'm</span> {{data?.name}}</h1>
+                <h1 class="text-uppercase poppins-font"><span>I'm</span> {{data.name}}</h1>
 
-                <!-- @foreach (var personalDataDescriptionLine in basicPersonalDataResponse.PersonalDataDescriptionLines)
-                { -->
-                    <p class="open-sans-font">
-                        @personalDataDescriptionLine.Line
+                    <p class="open-sans-font" *ngFor="let item of data.personalDataDescriptionLines">
+                      {{item.line}}
                     </p>
-                <!-- } -->
+
                 <a routerLink="/resume" class="btn btn-about" >
                   more about me
                 </a>
@@ -24,9 +19,7 @@
         </div>
     </div>
 </section>
-    <!-- Main Content Ends -->
-<!-- }
-else
-{
-    <LoadingPage />
-} -->
+
+<ng-template #noData>
+  <app-loading-page />
+</ng-template>

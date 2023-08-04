@@ -1,12 +1,12 @@
 import { Observable, catchError, tap, throwError } from 'rxjs';
 import { Injectable } from "@angular/core";
-import { About } from "../models/about.model";
 import { Action, Selector, State, StateContext } from "@ngxs/store";
 import { AboutStateActions as Actions } from "./about.actions";
-import { AboutService } from '../services/about.service';
+import { About } from '../../models/about.model';
+import { AboutService } from '../../services/about.service';
 
 
-export interface AboutStateModel {
+interface AboutStateModel {
   data: About | null
 }
 

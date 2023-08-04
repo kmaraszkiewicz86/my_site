@@ -11,7 +11,8 @@ import { LoadingPageComponent } from './features/loading-page/loading-page.compo
 import { EmailFormComponent } from './features/email-form/email-form.component';
 import { ResumeComponent } from './features/resume/resume.component';
 import { NotFoundComponent } from './features/not-found/not-found.component';
-import { AboutState } from './state/about.state';
+import { AboutState } from './state/about/about.state';
+import { ResumeState } from './state/resume/resume.state';
 
 @NgModule({
   declarations: [
@@ -25,7 +26,10 @@ import { AboutState } from './state/about.state';
     NotFoundComponent
   ],
   imports: [
-    NgxsModule.forRoot([ AboutState ]),
+    NgxsModule.forRoot([
+        AboutState,
+        ResumeState
+      ]),
     BrowserModule,
     AppRoutingModule,
     HttpClientModule

@@ -1,8 +1,8 @@
 import { Subscription, filter, take,  } from 'rxjs';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngxs/store';
-import { AboutStateActions } from 'src/app/state/about.actions';
-import { AboutState } from 'src/app/state/about.state';
+import { AboutStateActions } from 'src/app/state/about/about.actions';
+import { AboutState } from 'src/app/state/about/about.state';
 import { About } from 'src/app/models/about.model';
 
 @Component({
@@ -10,7 +10,7 @@ import { About } from 'src/app/models/about.model';
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.css']
 })
-export class AboutComponent implements OnInit {
+export class AboutComponent implements OnInit, OnDestroy {
   data: About | null = null;
   private _subscriptions: Subscription[] = [];
 
