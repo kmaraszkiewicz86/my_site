@@ -2,6 +2,7 @@
 {
     public class PdfEngineAdapter : IPdfEngineAdapter
     {
-        //public HtmlToPdf
+        //public HtmlToPdf CreateEngine()
+        //    => new HtmlToPdf();
     }
 }

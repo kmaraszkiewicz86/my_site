@@ -16,7 +16,7 @@ namespace MySiteWebApi.Extensions.Configurations
             services.AddScoped<IStringCharactersRemover, JsInjectionStringCharacterRemover>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IResumeService, ResumeService>();
-            services.AddScoped<ICvService, CvService>();
+            services.AddScoped<IPdfCvService, PdfCvService>();
         }
     }
 }

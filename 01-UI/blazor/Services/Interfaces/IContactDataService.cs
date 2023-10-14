@@ -5,6 +5,6 @@ namespace MySiteBlazorUI.Services.Interfaces
 {
     public interface IContactDataService
     {
-        Task<ContactResponse> Get();
+        Task<ContactResponse?> GetAsync();
     }
 }

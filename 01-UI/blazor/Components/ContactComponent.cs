@@ -9,13 +9,13 @@ namespace MySiteBlazorUI.Components
         [Inject]
         public IContactDataService ContactDataService { get; set; } = default!;
 
-        public ContactResponse ContactResponse { get; set; } = default!;
+        public ContactResponse? ContactResponse { get; set; }
 
         protected override string BodyClassName => "contact";
 
         protected override async Task OnInitializedAsync()
         {
-            ContactResponse = await ContactDataService.Get();
+            ContactResponse = await ContactDataService.GetAsync();
         }
     }
 }

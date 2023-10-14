@@ -12,6 +12,7 @@ builder.Services.AddServerSideBlazor();
 builder.AddHttpService<IBasicPersonalDataService, BasicPersonalDataService>();
 builder.AddHttpService<IResumeService, ResumeService>();
 builder.AddHttpService<IContactDataService, ContactDataService>();
+builder.AddHttpService<ICvHttpService, CvHttpService>();
 builder.AddHttpService<IEmailService, EmailService>();
 
 builder.Services.AddScoped<INavigationCssForLinkBridge, NavigationCssForLinkBridge>();

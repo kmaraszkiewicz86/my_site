@@ -12,7 +12,7 @@ namespace MySiteBlazorUI.Services.Implementations
         {
         }
 
-        public async Task<ContactResponse> Get()
+        public async Task<ContactResponse?> GetAsync()
         {
             return await JsonSerializer.DeserializeAsync<ContactResponse>(
                 await _httpClient.GetStreamAsync(ControllerApiUrl),

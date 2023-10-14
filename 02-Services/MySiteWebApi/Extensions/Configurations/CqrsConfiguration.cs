@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 
 namespace MySiteWebApi.Extensions.Configurations
 {
-    public static class CqrsConfiguration
+    public static class CorsConfiguration
     {
         public static void ConfigureCqrs(this IServiceCollection services)
         {

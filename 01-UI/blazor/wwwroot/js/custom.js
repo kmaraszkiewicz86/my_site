@@ -7,9 +7,12 @@ window.refrehsPage = () => {
     window.location.reload();
 }
 
-window.downloadPdf = (pdfPath) => {
-    var link = document.createElement('a');
-    link.href = pdfPath;
-    link.download = pdfPath.split("/").pop();
-    link.dispatchEvent(new MouseEvent('click'));
+window.downloadPdf = (dataUrl, filename) => {
+    var a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
 }
