@@ -11,7 +11,7 @@ namespace MySiteShared.Controllers
     [ApiController]
     public class BasicDataController : BaseApiController
     {
-        public IPersonalDataService _personalDataService;
+        private readonly IPersonalDataService _personalDataService;
 
         public BasicDataController(IPersonalDataService personalDataService)
         {

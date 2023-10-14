@@ -2,6 +2,7 @@
 using MySiteShared.Services.Implementations;
 using MySiteShared.Services.Interfaces;
 using MySiteWebApi.Services.Implementations;
+using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteWebApi.Extensions.Configurations
 {

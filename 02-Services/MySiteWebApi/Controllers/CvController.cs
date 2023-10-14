@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using MySiteWebApi.Services.Implementations;
+﻿using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using MySiteWebApi.Services.Interfaces;
 
 namespace MySiteShared.Controllers
 {
@@ -15,9 +16,9 @@ namespace MySiteShared.Controllers
         }
 
         [HttpGet]
-        public IActionResult GeneratePdf()
+        public async Task<IActionResult> GeneratePdfAsync()
         {
-            byte[] pdfBytes = _cvService.CreatePdf();
+            byte[] pdfBytes = await _cvService.CreatePdfAsync();
 
             return File(pdfBytes, "application/pdf");
         }
