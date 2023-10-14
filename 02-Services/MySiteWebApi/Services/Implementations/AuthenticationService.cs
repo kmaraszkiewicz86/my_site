@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using MySiteShared.Exceptions;
 using MySiteShared.Services.Interfaces;
 
-namespace MySiteShared.Services.Implementations
+namespace MySiteWebApi.Services.Implementations
 {
     public class AuthenticationService : IAuthenticationService
     {
@@ -20,7 +20,7 @@ namespace MySiteShared.Services.Implementations
                 return;
 
             await _signInManager.SignOutAsync();
-            Microsoft.AspNetCore.Identity.SignInResult result =
+            SignInResult result =
                     await _signInManager.PasswordSignInAsync(
                         identityUser, password, false, false);
 

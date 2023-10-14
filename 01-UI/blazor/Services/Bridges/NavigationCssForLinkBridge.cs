@@ -1,8 +1,7 @@
-﻿using System;
-using Microsoft.AspNetCore.Components;
-using MySiteUI.Models.Enums;
+﻿using Microsoft.AspNetCore.Components;
+using MySiteBlazorUI.Models.Enums;
 
-namespace MySiteUI.Services.Caches
+namespace MySiteBlazorUI.Services.Bridges
 {
     public class NavigationCssForLinkBridge : INavigationCssForLinkBridge
     {

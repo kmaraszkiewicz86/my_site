@@ -3,10 +3,10 @@ using System.IO;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using MySiteBlazorUI.Services.Interfaces;
 using MySiteShared.Models.Responses;
-using MySiteUI.Services.Interfaces;
 
-namespace MySiteUI.Components
+namespace MySiteBlazorUI.Components
 {
     public class ResumeComponent : SharedComponent
     {

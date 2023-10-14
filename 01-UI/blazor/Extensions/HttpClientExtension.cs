@@ -1,14 +1,11 @@
-﻿using System;
-using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Microsoft.Extensions.DependencyInjection;
-
-namespace MySiteUI.Extensions
+﻿namespace MySiteUI.Extensions
 {
     public static class HttpClientExtension
     {
-        private static string _baseUrl = "http://api.kmaraszkiewicz86.pl.hostingasp.pl/";
+        //private static string _baseUrl = "http://api.kmaraszkiewicz86.pl.hostingasp.pl/";
+        private const string _baseUrl = "https://localhost:44304/";
 
-        public static void AddHttpService<TClient, TImplementation>(this WebAssemblyHostBuilder builder)
+        public static void AddHttpService<TClient, TImplementation>(this WebApplicationBuilder builder)
             where TClient : class
             where TImplementation : class, TClient
         {

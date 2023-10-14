@@ -6,9 +6,9 @@ using MySiteShared.Models;
 using MySiteShared.Models.Requests;
 using MySiteShared.Services.Interfaces;
 
-namespace MySiteShared.Services.Implementations
+namespace MySiteWebApi.Services.Implementations
 {
-    public class EmailService: IEmailService
+    public class EmailService : IEmailService
     {
         private readonly EmailSettings _settings;
 
@@ -44,8 +44,8 @@ namespace MySiteShared.Services.Implementations
             catch
             {
                 throw new Exception("Email did not send! Please, try again later.");
-            }  
-            
+            }
+
         }
     }
 }

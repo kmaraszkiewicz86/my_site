@@ -1,13 +1,10 @@
-﻿using System;
-using System.Net.Http;
-using System.Text;
+﻿using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
+using MySiteBlazorUI.Services.Interfaces;
 using MySiteShared.Models.Requests;
 using MySiteUI.Exceptions;
-using MySiteUI.Services.Interfaces;
 
-namespace MySiteUI.Services.Implementations
+namespace MySiteBlazorUI.Services.Implementations
 {
     public class EmailService : BaseService, IEmailService
     {

@@ -9,6 +9,13 @@ namespace MySiteShared.Controllers
 {
     [Route("api/Contact")]
     [ApiController]
+    public class CvController : ControllerBase
+    {
+
+    }
+
+    [Route("api/Contact")]
+    [ApiController]
     public class ContactController : ControllerBase
     {
         private readonly IPersonalDataService _personalDataService;

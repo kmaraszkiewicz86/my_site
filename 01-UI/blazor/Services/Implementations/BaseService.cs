@@ -1,6 +1,4 @@
-﻿using System.Net.Http;
-
-namespace MySiteUI.Services.Implementations
+﻿namespace MySiteBlazorUI.Services.Implementations
 {
     public abstract class BaseService
     {

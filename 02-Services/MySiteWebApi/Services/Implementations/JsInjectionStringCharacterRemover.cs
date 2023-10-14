@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
 using MySiteShared.Services.Interfaces;
 
 namespace MySiteShared.Services.Implementations

@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
-using MySiteUI.Models.Enums;
-using MySiteUI.Services.Caches;
+using MySiteBlazorUI.Models.Enums;
+using MySiteBlazorUI.Services.Bridges;
 
-namespace MySiteUI.Components
+namespace MySiteBlazorUI.Components
 {
     public class NavMenuComponent : ComponentBase
     {

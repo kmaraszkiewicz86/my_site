@@ -1,7 +1,7 @@
 ﻿using System.Threading.Tasks;
 using MySiteShared.Models.Responses;
 
-namespace MySiteUI.Services.Interfaces
+namespace MySiteBlazorUI.Services.Interfaces
 {
     public interface IResumeService
     {

@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using MySiteShared.Services.Implementations;
 using MySiteShared.Services.Interfaces;
+using MySiteWebApi.Services.Implementations;
 
 namespace MySiteWebApi.Extensions.Configurations
 {
@@ -15,6 +16,7 @@ namespace MySiteWebApi.Extensions.Configurations
             services.AddScoped<IStringCharactersRemover, JsInjectionStringCharacterRemover>();
             services.AddScoped<IEmailService, EmailService>();
             services.AddScoped<IResumeService, ResumeService>();
+            services.AddScoped<ICvService, CvService>();
         }
     }
 }

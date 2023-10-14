@@ -1,58 +1,58 @@
 ﻿@inherits NavMenuComponent
 
-    <!-- Fixed Navigation Starts -->
-    <ul id="mobile-menu" class="icon-menu d-none d-lg-block ">
-        <li @onclick="(() => ClickOnLink(LinkName.Home))" class="icon-box @GetCssValueForLink(LinkName.Home)">
-            <i class="fa fa-home"></i>
-            <NavLink href="" Match="NavLinkMatch.All">
-                <h2>Home</h2>
-            </NavLink>
-        </li>
-        <li @onclick="(() => ClickOnLink(LinkName.Resume))" class="icon-box @GetCssValueForLink(LinkName.Resume)">
-            <i class="fa fa-user"></i>
-            <NavLink href="@LinkName.Resume">
-                <h2>Resume</h2>
-            </NavLink>
-        </li>
-        <li @onclick="(() => ClickOnLink(LinkName.Contact))" class="icon-box @GetCssValueForLink(LinkName.Contact)">
-            <i class="fa fa-envelope-open"></i>
-            <NavLink href="@LinkName.Contact">
-                <h2>Contact</h2>
-            </NavLink>
-        </li>
-    </ul>
-    <!-- Fixed Navigation Ends -->
-    <!-- Mobile Menu Starts -->
-    <nav role="navigation" class="d-block d-lg-none">
-        <div id="menuToggle">
-            @if (hideMobileMenu)
-            {
-                <input type="checkbox" @onclick="@ToggleMobileMenu" />
-            }
-            else
-            {
-                <input type="checkbox" @onclick="@ToggleMobileMenu" checked />
-            }
-            <span></span>
-            <span></span>
-            <span></span>
-            <ul class="list-unstyled" id="menu" style="@mobileMenuStyle">
-                <li @onclick="(() => ClickOnLink(LinkName.Home))" class="@GetCssValueForLink(LinkName.Home)">
-                    <NavLink href="" Match="NavLinkMatch.All">
-                        <i class="fa fa-home"></i><span>Home</span>
-                    </NavLink>
-                </li>
-                <li @onclick="(() => ClickOnLink(LinkName.Resume))" class="@GetCssValueForLink(LinkName.Resume)">
-                    <NavLink href="@LinkName.Resume">
-                        <i class="fa fa-user"></i><span>Resume</span>
-                    </NavLink>
-                </li>
-                <li @onclick="(() => ClickOnLink(LinkName.Contact))" class="@GetCssValueForLink(LinkName.Contact)">
-                    <NavLink href="@LinkName.Contact">
-                        <i class="fa fa-envelope-open"></i><span>Contact</span>
-                    </NavLink>
-                </li>
-            </ul>
-        </div>
-    </nav>
-    <!-- Mobile Menu Ends -->
+<!-- Fixed Navigation Starts -->
+<ul id="mobile-menu" class="icon-menu d-none d-lg-block ">
+    <li @onclick="(() => ClickOnLink(LinkName.Home))" class="icon-box @GetCssValueForLink(LinkName.Home)">
+        <i class="fa fa-home"></i>
+        <NavLink href="" Match="NavLinkMatch.All">
+            <h2>Home</h2>
+        </NavLink>
+    </li>
+    <li @onclick="(() => ClickOnLink(LinkName.Resume))" class="icon-box @GetCssValueForLink(LinkName.Resume)">
+        <i class="fa fa-user"></i>
+        <NavLink href="@LinkName.Resume">
+            <h2>Resume</h2>
+        </NavLink>
+    </li>
+    <li @onclick="(() => ClickOnLink(LinkName.Contact))" class="icon-box @GetCssValueForLink(LinkName.Contact)">
+        <i class="fa fa-envelope-open"></i>
+        <NavLink href="@LinkName.Contact">
+            <h2>Contact</h2>
+        </NavLink>
+    </li>
+</ul>
+<!-- Fixed Navigation Ends -->
+<!-- Mobile Menu Starts -->
+<nav role="navigation" class="d-block d-lg-none">
+    <div id="menuToggle">
+        @if (hideMobileMenu)
+        {
+            <input type="checkbox" @onclick="@ToggleMobileMenu" />
+        }
+        else
+        {
+            <input type="checkbox" @onclick="@ToggleMobileMenu" checked />
+        }
+        <span></span>
+        <span></span>
+        <span></span>
+        <ul class="list-unstyled" id="menu" style="@mobileMenuStyle">
+            <li @onclick="(() => ClickOnLink(LinkName.Home))" class="@GetCssValueForLink(LinkName.Home)">
+                <NavLink href="" Match="NavLinkMatch.All">
+                    <i class="fa fa-home"></i><span>Home</span>
+                </NavLink>
+            </li>
+            <li @onclick="(() => ClickOnLink(LinkName.Resume))" class="@GetCssValueForLink(LinkName.Resume)">
+                <NavLink href="@LinkName.Resume">
+                    <i class="fa fa-user"></i><span>Resume</span>
+                </NavLink>
+            </li>
+            <li @onclick="(() => ClickOnLink(LinkName.Contact))" class="@GetCssValueForLink(LinkName.Contact)">
+                <NavLink href="@LinkName.Contact">
+                    <i class="fa fa-envelope-open"></i><span>Contact</span>
+                </NavLink>
+            </li>
+        </ul>
+    </div>
+</nav>
+<!-- Mobile Menu Ends -->

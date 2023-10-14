@@ -1,4 +1,4 @@
-﻿namespace MySiteUI.Models.Enums
+﻿namespace MySiteBlazorUI.Models.Enums
 {
     public enum LinkName
     {

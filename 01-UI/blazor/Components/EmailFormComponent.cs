@@ -1,10 +1,9 @@
-﻿using System.Threading.Tasks;
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
+using MySiteBlazorUI.Services.Interfaces;
 using MySiteShared.Models.Requests;
 using MySiteUI.Exceptions;
-using MySiteUI.Services.Interfaces;
 
-namespace MySiteUI.Components
+namespace MySiteBlazorUI.Components
 {
     public class EmailFormComponent : ComponentBase
     {

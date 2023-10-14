@@ -1,28 +1,35 @@
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Microsoft.Extensions.DependencyInjection;
+using MySiteBlazorUI.Services.Bridges;
+using MySiteBlazorUI.Services.Implementations;
+using MySiteBlazorUI.Services.Interfaces;
 using MySiteUI.Extensions;
-using MySiteUI.Services.Caches;
-using MySiteUI.Services.Implementations;
-using MySiteUI.Services.Interfaces;
 
-namespace MySiteUI
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddRazorPages();
+builder.Services.AddServerSideBlazor();
+
+builder.AddHttpService<IBasicPersonalDataService, BasicPersonalDataService>();
+builder.AddHttpService<IResumeService, ResumeService>();
+builder.AddHttpService<IContactDataService, ContactDataService>();
+builder.AddHttpService<IEmailService, EmailService>();
+
+builder.Services.AddScoped<INavigationCssForLinkBridge, NavigationCssForLinkBridge>();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
 {
-    public class Program
-    {
-        public static async Task Main(string[] args)
-        {
-            var builder = WebAssemblyHostBuilder.CreateDefault(args);
-            builder.RootComponents.Add<App>("#app");
-
-            builder.AddHttpService<IBasicPersonalDataService, BasicPersonalDataService>();
-            builder.AddHttpService<IResumeService, ResumeService>();
-            builder.AddHttpService<IContactDataService, ContactDataService>();
-            builder.AddHttpService<IEmailService, EmailService>();
-
-            builder.Services.AddScoped<INavigationCssForLinkBridge, NavigationCssForLinkBridge>();
-
-            await builder.Build().RunAsync();
-        }
-    }
+    app.UseExceptionHandler("/Error");
 }
+
+
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.MapBlazorHub();
+app.MapFallbackToPage("/_Host");
+
+app.Run();

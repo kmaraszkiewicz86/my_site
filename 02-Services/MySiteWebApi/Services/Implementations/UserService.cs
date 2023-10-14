@@ -6,7 +6,7 @@ using MySiteShared.Models.Requests;
 using MySiteShared.Exceptions;
 using MySiteShared.Services.Interfaces;
 
-namespace MySiteShared.Services.Implementations
+namespace MySiteWebApi.Services.Implementations
 {
     public class UserService : IUserService
     {

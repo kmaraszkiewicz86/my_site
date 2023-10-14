@@ -6,9 +6,9 @@ using MySiteShared.Models.Responses;
 using MySiteShared.Services.Interfaces;
 using MySiteWebApi.Database.DatabaseContexts;
 
-namespace MySiteShared.Services.Implementations
+namespace MySiteWebApi.Services.Implementations
 {
-    public class PersonalDataService: IPersonalDataService
+    public class PersonalDataService : IPersonalDataService
     {
         private readonly AppDbContext _dbContext;
 

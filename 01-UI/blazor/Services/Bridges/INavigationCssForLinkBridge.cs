@@ -1,6 +1,6 @@
-﻿using MySiteUI.Models.Enums;
+﻿using MySiteBlazorUI.Models.Enums;
 
-namespace MySiteUI.Services.Caches
+namespace MySiteBlazorUI.Services.Bridges
 {
     public interface INavigationCssForLinkBridge
     {

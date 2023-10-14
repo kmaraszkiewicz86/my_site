@@ -1,10 +1,8 @@
-﻿using System.Net.Http;
-using System.Text.Json;
-using System.Threading.Tasks;
+﻿using System.Text.Json;
+using MySiteBlazorUI.Services.Interfaces;
 using MySiteShared.Models.Responses;
-using MySiteUI.Services.Interfaces;
 
-namespace MySiteUI.Services.Implementations
+namespace MySiteBlazorUI.Services.Implementations
 {
     public class BasicPersonalDataService : BaseService, IBasicPersonalDataService
     {
@@ -17,7 +15,7 @@ namespace MySiteUI.Services.Implementations
         public async Task<BasicPersonalDataResponse> GetAllAsync()
         {
             return await JsonSerializer.DeserializeAsync<BasicPersonalDataResponse>(
-                await _httpClient.GetStreamAsync(ControllerApiUrl), 
+                await _httpClient.GetStreamAsync(ControllerApiUrl),
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
         }
     }

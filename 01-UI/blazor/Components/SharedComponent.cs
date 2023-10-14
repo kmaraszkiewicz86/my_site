@@ -1,10 +1,9 @@
-﻿using System.Threading.Tasks;
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
-namespace MySiteUI.Components
+namespace MySiteBlazorUI.Components
 {
-    public abstract class SharedComponent: ComponentBase
+    public abstract class SharedComponent : ComponentBase
     {
         [Inject]
         public IJSRuntime JsRuntime { get; set; }

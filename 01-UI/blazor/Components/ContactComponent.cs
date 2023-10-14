@@ -1,16 +1,15 @@
-﻿using System.Threading.Tasks;
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
+using MySiteBlazorUI.Services.Interfaces;
 using MySiteShared.Models.Responses;
-using MySiteUI.Services.Interfaces;
 
-namespace MySiteUI.Components
+namespace MySiteBlazorUI.Components
 {
     public class ContactComponent : SharedComponent
     {
         [Inject]
-        public IContactDataService ContactDataService { get; set; }
+        public IContactDataService ContactDataService { get; set; } = default!;
 
-        public ContactResponse ContactResponse { get; set; }
+        public ContactResponse ContactResponse { get; set; } = default!;
 
         protected override string BodyClassName => "contact";
 

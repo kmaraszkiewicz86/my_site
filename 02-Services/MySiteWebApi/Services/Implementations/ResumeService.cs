@@ -8,9 +8,9 @@ using MySiteShared.Models.Responses;
 using MySiteShared.Services.Interfaces;
 using MySiteWebApi.Database.DatabaseContexts;
 
-namespace MySiteShared.Services.Implementations
+namespace MySiteWebApi.Services.Implementations
 {
-    public class ResumeService: IResumeService
+    public class ResumeService : IResumeService
     {
         private readonly AppDbContext _db;
 

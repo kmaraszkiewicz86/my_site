@@ -1,10 +1,8 @@
-﻿using System.Net.Http;
-using System.Text.Json;
-using System.Threading.Tasks;
+﻿using System.Text.Json;
+using MySiteBlazorUI.Services.Interfaces;
 using MySiteShared.Models.Responses;
-using MySiteUI.Services.Interfaces;
 
-namespace MySiteUI.Services.Implementations
+namespace MySiteBlazorUI.Services.Implementations
 {
     public class ResumeService : BaseService, IResumeService
     {
