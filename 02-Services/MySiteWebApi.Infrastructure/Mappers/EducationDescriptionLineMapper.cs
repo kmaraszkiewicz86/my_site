@@ -1,11 +1,9 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using MySiteShared.Entities;
+﻿using MySiteShared.Entities;
 using MySiteShared.Models.Responses;
 
 namespace MySiteShared.Helpers
 {
-    public static class EducationDescriptionLineMapper
+	public static class EducationDescriptionLineMapper
     {
         public static EducationDescriptionLineResponse ToEducationDescriptionLineResponse(
             this EducationDescriptionLine educationDescriptionLine)
@@ -29,10 +27,10 @@ namespace MySiteShared.Helpers
         public static string ToEducationDescriptionInString(
             this IEnumerable<EducationDescriptionLine> expirienceDescriptionLine)
         {
-            if (expirienceDescriptionLine == null)
+            if (expirienceDescriptionLine is null)
                 return string.Empty;
 
-            return string.Join(", ", expirienceDescriptionLine?.Select(e => e.Line));
+            return string.Join(", ", expirienceDescriptionLine!.Select(e => e.Line));
         }
     }
 }

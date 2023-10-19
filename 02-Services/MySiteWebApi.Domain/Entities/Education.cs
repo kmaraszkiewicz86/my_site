@@ -1,9 +1,8 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace MySiteShared.Entities
 {
-    public class Education : OrderByModel
+	public class Education : OrderByModel
     {
         public int Id { get; set; }
 

@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using MySiteShared.Entities;
 
 namespace MySiteShared.Models.Responses
 {
-    public class ExpirienceResponse : OrderByModel
+	public class ExpirienceResponse
     {
         public int Id { get; set; }
 
@@ -24,7 +23,10 @@ namespace MySiteShared.Models.Responses
 
         public int ResumeId { get; set; }
 
-        [Required]
+		[Required]
+		public int Priority { get; set; }
+
+		[Required]
         public ResumeResponse Resume { get; set; }
 
         public IEnumerable<ExpirienceDescriptionLineResponse> ExpirienceDescriptionLines { get; set; }

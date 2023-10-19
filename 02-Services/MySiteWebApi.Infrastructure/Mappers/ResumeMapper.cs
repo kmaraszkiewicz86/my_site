@@ -5,9 +5,9 @@ namespace MySiteShared.Helpers
 {
     public static class ResumeMapper
     {
-        public static ResumeResponse ToEducationResponse(
-            this Resume resume, 
-            PersonalData personalData)
+        public static ResumeResponse? ToEducationResponse(
+            this Resume? resume, 
+            PersonalData? personalData)
         {
             if (resume == null)
                 return new ResumeResponse();
@@ -15,7 +15,7 @@ namespace MySiteShared.Helpers
             return new ResumeResponse
             {
                 Id = resume.Id,
-                Name = personalData.Name,
+                Name = personalData!.Name,
                 Age = personalData.Age,
                 Residence = personalData.Residance,
                 PhotoPath = personalData.PhotoPath,

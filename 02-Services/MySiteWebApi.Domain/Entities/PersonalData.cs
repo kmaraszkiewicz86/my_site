@@ -1,8 +1,6 @@
-﻿using System.Collections.Generic;
-
-namespace MySiteShared.Entities
+﻿namespace MySiteShared.Entities
 {
-    public class PersonalData
+	public class PersonalData
     {
         public int Id { get; set; }
 

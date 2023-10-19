@@ -1,8 +1,10 @@
 using System.Net;
 using System.Threading.Tasks;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using MySiteShared.Models.Responses;
-using MySiteShared.Services.Interfaces;
+using MySiteWebApi.Application.Handlers.Queries;
+using MySiteWebApi.Domain.Database.Queries;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace MySiteShared.Controllers
@@ -11,20 +13,20 @@ namespace MySiteShared.Controllers
     [ApiController]
     public class ResumeController : BaseApiController
     {
-        private readonly IResumeService _service;
+        private readonly IMediator _mediator;
 
-        public ResumeController(IResumeService service)
-        {
-            _service = service;
-        }
+		public ResumeController(IMediator mediator)
+		{
+			_mediator = mediator;
+		}
 
-        [HttpGet]
+		[HttpGet]
         [SwaggerResponse((int)HttpStatusCode.OK, Type = typeof(ResumeResponse))]
         [SwaggerResponse((int)HttpStatusCode.BadRequest, Type = typeof(Response))]
         [SwaggerResponse((int)HttpStatusCode.InternalServerError, Type = typeof(Response))]
         public async Task<IActionResult> GetAllAsync()
         {
-            ResumeResponse resumeResponse = await _service.GetAsync();
+            ResumeResponse resumeResponse = await _mediator.Send(new GetResumeDataQuery { });
 
             return Ok(resumeResponse);
         }

@@ -1,24 +1,25 @@
 ﻿using System.Threading.Tasks;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using MySiteWebApi.Services.Interfaces;
+using MySiteWebApi.Application.Handlers.Queries;
 
 namespace MySiteShared.Controllers
 {
-    [Route("api/Cv")]
+	[Route("api/Cv")]
     [ApiController]
     public class CvController : ControllerBase
     {
-        private readonly IPdfCvService _cvService;
+        private readonly IMediator _mediator;
 
-        public CvController(IPdfCvService cvService)
-        {
-            _cvService = cvService;
-        }
+		public CvController(IMediator mediator)
+		{
+			_mediator = mediator;
+		}
 
-        [HttpGet]
+		[HttpGet]
         public async Task<IActionResult> GeneratePdfAsync()
         {
-            byte[] pdfBytes = await _cvService.CreatePdfAsync();
+            byte[] pdfBytes = await _mediator.Send(new GeneratePdfQuery { });
 
             return File(pdfBytes, "application/pdf");
         }

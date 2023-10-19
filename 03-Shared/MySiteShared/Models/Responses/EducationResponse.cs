@@ -1,10 +1,8 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using MySiteShared.Entities;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace MySiteShared.Models.Responses
 {
-    public class EducationResponse : OrderByModel
+	public class EducationResponse
     {
         public int Id { get; set; }
 
@@ -24,6 +22,9 @@ namespace MySiteShared.Models.Responses
         [Required]
         public ResumeResponse Resume { get; set; }
 
-        public string EducationDescription { get; set; }
+		[Required]
+		public int Priority { get; set; }
+
+		public string EducationDescription { get; set; }
     }
 }

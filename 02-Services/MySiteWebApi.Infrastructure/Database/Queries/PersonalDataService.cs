@@ -1,14 +1,12 @@
-﻿using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using MySiteShared.Helpers;
 using MySiteShared.Models.Responses;
-using MySiteShared.Services.Interfaces;
 using MySiteWebApi.Database.DatabaseContexts;
+using MySiteWebApi.Domain.Database.Queries;
 
-namespace MySiteWebApi.Services.Implementations
+namespace MySiteWebApi.Infrastructure.Database.Queries
 {
-    public class PersonalDataService : IPersonalDataService
+	public class PersonalDataService : IPersonalDataService
     {
         private readonly AppDbContext _dbContext;
 

@@ -1,8 +1,8 @@
-﻿using MySiteShared.Entities;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace MySiteShared.Models.Responses
 {
-    public class ExpirienceDescriptionLineResponse : OrderByModel
+	public class ExpirienceDescriptionLineResponse
     {
         public int Id { get; set; }
 
@@ -12,5 +12,8 @@ namespace MySiteShared.Models.Responses
 
         public ExpirienceResponse Education { get; set; }
 
-    }
+		[Required]
+		public int Priority { get; set; }
+
+	}
 }

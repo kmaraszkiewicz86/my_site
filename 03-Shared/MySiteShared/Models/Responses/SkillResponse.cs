@@ -1,9 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using MySiteShared.Entities;
 
 namespace MySiteShared.Models.Responses
 {
-    public class SkillResponse : OrderByModel
+	public class SkillResponse
     {
         public int Id { get; set; }
 
@@ -17,5 +16,8 @@ namespace MySiteShared.Models.Responses
 
         [Required]
         public ResumeResponse Resume { get; set; }
-    }
+
+		[Required]
+		public int Priority { get; set; }
+	}
 }

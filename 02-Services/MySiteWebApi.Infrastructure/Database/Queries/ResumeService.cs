@@ -1,16 +1,13 @@
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using MySiteShared.Entities;
 using MySiteShared.Helpers;
 using MySiteShared.Models.Responses;
-using MySiteShared.Services.Interfaces;
 using MySiteWebApi.Database.DatabaseContexts;
+using MySiteWebApi.Domain.Database.Queries;
 
-namespace MySiteWebApi.Services.Implementations
+namespace MySiteWebApi.Infrastructure.Database.Queries
 {
-    public class ResumeService : IResumeService
+	public class ResumeService : IResumeService
     {
         private readonly AppDbContext _db;
 
@@ -19,10 +16,10 @@ namespace MySiteWebApi.Services.Implementations
             _db = db;
         }
 
-        public async Task<ResumeResponse> GetAsync()
+        public async Task<ResumeResponse?> GetAsync()
         {
-            PersonalData personalData = await _db.PersonalData.FirstOrDefaultAsync();
-            Resume resume = await _db.Resumes
+            PersonalData? personalData = await _db.PersonalData.FirstOrDefaultAsync();
+            Resume? resume = await _db.Resumes
                 .Include(r => r.Skills)
                 .Include(r => r.Expirience)
                 .ThenInclude(e => e.ExpirienceDescriptionLines)
@@ -30,8 +27,7 @@ namespace MySiteWebApi.Services.Implementations
                 .ThenInclude(e => e.EducationDescriptionLines)
                 .FirstOrDefaultAsync();
 
-
-            return resume
+            return resume?
                 .ToEducationResponse(personalData);
         }
     }

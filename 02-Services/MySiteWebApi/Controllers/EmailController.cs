@@ -1,8 +1,10 @@
 using System.Net;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using MySiteShared.Models.Requests;
 using MySiteShared.Models.Responses;
 using MySiteShared.Services.Interfaces;
+using MySiteWebApi.Application.Handlers.Commands;
 using Swashbuckle.AspNetCore.Annotations;
 
 namespace MySiteShared.Controllers
@@ -11,20 +13,20 @@ namespace MySiteShared.Controllers
     [ApiController]
     public class EmailController : BaseApiController
     {
-        private readonly IEmailService _service;
+        private readonly IMediator _mediator;
 
-        public EmailController(IEmailService service)
-        {
-            _service = service;
-        }
+		public EmailController(IMediator mediator)
+		{
+			_mediator = mediator;
+		}
 
-        [HttpPost]
+		[HttpPost]
         [SwaggerResponse((int)HttpStatusCode.OK, Type = typeof(Response))]
         [SwaggerResponse((int)HttpStatusCode.BadRequest, Type = typeof(Response))]
         [SwaggerResponse((int)HttpStatusCode.InternalServerError, Type = typeof(Response))]
         public IActionResult Send([FromBody] EmailRequest model)
         {
-            _service.Send(model);
+            _mediator.Send(new SendEmailCommand(model));
             return Ok(new Response { IsValid = true });
         }
     }
