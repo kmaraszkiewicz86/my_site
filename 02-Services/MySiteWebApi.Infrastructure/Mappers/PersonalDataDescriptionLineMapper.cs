@@ -1,29 +1,27 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using MySiteShared.Entities;
-using MySiteShared.Models.Responses;
+﻿using MySiteShared.Models.Responses;
+using MySiteWebApi.Domain.Entities;
 
-namespace MySiteShared.Helpers
+namespace MySiteWebApi.Infrastructure.Mappers
 {
-    public static class PersonalDataDescriptionLineMapper
-    {
-        public static PersonalDataDescriptionLineResponse ToPersonalDataDescriptionLineResponse(
-            this PersonalDataDescriptionLine personalDataDescriptionLine)
-        {
-            return new PersonalDataDescriptionLineResponse
-            {
-                Id = personalDataDescriptionLine.Id,
-                Line = personalDataDescriptionLine.Line,
-                Priority = personalDataDescriptionLine.Priority,
-                PersonalDataId = personalDataDescriptionLine.PersonalDataId
-            };
-        }
+	public static class PersonalDataDescriptionLineMapper
+	{
+		public static PersonalDataDescriptionLineResponse ToPersonalDataDescriptionLineResponse(
+			this PersonalDataDescriptionLine personalDataDescriptionLine)
+		{
+			return new PersonalDataDescriptionLineResponse
+			{
+				Id = personalDataDescriptionLine.Id,
+				Line = personalDataDescriptionLine.Line,
+				Priority = personalDataDescriptionLine.Priority,
+				PersonalDataId = personalDataDescriptionLine.PersonalDataId
+			};
+		}
 
-        public static IEnumerable<PersonalDataDescriptionLineResponse> ToPersonalDataDescriptionLineResponseList(
-            this IEnumerable<PersonalDataDescriptionLine> personalDataDescriptionLines)
-        {
-            return personalDataDescriptionLines?.Select(ToPersonalDataDescriptionLineResponse) 
-                ?? new List<PersonalDataDescriptionLineResponse>();
-        }
-    }
+		public static IEnumerable<PersonalDataDescriptionLineResponse> ToPersonalDataDescriptionLineResponseList(
+			this IEnumerable<PersonalDataDescriptionLine> personalDataDescriptionLines)
+		{
+			return personalDataDescriptionLines?.Select(ToPersonalDataDescriptionLineResponse)
+				?? new List<PersonalDataDescriptionLineResponse>();
+		}
+	}
 }

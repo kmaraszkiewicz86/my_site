@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using MySiteWebApi.Database.DatabaseContexts;
+using MySiteWebApi.Infrastructure.Database.DatabaseContexts;
 
 namespace MySiteShared.Migrations
 {
-    [DbContext(typeof(AppDbContext))]
+	[DbContext(typeof(AppDbContext))]
     [Migration("20210105023020_update_data")]
     partial class update_data
     {

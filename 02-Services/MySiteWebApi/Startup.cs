@@ -7,10 +7,11 @@ using MySiteShared.Filters;
 using MySiteShared.Midlewares;
 using MySiteWebApi.Extensions.Configurations;
 using Microsoft.OpenApi.Models;
+using MySiteWebApi.Configuration;
 
 namespace MySiteShared
 {
-    public class Startup
+	public class Startup
     {
         private IConfiguration Configuration { get; }
 

@@ -1,33 +1,34 @@
-using System;
+using System.Threading;
 using FluentAssertions;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
-using MySiteShared.Models.Requests;
 using MySiteShared.Controllers;
-using MySiteShared.Services.Interfaces;
+using MySiteShared.Models.Requests;
+using MySiteWebApi.Application.Handlers.Commands;
 using NUnit.Framework;
 
 namespace MySiteShared.Tests.Controllers
 {
-    [TestFixture]
+	[TestFixture]
     public class EmailControllerTests
     {
-        private Mock<IEmailService> _emailServiceMock;
+        private Mock<IMediator> _mediatorServiceMock;
 
         private EmailController _emailController;
         
         [SetUp]
         public void SetUp()
         {
-            _emailServiceMock = new Mock<IEmailService>();
+			_mediatorServiceMock = new Mock<IMediator>();
             
-            _emailController = new EmailController(_emailServiceMock.Object);
+            _emailController = new EmailController(_mediatorServiceMock.Object);
         }
 
         [Test]
         public void EmailController_SendEmail_ReturnsOkResponse()
         {
-            _emailServiceMock.Setup(x => x.Send(It.IsAny<EmailRequest>()));
+			_mediatorServiceMock.Setup(x => x.Send(It.IsAny<SendEmailCommand>(), It.IsAny<CancellationToken>()));
 
             var result = _emailController.Send(new EmailRequest
             {
@@ -42,9 +43,9 @@ namespace MySiteShared.Tests.Controllers
         [Test]
         public void EmailController_SendEmail_ReturnsBadRequest()
         {
-            _emailServiceMock.Setup(x => x.Send(It.IsAny<EmailRequest>())).Throws<Exception>();
+			_mediatorServiceMock.Setup(x => x.Send(It.IsAny<SendEmailCommand>(), It.IsAny<CancellationToken>()));
 
-            var result = _emailController.Send(new EmailRequest
+			var result = _emailController.Send(new EmailRequest
             {
                 Email = "test@wp.pl",
                 Message = "test",

@@ -1,17 +1,17 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MySiteShared.Entities
+namespace MySiteWebApi.Domain.Entities
 {
-    public class MainRole : OrderByModel
-    {
-        public int Id { get; set; }
+	public class MainRole : OrderByModel
+	{
+		public int Id { get; set; }
 
-        [Required]
-        public string Name { get; set; }
+		[Required]
+		public string Name { get; set; }
 
-        public int PersonalDataId { get; set; }
+		public int PersonalDataId { get; set; }
 
-        [Required]
-        public PersonalData PersonalData { get; set; }
-    }
+		[Required]
+		public PersonalData PersonalData { get; set; }
+	}
 }

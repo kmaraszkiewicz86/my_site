@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using MySiteShared.Entities;
-using MySiteShared.Helpers;
 using MySiteShared.Models.Responses;
-using MySiteWebApi.Database.DatabaseContexts;
 using MySiteWebApi.Domain.Database.Queries;
+using MySiteWebApi.Domain.Entities;
+using MySiteWebApi.Infrastructure.Database.DatabaseContexts;
+using MySiteWebApi.Infrastructure.Mappers;
 
 namespace MySiteWebApi.Infrastructure.Database.Queries
 {

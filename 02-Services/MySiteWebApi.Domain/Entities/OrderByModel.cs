@@ -1,10 +1,10 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MySiteShared.Entities
+namespace MySiteWebApi.Domain.Entities
 {
-    public class OrderByModel
-    {
-        [Required]
-        public int Priority { get; set; }
-    }
+	public class OrderByModel
+	{
+		[Required]
+		public int Priority { get; set; }
+	}
 }

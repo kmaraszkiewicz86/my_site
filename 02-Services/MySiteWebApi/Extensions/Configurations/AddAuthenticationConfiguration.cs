@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using MySiteWebApi.Database.DatabaseContexts;
+using MySiteWebApi.Infrastructure.Database.DatabaseContexts;
 
 namespace MySiteWebApi.Extensions.Configurations
 {
-    public static class AddAuthenticationConfiguration
+	public static class AddAuthenticationConfiguration
     {
         public static void ConfigureAuth(this IServiceCollection services,
             IConfiguration configuration)

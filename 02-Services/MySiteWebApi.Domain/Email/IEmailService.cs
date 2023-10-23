@@ -1,9 +1,9 @@
 using MySiteShared.Models.Requests;
 
-namespace MySiteShared.Services.Interfaces
+namespace MySiteWebApi.Domain.Email
 {
-    public interface IEmailService
-    {
-        void Send(EmailRequest model);
-    }
+	public interface IEmailService
+	{
+		void Send(EmailRequest model);
+	}
 }

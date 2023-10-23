@@ -1,13 +1,13 @@
 ﻿using MySiteShared.Models.Responses;
 using MySiteWebApi.Domain.Database.Queries;
-using MySiteWebApi.Extensions;
+using MySiteWebApi.Domain.Pdf;
+using MySiteWebApi.Infrastructure.Extensions;
 using MySiteWebApi.Infrastructure.Pdf.Properties;
-using MySiteWebApi.Services.Interfaces;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 
-namespace MySiteWebApi.Services.Implementations
+namespace MySiteWebApi.Infrastructure.Pdf
 {
 	public class PdfCvService : IPdfCvService
 	{
@@ -132,7 +132,7 @@ namespace MySiteWebApi.Services.Implementations
 
 			AddTitleTextForLeftPanel(column, "Skills");
 
-			foreach(SkillResponse skill in resumeResponse.Skills)
+			foreach (SkillResponse skill in resumeResponse.Skills)
 			{
 				AddTextForLeftPanel(column, skill.Name);
 			}

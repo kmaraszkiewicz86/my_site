@@ -1,9 +1,9 @@
 ﻿using System.Threading.Tasks;
 
-namespace MySiteWebApi.Services.Interfaces
+namespace MySiteWebApi.Domain.Pdf
 {
-    public interface IPdfCvService
-    {
-        Task<byte[]> CreatePdfAsync();
-    }
+	public interface IPdfCvService
+	{
+		Task<byte[]> CreatePdfAsync();
+	}
 }

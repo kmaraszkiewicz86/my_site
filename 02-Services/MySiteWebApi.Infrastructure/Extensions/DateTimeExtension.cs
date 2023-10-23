@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace MySiteWebApi.Extensions
+namespace MySiteWebApi.Infrastructure.Extensions
 {
 	public static class DateTimeExtension
 	{

@@ -1,6 +1,6 @@
 ﻿using MediatR;
 using MySiteWebApi.Application.Handlers.Queries;
-using MySiteWebApi.Services.Interfaces;
+using MySiteWebApi.Domain.Pdf;
 
 namespace MySiteWebApi.Application.Handlers.QueryHandlers
 {

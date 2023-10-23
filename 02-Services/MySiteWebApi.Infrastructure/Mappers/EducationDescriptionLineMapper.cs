@@ -1,36 +1,36 @@
-﻿using MySiteShared.Entities;
-using MySiteShared.Models.Responses;
+﻿using MySiteShared.Models.Responses;
+using MySiteWebApi.Domain.Entities;
 
-namespace MySiteShared.Helpers
+namespace MySiteWebApi.Infrastructure.Mappers
 {
 	public static class EducationDescriptionLineMapper
-    {
-        public static EducationDescriptionLineResponse ToEducationDescriptionLineResponse(
-            this EducationDescriptionLine educationDescriptionLine)
-        {
-            return new EducationDescriptionLineResponse
-            {
-                Id = educationDescriptionLine.Id,
-                Line = educationDescriptionLine.Line,
-                Priority = educationDescriptionLine.Priority,
-                EducationId = educationDescriptionLine.EducationId
-            };
-        }
+	{
+		public static EducationDescriptionLineResponse ToEducationDescriptionLineResponse(
+			this EducationDescriptionLine educationDescriptionLine)
+		{
+			return new EducationDescriptionLineResponse
+			{
+				Id = educationDescriptionLine.Id,
+				Line = educationDescriptionLine.Line,
+				Priority = educationDescriptionLine.Priority,
+				EducationId = educationDescriptionLine.EducationId
+			};
+		}
 
-        public static IEnumerable<EducationDescriptionLineResponse> ToEducationDescriptionLineResponseList(
-            this IEnumerable<EducationDescriptionLine> expirienceDescriptionLine)
-        {
-            return expirienceDescriptionLine?.Select(ToEducationDescriptionLineResponse)
-                ?? new List<EducationDescriptionLineResponse>();
-        }
+		public static IEnumerable<EducationDescriptionLineResponse> ToEducationDescriptionLineResponseList(
+			this IEnumerable<EducationDescriptionLine> expirienceDescriptionLine)
+		{
+			return expirienceDescriptionLine?.Select(ToEducationDescriptionLineResponse)
+				?? new List<EducationDescriptionLineResponse>();
+		}
 
-        public static string ToEducationDescriptionInString(
-            this IEnumerable<EducationDescriptionLine> expirienceDescriptionLine)
-        {
-            if (expirienceDescriptionLine is null)
-                return string.Empty;
+		public static string ToEducationDescriptionInString(
+			this IEnumerable<EducationDescriptionLine> expirienceDescriptionLine)
+		{
+			if (expirienceDescriptionLine is null)
+				return string.Empty;
 
-            return string.Join(", ", expirienceDescriptionLine!.Select(e => e.Line));
-        }
-    }
+			return string.Join(", ", expirienceDescriptionLine!.Select(e => e.Line));
+		}
+	}
 }

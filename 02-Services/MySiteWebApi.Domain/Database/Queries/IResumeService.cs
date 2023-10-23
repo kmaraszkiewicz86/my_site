@@ -1,9 +1,8 @@
-﻿using System.Threading.Tasks;
-using MySiteShared.Models.Responses;
+﻿using MySiteShared.Models.Responses;
 
 namespace MySiteWebApi.Domain.Database.Queries
 {
-    public interface IResumeService
+	public interface IResumeService
     {
         Task<ResumeResponse?> GetAsync();
     }

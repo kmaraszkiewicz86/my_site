@@ -1,6 +1,6 @@
 ﻿using MediatR;
-using MySiteShared.Services.Interfaces;
 using MySiteWebApi.Application.Handlers.Commands;
+using MySiteWebApi.Domain.Email;
 
 namespace MySiteWebApi.Application.Handlers.CommandHandlers
 {

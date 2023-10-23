@@ -1,25 +1,25 @@
-using MySiteShared.Services.Interfaces;
+using MySiteWebApi.Domain.Services;
 
-namespace MySiteShared.Services.Implementations
+namespace MySiteWebApi.Infrastructure.Services
 {
-    public class JsInjectionStringCharacterRemover: IStringCharactersRemover
-    {
-        private static readonly string[] CharacterToRemove = new[]
-        {
-            "<",
-            ">"
-        };
+	public class JsInjectionStringCharacterRemover : IStringCharactersRemover
+	{
+		private static readonly string[] CharacterToRemove = new[]
+		{
+			"<",
+			">"
+		};
 
-        public string RemoveNotSupportedCharacters(string text)
-        {
-            var supportedCharacters = text;
-            
-            foreach (var characterToRemove in CharacterToRemove)
-            {
-                supportedCharacters = supportedCharacters.Replace(characterToRemove, "");
-            }
+		public string RemoveNotSupportedCharacters(string text)
+		{
+			var supportedCharacters = text;
 
-            return supportedCharacters;
-        }
-    }
+			foreach (var characterToRemove in CharacterToRemove)
+			{
+				supportedCharacters = supportedCharacters.Replace(characterToRemove, "");
+			}
+
+			return supportedCharacters;
+		}
+	}
 }

@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using MySiteWebApi.Database.DatabaseContexts;
+using MySiteWebApi.Infrastructure.Database.DatabaseContexts;
 
 namespace MySiteShared.Migrations
 {
-    [DbContext(typeof(AppDbContext))]
+	[DbContext(typeof(AppDbContext))]
     [Migration("20201022195334_identity_db_model")]
     partial class identity_db_model
     {
