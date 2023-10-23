@@ -6,11 +6,11 @@ using MySiteWebApi.Infrastructure.Mappers;
 
 namespace MySiteWebApi.Infrastructure.Database.Queries
 {
-	public class PersonalDataService : IPersonalDataService
+	public class PersonalDataQuery : IPersonalDataQuery
     {
         private readonly AppDbContext _dbContext;
 
-        public PersonalDataService(AppDbContext db)
+        public PersonalDataQuery(AppDbContext db)
         {
             _dbContext = db;
         }

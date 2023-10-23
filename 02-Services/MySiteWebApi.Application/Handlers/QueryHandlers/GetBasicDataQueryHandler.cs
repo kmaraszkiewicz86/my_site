@@ -7,9 +7,9 @@ namespace MySiteWebApi.Application.Handlers.QueryHandlers
 {
 	public class GetBasicDataQueryHandler : IRequestHandler<GetBasicDataQuery, BasicPersonalDataResponse>
 	{
-		private readonly IPersonalDataService _personalDataService;
+		private readonly IPersonalDataQuery _personalDataService;
 
-		public GetBasicDataQueryHandler(IPersonalDataService personalDataService)
+		public GetBasicDataQueryHandler(IPersonalDataQuery personalDataService)
 		{
 			_personalDataService = personalDataService;
 		}

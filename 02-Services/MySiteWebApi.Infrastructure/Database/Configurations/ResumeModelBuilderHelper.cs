@@ -363,6 +363,78 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 			return this;
 		}
 
+		public ResumeModelBuilderHelper AddLanguages()
+		{
+			var id = 1;
+
+			var languages = new List<Language>
+			{
+				new Language
+				{
+					Id = id++,
+					Name = "English",
+					Level = "C1",
+					Priority = 1,
+					ResumeId = _entities.First().Id,
+				}
+			};
+
+			_modelBuilder.Entity<Language>().HasIndex(c => c.Priority);
+			MapEntities(languages);
+
+			AddExpirienceDescriptionLine();
+
+			return this;
+		}
+
+		public ResumeModelBuilderHelper AddProjects()
+		{
+			List<ProjectDescriptionLine> lines = AddProjectDescriptionLines();
+
+			var id = 1;
+
+			var projects = new List<Project>
+			{
+				new Project
+				{
+					Id = id++,
+					StartDate = new DateTime(2019, 4, 1, 0, 0, 0, DateTimeKind.Utc),
+					EndDate = new DateTime(2021, 7, 1, 0, 0, 0, DateTimeKind.Utc),
+					Name = "Cryptomage",
+					SkillsUsed = "Swift, CoreData, CloudKit, XCode, C#, Web API, Angular, EntityFramework,\r\nASP.NET Core",
+					DescriptionLines = lines.Take(2),
+					Priority = 1,
+					ResumeId = _entities.First().Id,
+				}
+			};
+
+			_modelBuilder.Entity<Project>().HasIndex(c => c.Priority);
+			MapEntities(_expiriences);
+
+			return this;
+		}
+
+		private List<ProjectDescriptionLine> AddProjectDescriptionLines()
+		{
+			var id = 1;
+
+			var projectDescriptionLines = new List<ProjectDescriptionLine>
+			{
+				new ProjectDescriptionLine
+				{
+					Id = id++,
+					Line = "User can add/edit/delete flashcards",
+					ProjectId = 1,
+					Priority = 1
+				}
+			};
+
+			_modelBuilder.Entity<ProjectDescriptionLine>().HasIndex(c => c.Priority);
+			MapEntities(projectDescriptionLines);
+
+			return projectDescriptionLines;
+		}
+
 		private void AddExpirienceDescriptionLine()
 		{
 			var id = 1;

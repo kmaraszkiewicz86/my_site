@@ -44,6 +44,8 @@ namespace MySiteWebApi.Infrastructure.Database.DatabaseContexts
 
 			new ResumeModelBuilderHelper(modelBuilder)
 				.AddBasicData()
+				.AddLanguages()
+				.AddProjects()
 				.AddEducationItems()
 				.AddExpiriences()
 				.AddSkills()

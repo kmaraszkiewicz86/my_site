@@ -2,7 +2,7 @@
 
 namespace MySiteWebApi.Domain.Database.Queries
 {
-	public interface IResumeService
+	public interface IResumeQuery
     {
         Task<ResumeResponse?> GetAsync();
     }

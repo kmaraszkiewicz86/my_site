@@ -2,7 +2,7 @@
 
 namespace MySiteWebApi.Domain.Database.Queries
 {
-	public interface IPersonalDataService
+	public interface IPersonalDataQuery
     {
         Task<BasicPersonalDataResponse> GetBasicDataAsync();
 

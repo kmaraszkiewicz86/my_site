@@ -7,11 +7,11 @@ using MySiteWebApi.Infrastructure.Mappers;
 
 namespace MySiteWebApi.Infrastructure.Database.Queries
 {
-	public class ResumeService : IResumeService
+	public class ResumeQuery : IResumeQuery
     {
         private readonly AppDbContext _db;
 
-        public ResumeService(AppDbContext db)
+        public ResumeQuery(AppDbContext db)
         {
             _db = db;
         }

@@ -7,9 +7,9 @@ namespace MySiteWebApi.Application.Handlers.QueryHandlers
 {
 	public class GetContactDataQueryHandler : IRequestHandler<GetContactDataQuery, ContactResponse>
 	{
-		private readonly IPersonalDataService _personalDataService;
+		private readonly IPersonalDataQuery _personalDataService;
 
-		public GetContactDataQueryHandler(IPersonalDataService personalDataService)
+		public GetContactDataQueryHandler(IPersonalDataQuery personalDataService)
 		{
 			_personalDataService = personalDataService;
 		}

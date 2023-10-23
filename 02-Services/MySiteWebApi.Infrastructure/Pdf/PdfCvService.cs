@@ -11,10 +11,10 @@ namespace MySiteWebApi.Infrastructure.Pdf
 {
 	public class PdfCvService : IPdfCvService
 	{
-		private readonly IPersonalDataService _personalDataService;
-		private readonly IResumeService _resumeService;
+		private readonly IPersonalDataQuery _personalDataService;
+		private readonly IResumeQuery _resumeService;
 
-		public PdfCvService(IPersonalDataService personalDataService, IResumeService resumeService)
+		public PdfCvService(IPersonalDataQuery personalDataService, IResumeQuery resumeService)
 		{
 			_personalDataService = personalDataService;
 			_resumeService = resumeService;

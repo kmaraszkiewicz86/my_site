@@ -20,10 +20,10 @@ namespace MySiteWebApi.Configuration
 				options.RegisterServicesFromAssembly(typeof(GetBasicDataQueryHandler).Assembly);
 			});
 
-			services.AddScoped<IPersonalDataService, PersonalDataService>();
+			services.AddScoped<IPersonalDataQuery, PersonalDataQuery>();
 			services.AddScoped<IStringCharactersRemover, JsInjectionStringCharacterRemover>();
 			services.AddScoped<IEmailService, EmailService>();
-			services.AddScoped<IResumeService, ResumeService>();
+			services.AddScoped<IResumeQuery, ResumeQuery>();
 			services.AddScoped<IPdfCvService, PdfCvService>();
 		}
 	}

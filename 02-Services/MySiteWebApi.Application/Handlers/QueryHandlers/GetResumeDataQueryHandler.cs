@@ -7,9 +7,9 @@ namespace MySiteWebApi.Application.Handlers.QueryHandlers
 {
 	public class GetResumeDataQueryHandler : IRequestHandler<GetResumeDataQuery, ResumeResponse?>
 	{
-		private readonly IResumeService _service;
+		private readonly IResumeQuery _service;
 
-		public GetResumeDataQueryHandler(IResumeService service)
+		public GetResumeDataQueryHandler(IResumeQuery service)
 		{
 			_service = service;
 		}
