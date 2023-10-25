@@ -3,23 +3,24 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using MySiteWebApi.Infrastructure.Database.DatabaseContexts;
 
-namespace MySiteShared.Migrations
+#nullable disable
+
+namespace MySiteWebApi.Infrastructure.Migrations
 {
-	[DbContext(typeof(AppDbContext))]
-    [Migration("20201230174251_skill_precentages")]
-    partial class skill_precentages
+    [DbContext(typeof(AppDbContext))]
+    partial class AppDbContextModelSnapshot : ModelSnapshot
     {
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.1.9")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128)
-                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                .HasAnnotation("ProductVersion", "7.0.12")
+                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+
+            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
@@ -31,29 +32,30 @@ namespace MySiteShared.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(256)")
-                        .HasMaxLength(256);
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<string>("NormalizedName")
-                        .HasColumnType("nvarchar(256)")
-                        .HasMaxLength(256);
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedName")
                         .IsUnique()
-                        .HasName("RoleNameIndex")
+                        .HasDatabaseName("RoleNameIndex")
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
-                    b.ToTable("AspNetRoles");
+                    b.ToTable("AspNetRoles", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ClaimType")
                         .HasColumnType("nvarchar(max)");
@@ -69,7 +71,7 @@ namespace MySiteShared.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("AspNetRoleClaims");
+                    b.ToTable("AspNetRoleClaims", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser", b =>
@@ -85,8 +87,8 @@ namespace MySiteShared.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
-                        .HasColumnType("nvarchar(256)")
-                        .HasMaxLength(256);
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
@@ -98,12 +100,12 @@ namespace MySiteShared.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.Property<string>("NormalizedEmail")
-                        .HasColumnType("nvarchar(256)")
-                        .HasMaxLength(256);
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<string>("NormalizedUserName")
-                        .HasColumnType("nvarchar(256)")
-                        .HasMaxLength(256);
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<string>("PasswordHash")
                         .HasColumnType("nvarchar(max)");
@@ -121,20 +123,20 @@ namespace MySiteShared.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("UserName")
-                        .HasColumnType("nvarchar(256)")
-                        .HasMaxLength(256);
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
-                        .HasName("EmailIndex");
+                        .HasDatabaseName("EmailIndex");
 
                     b.HasIndex("NormalizedUserName")
                         .IsUnique()
-                        .HasName("UserNameIndex")
+                        .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
-                    b.ToTable("AspNetUsers");
+                    b.ToTable("AspNetUsers", (string)null);
 
                     b.HasData(
                         new
@@ -159,8 +161,9 @@ namespace MySiteShared.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ClaimType")
                         .HasColumnType("nvarchar(max)");
@@ -176,7 +179,7 @@ namespace MySiteShared.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("AspNetUserClaims");
+                    b.ToTable("AspNetUserClaims", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
@@ -198,7 +201,7 @@ namespace MySiteShared.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("AspNetUserLogins");
+                    b.ToTable("AspNetUserLogins", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
@@ -213,7 +216,7 @@ namespace MySiteShared.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("AspNetUserRoles");
+                    b.ToTable("AspNetUserRoles", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -232,15 +235,16 @@ namespace MySiteShared.Migrations
 
                     b.HasKey("UserId", "LoginProvider", "Name");
 
-                    b.ToTable("AspNetUserTokens");
+                    b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.Education", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Education", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int?>("EndYear")
                         .HasColumnType("int");
@@ -293,17 +297,19 @@ namespace MySiteShared.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.EducationDescriptionLine", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.EducationDescriptionLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("EducationId")
                         .HasColumnType("int");
 
                     b.Property<string>("Line")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Priority")
@@ -321,18 +327,19 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 1,
-                            EducationId = 2,
+                            EducationId = 1,
                             Line = "BBA degree, Course: It specialist",
                             Priority = 1
                         });
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.Expirience", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Expirience", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("CompanyName")
                         .IsRequired()
@@ -355,6 +362,7 @@ namespace MySiteShared.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("UsedSkills")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -374,7 +382,7 @@ namespace MySiteShared.Migrations
                             Priority = 1,
                             ResumeId = 1,
                             StartDate = new DateTime(2017, 7, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            UsedSkills = "C#, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Selenium, xUnit, MSTest, Moq"
+                            UsedSkills = "C#, Xamarin, React, Angular, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Oracle, Selenium, xUnit, MSTest, Moq"
                         },
                         new
                         {
@@ -422,17 +430,19 @@ namespace MySiteShared.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.ExpirienceDescriptionLine", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.ExpirienceDescriptionLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("ExpirienceId")
                         .HasColumnType("int");
 
                     b.Property<string>("Line")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Priority")
@@ -451,59 +461,102 @@ namespace MySiteShared.Migrations
                         {
                             Id = 1,
                             ExpirienceId = 1,
-                            Line = "Create automation projects for testing web api, Azure Data Warehouse, Service Fabric projects",
+                            Line = "I create WPF application to manage transports materials by machine operators for diffrent machines in factory to produce tires",
                             Priority = 1
                         },
                         new
                         {
                             Id = 2,
                             ExpirienceId = 1,
-                            Line = "Create Web API RESTful services using MSSql Database",
+                            Line = "I create WCF or Web API server to communicate with WPF applications or external services and storage data in Oracle Database using Entity Framework or nHibernate",
                             Priority = 2
                         },
                         new
                         {
                             Id = 3,
-                            ExpirienceId = 2,
-                            Line = "Developing and managed application to process transactions. Improved applications to worked with system bank websites",
-                            Priority = 1
+                            ExpirienceId = 1,
+                            Line = "I create automation projects for testing Web API, Azure Data Warehouse, Service Fabric functionalities",
+                            Priority = 3
                         },
                         new
                         {
                             Id = 4,
-                            ExpirienceId = 3,
-                            Line = "Build and improve web sites based on PHP and Javascript languages",
-                            Priority = 1
+                            ExpirienceId = 1,
+                            Line = "I create Web API RESTful services using C# and manage data using Microsoft Sql Server Database",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 5,
-                            ExpirienceId = 3,
-                            Line = "Developing, management and publish applications. Create sms sender service, application to show cpu usage in each host and service to shopping management",
-                            Priority = 1
+                            ExpirienceId = 1,
+                            Line = "I ui using React, Angular framewroks with Typescript and javascript",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 6,
-                            ExpirienceId = 4,
-                            Line = "Developing and create functionality for web site using PHP and Javascript frameworks",
+                            ExpirienceId = 2,
+                            Line = "I was developing, managing and improving applications that work with bank websites.",
                             Priority = 1
                         },
                         new
                         {
                             Id = 7,
+                            ExpirienceId = 2,
+                            Line = "I was developing applications that fetching data from external services.",
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ExpirienceId = 2,
+                            Line = "I was developing ticket applications for theaters",
+                            Priority = 3
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ExpirienceId = 2,
+                            Line = "I was creating and developing application for printing receipts from payment terminal.",
+                            Priority = 4
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ExpirienceId = 3,
+                            Line = "I was creating websites using PHP language and I have started development using .net framework",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ExpirienceId = 3,
+                            Line = "I was updating applications that creating the annual budget for institutes like town hall.",
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ExpirienceId = 4,
+                            Line = "I was creating new functionalities for applications that helps shift managers working with subordinates in call center company.",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 13,
                             ExpirienceId = 5,
-                            Line = "Developing websites in Sharepoint Service 3.0 using EvenReceiver",
+                            Line = "The first company where I have started application development. I was creating intranet website using Sharepoint and I was coding using basic structure of C# language ",
                             Priority = 1
                         });
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.MainRole", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.MainRole", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -537,44 +590,61 @@ namespace MySiteShared.Migrations
                             Name = "Web developer",
                             PersonalDataId = 1,
                             Priority = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Mobile developer",
+                            PersonalDataId = 1,
+                            Priority = 3
                         });
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.PersonalData", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.PersonalData", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Addres")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Age")
                         .HasColumnType("int");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("GitHub")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("LinkedIn")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("MainDescription")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Phone")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhotoPath")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Residance")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -588,9 +658,9 @@ namespace MySiteShared.Migrations
                             Addres = "Poznan",
                             Age = 34,
                             Email = "kmaraszkiewicz86@gmail.com",
-                            GitHub = "https://github.com/kmaraszkiewicz86",
+                            GitHub = "https://gitlab.com/kmaraszkiewicz86",
                             LinkedIn = "https://www.linkedin.com/in/krzysztof-maras-86b02a67",
-                            MainDescription = "I am Web and .NET Developer",
+                            MainDescription = "I am Fullstack Developer",
                             Name = "Krzysztof M.",
                             Phone = "+48 693 699 809",
                             PhotoPath = "main_photo.jpg",
@@ -598,14 +668,16 @@ namespace MySiteShared.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.PersonalDataDescriptionLine", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.PersonalDataDescriptionLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Line")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("PersonalDataId")
@@ -626,32 +698,40 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 1,
-                            Line = "My main programming section is .NET programming language. I love to work with ASP.NET Core framework using Entity Framework or nHibernate Frameworks as database frameworks.",
+                            Line = "I create web sites using .net Blazor framework. I create mobile app for iOS or Android using Xamarin Forms. I communicate with applications using ASP.NET Web API",
                             PersonalDataId = 1,
                             Priority = 1
                         },
                         new
                         {
                             Id = 2,
-                            Line = "I create web sites using Javascript framework like Angular that I extend with JQuery and Bootstrap frameworks",
+                            Line = "I work with database models using Microsoft Sql Server or Oracle database and using Entity Framework or nHibernate to communicate database from .net language",
                             PersonalDataId = 1,
-                            Priority = 1
+                            Priority = 2
                         },
                         new
                         {
                             Id = 3,
-                            Line = "My next programming language that I want to include to my services is IOS developing for build apps for mobile phones",
+                            Line = "I know how to build a mobile application using Xamarin Forms, Swift language",
                             PersonalDataId = 1,
-                            Priority = 1
+                            Priority = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Line = "I am currently focusing on learning Azure Services, Docker, Kubernetes and refreshing knowledge about React and typescript + javascript languages,  .",
+                            PersonalDataId = 1,
+                            Priority = 4
                         });
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.Resume", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Resume", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("CvPath")
                         .IsRequired()
@@ -673,12 +753,13 @@ namespace MySiteShared.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.Service", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Service", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -719,7 +800,7 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 2,
-                            Description = "I develop using JQuery, Typescript and Angular framework and ASP.NET Core as Web API service",
+                            Description = "I develop using React, Angular frameworks with Typescript and javascript and ASP.NET Core as Web API service",
                             IconName = "pe-7s-browser",
                             PersonalDataId = 1,
                             Priority = 1,
@@ -728,7 +809,7 @@ namespace MySiteShared.Migrations
                         new
                         {
                             Id = 3,
-                            Description = "I have started creating apps for IOS mobile device for 1 year.",
+                            Description = "I have skills to create an application with mainly Xamarin Forms but I also have knowladge in swift programming.",
                             IconName = "pe-7s-phone",
                             PersonalDataId = 1,
                             Priority = 1,
@@ -736,12 +817,13 @@ namespace MySiteShared.Migrations
                         });
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.Skill", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Skill", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -770,7 +852,7 @@ namespace MySiteShared.Migrations
                             Id = 1,
                             Name = ".NET, .NET Core (C#)",
                             Percentages = 90,
-                            Priority = 1,
+                            Priority = 2,
                             ResumeId = 1
                         },
                         new
@@ -778,23 +860,23 @@ namespace MySiteShared.Migrations
                             Id = 2,
                             Name = "Xamarin Forms",
                             Percentages = 60,
-                            Priority = 2,
-                            ResumeId = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = ".Blazor",
-                            Percentages = 70,
                             Priority = 3,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 4,
-                            Name = "IOS Development / Swift",
-                            Percentages = 50,
+                            Id = 3,
+                            Name = "React",
+                            Percentages = 40,
                             Priority = 4,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Blazor",
+                            Percentages = 70,
+                            Priority = 5,
                             ResumeId = 1
                         },
                         new
@@ -802,87 +884,87 @@ namespace MySiteShared.Migrations
                             Id = 5,
                             Name = "ASP.NET Core",
                             Percentages = 80,
-                            Priority = 5,
-                            ResumeId = 1
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Name = "ASP.NET MVC 5",
-                            Percentages = 60,
                             Priority = 6,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 7,
-                            Name = "Windows Forms",
-                            Percentages = 60,
+                            Id = 6,
+                            Name = "Microsoft Azure",
+                            Percentages = 40,
                             Priority = 7,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 8,
-                            Name = "SQL Server / TSQL",
-                            Percentages = 70,
+                            Id = 7,
+                            Name = "ASP.NET MVC 5",
+                            Percentages = 60,
                             Priority = 8,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 9,
-                            Name = "Oracle / PL SQL",
-                            Percentages = 70,
+                            Id = 8,
+                            Name = "Windows Forms",
+                            Percentages = 60,
                             Priority = 9,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 10,
-                            Name = "Entity Framework",
+                            Id = 9,
+                            Name = "SQL Server / TSQL",
                             Percentages = 70,
                             Priority = 10,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 11,
-                            Name = "nHibernate",
-                            Percentages = 60,
+                            Id = 10,
+                            Name = "Oracle / PL SQL",
+                            Percentages = 70,
                             Priority = 11,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 12,
-                            Name = "Angular",
-                            Percentages = 30,
+                            Id = 11,
+                            Name = "Entity Framework",
+                            Percentages = 70,
                             Priority = 12,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 13,
-                            Name = "jQuery",
-                            Percentages = 50,
+                            Id = 12,
+                            Name = "nHibernate",
+                            Percentages = 60,
                             Priority = 13,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 14,
-                            Name = "Typescript",
-                            Percentages = 40,
+                            Id = 13,
+                            Name = "IOS Development / Swift",
+                            Percentages = 30,
                             Priority = 14,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 15,
-                            Name = "Microsoft AZURE",
-                            Percentages = 20,
+                            Id = 14,
+                            Name = "jQuery",
+                            Percentages = 50,
                             Priority = 15,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Name = "Typescript",
+                            Percentages = 40,
+                            Priority = 16,
                             ResumeId = 1
                         },
                         new
@@ -890,7 +972,7 @@ namespace MySiteShared.Migrations
                             Id = 16,
                             Name = "Redis",
                             Percentages = 20,
-                            Priority = 16,
+                            Priority = 17,
                             ResumeId = 1
                         },
                         new
@@ -898,7 +980,7 @@ namespace MySiteShared.Migrations
                             Id = 17,
                             Name = "RabitMQ",
                             Percentages = 30,
-                            Priority = 17,
+                            Priority = 18,
                             ResumeId = 1
                         },
                         new
@@ -906,7 +988,7 @@ namespace MySiteShared.Migrations
                             Id = 18,
                             Name = "SignalR",
                             Percentages = 30,
-                            Priority = 18,
+                            Priority = 19,
                             ResumeId = 1
                         },
                         new
@@ -914,39 +996,55 @@ namespace MySiteShared.Migrations
                             Id = 19,
                             Name = "Swagger",
                             Percentages = 90,
-                            Priority = 19,
-                            ResumeId = 1
-                        },
-                        new
-                        {
-                            Id = 20,
-                            Name = "Visual Studio",
-                            Percentages = 80,
                             Priority = 20,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 21,
-                            Name = "Rider / Resharper",
-                            Percentages = 50,
+                            Id = 20,
+                            Name = "Docker",
+                            Percentages = 40,
                             Priority = 21,
                             ResumeId = 1
                         },
                         new
                         {
-                            Id = 22,
-                            Name = "Windows",
-                            Percentages = 80,
+                            Id = 21,
+                            Name = "Kubernates",
+                            Percentages = 10,
                             Priority = 22,
                             ResumeId = 1
                         },
                         new
                         {
+                            Id = 22,
+                            Name = "Visual Studio",
+                            Percentages = 80,
+                            Priority = 23,
+                            ResumeId = 1
+                        },
+                        new
+                        {
                             Id = 23,
+                            Name = "Rider / Resharper",
+                            Percentages = 50,
+                            Priority = 24,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Name = "Windows",
+                            Percentages = 80,
+                            Priority = 25,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 25,
                             Name = "MacOs / Unix systems",
                             Percentages = 60,
-                            Priority = 23,
+                            Priority = 26,
                             ResumeId = 1
                         });
                 });
@@ -1002,76 +1100,120 @@ namespace MySiteShared.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.Education", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Education", b =>
                 {
-                    b.HasOne("MySiteShared.Entities.Resume", "Resume")
+                    b.HasOne("MySiteWebApi.Domain.Entities.Resume", "Resume")
                         .WithMany("Education")
                         .HasForeignKey("ResumeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Resume");
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.EducationDescriptionLine", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.EducationDescriptionLine", b =>
                 {
-                    b.HasOne("MySiteShared.Entities.Education", "Education")
+                    b.HasOne("MySiteWebApi.Domain.Entities.Education", "Education")
                         .WithMany("EducationDescriptionLines")
                         .HasForeignKey("EducationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Education");
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.Expirience", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Expirience", b =>
                 {
-                    b.HasOne("MySiteShared.Entities.Resume", "Resume")
+                    b.HasOne("MySiteWebApi.Domain.Entities.Resume", "Resume")
                         .WithMany("Expirience")
                         .HasForeignKey("ResumeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Resume");
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.ExpirienceDescriptionLine", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.ExpirienceDescriptionLine", b =>
                 {
-                    b.HasOne("MySiteShared.Entities.Expirience", "Education")
+                    b.HasOne("MySiteWebApi.Domain.Entities.Expirience", "Education")
                         .WithMany("ExpirienceDescriptionLines")
                         .HasForeignKey("ExpirienceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Education");
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.MainRole", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.MainRole", b =>
                 {
-                    b.HasOne("MySiteShared.Entities.PersonalData", "PersonalData")
+                    b.HasOne("MySiteWebApi.Domain.Entities.PersonalData", "PersonalData")
                         .WithMany("MainRoles")
                         .HasForeignKey("PersonalDataId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("PersonalData");
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.PersonalDataDescriptionLine", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.PersonalDataDescriptionLine", b =>
                 {
-                    b.HasOne("MySiteShared.Entities.PersonalData", "PersonalData")
+                    b.HasOne("MySiteWebApi.Domain.Entities.PersonalData", "PersonalData")
                         .WithMany("PersonalDataDescriptionLines")
                         .HasForeignKey("PersonalDataId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("PersonalData");
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.Service", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Service", b =>
                 {
-                    b.HasOne("MySiteShared.Entities.PersonalData", "PersonalData")
+                    b.HasOne("MySiteWebApi.Domain.Entities.PersonalData", "PersonalData")
                         .WithMany("Services")
                         .HasForeignKey("PersonalDataId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("PersonalData");
                 });
 
-            modelBuilder.Entity("MySiteShared.Entities.Skill", b =>
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Skill", b =>
                 {
-                    b.HasOne("MySiteShared.Entities.Resume", "Resume")
+                    b.HasOne("MySiteWebApi.Domain.Entities.Resume", "Resume")
                         .WithMany("Skills")
                         .HasForeignKey("ResumeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Resume");
+                });
+
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Education", b =>
+                {
+                    b.Navigation("EducationDescriptionLines");
+                });
+
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Expirience", b =>
+                {
+                    b.Navigation("ExpirienceDescriptionLines");
+                });
+
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.PersonalData", b =>
+                {
+                    b.Navigation("MainRoles");
+
+                    b.Navigation("PersonalDataDescriptionLines");
+
+                    b.Navigation("Services");
+                });
+
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.Resume", b =>
+                {
+                    b.Navigation("Education");
+
+                    b.Navigation("Expirience");
+
+                    b.Navigation("Skills");
                 });
 #pragma warning restore 612, 618
         }
