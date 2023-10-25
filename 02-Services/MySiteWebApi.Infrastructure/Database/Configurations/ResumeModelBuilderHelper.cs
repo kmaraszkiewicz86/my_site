@@ -31,16 +31,28 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 
 			_expiriences = new List<Expirience>
 			{
-				new Expirience
+                new Expirience
+                {
+                    Id = id++,
+                    StartDate = new DateTime(2023, 3, 1, 0, 0, 0, DateTimeKind.Utc),
+                    CompanyName = "Software Interactive",
+                    Position = ".Net developer",
+                    ExpirienceDescriptionLines = _expirienceDescriptionLines.Take(2),
+                    UsedSkills = "C#, Xamarin, Angular, Blazor, ASP.NET MVC, ASP.NET Core, EntityFramework, Visual Studio, .net framework, .net core / .net 5,6,7, MSSql, xUnit, MSTest, Moq, Docker, RabbitMq, Azure Piplines, Azure DevOps, Azure, DDD",
+                    ResumeId = _entities.First().Id,
+                    Priority = 1
+                },
+                new Expirience
 				{
 					Id = id++,
 					StartDate = new DateTime(2017, 7, 1, 0, 0, 0, DateTimeKind.Utc),
-					CompanyName = "Cryptomage",
+					EndDate = new DateTime(2023, 3, 1, 0, 0, 0, DateTimeKind.Utc),
+                    CompanyName = "Cryptomage",
 					Position = "C# programmer",
 					ExpirienceDescriptionLines = _expirienceDescriptionLines.Take(2),
 					UsedSkills = "C#, Xamarin, React, Angular, ASP.NET MVC, ASP.NET Core, EntityFramework, nHibernate, Visual Studio, NET.CORE, MSSql, Oracle, Selenium, xUnit, MSTest, Moq",
 					ResumeId = _entities.First().Id,
-					Priority = 1
+					Priority = 2
 				},
 				new Expirience
 				{
@@ -52,7 +64,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					ExpirienceDescriptionLines = _expirienceDescriptionLines.Skip(2).Take(1),
 					UsedSkills = ".NET, C#, Windows Forms, WPF, WCF, Web API, ASP.NET MVC 5, MSSql, Entity Framework, RabbitMQ, Redis, Selenium",
 					ResumeId = _entities.First().Id,
-					Priority = 2
+					Priority = 3
 				},
 				new Expirience
 				{
@@ -64,7 +76,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					ExpirienceDescriptionLines = _expirienceDescriptionLines.Skip(3).Take(1),
 					UsedSkills = "C#, WCF, PHP, CakePHP, MySQL, Apache, Javascript, JQuery, Ext Js 4.x, CSS, HTML, Wordpress",
 					ResumeId = _entities.First().Id,
-					Priority = 3
+					Priority = 4
 				},
 				new Expirience
 				{
@@ -76,7 +88,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					ExpirienceDescriptionLines = _expirienceDescriptionLines.Skip(5).Take(1),
 					UsedSkills = "PHP, Lithium, ExtJS, PostgreSQL, SQL",
 					ResumeId = _entities.First().Id,
-					Priority = 4
+					Priority = 5
 				},
 				new Expirience
 				{
@@ -88,7 +100,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					ExpirienceDescriptionLines = _expirienceDescriptionLines.Skip(6).Take(1),
 					UsedSkills = "C#, Sharepoint",
 					ResumeId = _entities.First().Id,
-					Priority = 5
+					Priority = 6
 				}
 			};
 
@@ -382,14 +394,12 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 			_modelBuilder.Entity<Language>().HasIndex(c => c.Priority);
 			MapEntities(languages);
 
-			AddExpirienceDescriptionLine();
-
 			return this;
 		}
 
 		public ResumeModelBuilderHelper AddProjects()
 		{
-			List<ProjectDescriptionLine> lines = AddProjectDescriptionLines();
+			List<ProjectDescriptionLine> lines = new List<ProjectDescriptionLine>();
 
 			var id = 1;
 
@@ -399,17 +409,84 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				{
 					Id = id++,
 					StartDate = new DateTime(2019, 4, 1, 0, 0, 0, DateTimeKind.Utc),
-					EndDate = new DateTime(2021, 7, 1, 0, 0, 0, DateTimeKind.Utc),
-					Name = "Cryptomage",
-					SkillsUsed = "Swift, CoreData, CloudKit, XCode, C#, Web API, Angular, EntityFramework,\r\nASP.NET Core",
-					DescriptionLines = lines.Take(2),
+					Name = "Flashcard",
+					SkillsUsed = "Swift, CoreData, CloudKit, XCode, C#, Web API, Angular, Blazor, EntityFramework, ASP.NET Core",
+					DescriptionLines = lines.Take(4),
 					Priority = 1,
 					ResumeId = _entities.First().Id,
-				}
-			};
+				},
+				new Project
+                {
+                    Id = id++,
+                    StartDate = new DateTime(2019, 4, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Name = "Days without sugar counter",
+                    SkillsUsed = "C#, MAUI, Sqlite",
+                    DescriptionLines = lines.Skip(4).Take(1),
+                    Priority = 2,
+                    ResumeId = _entities.First().Id,
+                },
+				new Project
+                {
+                    Id = id++,
+                    StartDate = new DateTime(2016, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2017, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Name = "Rekrutacyjna rewolucja",
+                    SkillsUsed = "C#, ASP.NET, jQuery, HTML, CSS, Bootstrap, Open meetings, NHibernate",
+                    DescriptionLines = lines.Skip(5).Take(5),
+                    Priority = 3,
+                    ResumeId = _entities.First().Id,
+                },
+                new Project
+                {
+                    Id = id++,
+                    StartDate = new DateTime(2014, 2, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2014, 2, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Name = "Sms receiver from sim card",
+                    SkillsUsed = "C#, Windows Forms, Huawei modem",
+                    DescriptionLines = lines.Skip(10).Take(1),
+                    Priority = 5,
+                    ResumeId = _entities.First().Id,
+                },
+                new Project
+                {
+                    Id = id++,
+                    StartDate = new DateTime(2012, 5, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2012, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                    Name = "GŁODNA PANDA",
+                    SkillsUsed = "C#, ASP.NET, jQuery, HTML, CSS, Bootstrap, Open meetings, NHibernate",
+                    DescriptionLines = lines.Skip(11).Take(6),
+                    Priority = 6,
+                    ResumeId = _entities.First().Id,
+                },
+                new Project
+                {
+                    Id = id++,
+                    StartDate = new DateTime(2012, 4, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2012, 7, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Name = "Grabbit",
+                    SkillsUsed = "PHP, Twitter Bootstrap, Zend Framework, Mysql, JQuery, JS",
+                    DescriptionLines = lines.Skip(17).Take(1),
+                    Priority = 7,
+                    ResumeId = _entities.First().Id,
+                },
+                new Project
+                {
+                    Id = id++,
+                    StartDate = new DateTime(2011, 12, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2011, 12, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Name = "Photo galery",
+                    SkillsUsed = "PHP5, JQuery, JQuery UI, Kohana, Html, CSS, MySQL",
+                    DescriptionLines = lines.Skip(18).Take(1),
+                    Priority = 8,
+                    ResumeId = _entities.First().Id,
+                },
 
-			_modelBuilder.Entity<Project>().HasIndex(c => c.Priority);
-			MapEntities(_expiriences);
+            };
+
+            lines = AddProjectDescriptionLines();
+
+            _modelBuilder.Entity<Project>().HasIndex(c => c.Priority);
+			MapEntities(projects);
 
 			return this;
 		}
@@ -423,16 +500,150 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				new ProjectDescriptionLine
 				{
 					Id = id++,
-					Line = "User can add/edit/delete flashcards",
+					Line = "User can add/edit/delete flashcards and languages",
 					ProjectId = 1,
 					Priority = 1
-				}
-			};
+				},
+				new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "User can create exam to learn words",
+                    ProjectId = 1,
+                    Priority = 2
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Application exams and generates random list of flashard",
+                    ProjectId = 1,
+                    Priority = 3
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Application stores exam status and can generate list depend on time where an user aswered e.g",
+                    ProjectId = 1,
+                    Priority = 4
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Simple application with day week calendar and possibility to mark day as day without sugar",
+                    ProjectId = 2,
+                    Priority = 1
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "List of job offers and offers crud",
+                    ProjectId = 3,
+                    Priority = 1
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Online meetings management system",
+                    ProjectId = 3,
+                    Priority = 2
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Recrutment online exams",
+                    ProjectId = 3,
+                    Priority = 3
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Facebook intergration",
+                    ProjectId = 3,
+                    Priority = 4
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Invoice module",
+                    ProjectId = 3,
+                    Priority = 5
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Receive sms from a mobile sim card",
+                    ProjectId = 4,
+                    Priority = 1
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "User can send sms messages by time intervals",
+                    ProjectId = 4,
+                    Priority = 2
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Service for find the best restaurants in city",
+                    ProjectId = 5,
+                    Priority = 1
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Add crud for adding restaurants to city",
+                    ProjectId = 5,
+                    Priority = 2
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "List of restaurants ordered by user rating",
+                    ProjectId = 5,
+                    Priority = 3
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "User management",
+                    ProjectId = 5,
+                    Priority = 4
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Authentication and authorization",
+                    ProjectId = 5,
+                    Priority = 5
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Newsletter",
+                    ProjectId = 5,
+                    Priority = 6
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Website clothes seller with admin portal",
+                    ProjectId = 6,
+                    Priority = 1
+                },
+                new ProjectDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Website to add/edit/show photos with photo edit management",
+                    ProjectId = 7,
+                    Priority = 1
+                },
+            };
 
-			_modelBuilder.Entity<ProjectDescriptionLine>().HasIndex(c => c.Priority);
-			MapEntities(projectDescriptionLines);
 
-			return projectDescriptionLines;
+            _modelBuilder.Entity<ProjectDescriptionLine>().HasIndex(c => c.Priority);
+            MapEntities(projectDescriptionLines);
+
+            return projectDescriptionLines;
 		}
 
 		private void AddExpirienceDescriptionLine()
@@ -441,95 +652,186 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 
 			_expirienceDescriptionLines = new List<ExpirienceDescriptionLine>
 			{
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Convert old asp.net project to blazor",
+                    ExpirienceId = 1,
+                    Priority = 1
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create applications using DDD architecture pattern",
+                    ExpirienceId = 1,
+                    Priority = 2
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create azure services like azure functions, azure storage queues and tables",
+                    ExpirienceId = 1,
+                    Priority = 3
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create logic for storing and fetching keys from Azure KeyVault",
+                    ExpirienceId = 1,
+                    Priority = 4
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create logic to storing data in azure storage blob cotainers",
+                    ExpirienceId = 1,
+                    Priority = 5
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create docker containers using docker compose",
+                    ExpirienceId = 1,
+                    Priority = 6
+                },
 				new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create azure piplines (CI/CD)",
+                    ExpirienceId = 1,
+                    Priority = 7
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create web api to storing logs from robots from factory and inserting its to Sql server database",
+                    ExpirienceId = 1,
+                    Priority = 8
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create api to generate pdf with google charts using data from sql server database",
+                    ExpirienceId = 1,
+                    Priority = 9
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create api to generate pdf with google charts",
+                    ExpirienceId = 1,
+                    Priority = 10
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create Web api and UI system like ebay using .net 7 and ui using Angular",
+                    ExpirienceId = 1,
+                    Priority = 11
+                },
+				new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create payment system using external system (Stripe)",
+                    ExpirienceId = 1,
+                    Priority = 12
+                },
+                new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "I create WPF application to manage transports materials by machine operators for diffrent machines in factory to produce tires",
-					ExpirienceId = 1,
-					Priority = 1
-				},
-				new ExpirienceDescriptionLine
-				{
-					Id = id++,
-					Line = "I create WCF or Web API server to communicate with WPF applications or external services and storage data in Oracle Database using Entity Framework or nHibernate",
-					ExpirienceId = 1,
-					Priority = 2
-				},
-				new ExpirienceDescriptionLine
-				{
-					Id = id++,
-					Line = "I create automation projects for testing Web API, Azure Data Warehouse, Service Fabric functionalities",
-					ExpirienceId = 1,
-					Priority = 3
-				},
-				new ExpirienceDescriptionLine
-				{
-					Id = id++,
-					Line = "I create Web API RESTful services using C# and manage data using Microsoft Sql Server Database",
-					ExpirienceId = 1,
-					Priority = 4
-				},
-				new ExpirienceDescriptionLine
-				{
-					Id = id++,
-					Line = "I ui using React, Angular framewroks with Typescript and javascript",
-					ExpirienceId = 1,
-					Priority = 4
-				},
-				new ExpirienceDescriptionLine
-				{
-					Id = id++,
-					Line = "I was developing, managing and improving applications that work with bank websites.",
+					Line = "Created autonomic system for transport materials in tire factory that use autonomic vehicles",
 					ExpirienceId = 2,
 					Priority = 1
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "I was developing applications that fetching data from external services.",
+					Line = "Developing Web api, WPF, Xamarin Form tehnologies for autonomic system",
 					ExpirienceId = 2,
 					Priority = 2
 				},
-				new ExpirienceDescriptionLine
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Developing the autonomic system using Oracle database",
+                    ExpirienceId = 2,
+                    Priority = 2
+                },
+                new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "I was developing ticket applications for theaters",
+					Line = "Create automation projects for testing Web API, Azure Data Warehouse, Service Fabric functionalities",
 					ExpirienceId = 2,
 					Priority = 3
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "I was creating and developing application for printing receipts from payment terminal.",
+					Line = "Create Web API RESTful services using C# and manage data using Microsoft Sql Server Database",
 					ExpirienceId = 2,
 					Priority = 4
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "I was creating websites using PHP language and I have started development using .net framework",
+					Line = "Create UI using React, Angular framewroks with Typescript and javascript",
+					ExpirienceId = 2,
+					Priority = 4
+				},
+				new ExpirienceDescriptionLine
+				{
+					Id = id++,
+					Line = "Developing, managing and extending applications those work with bank websites.",
 					ExpirienceId = 3,
 					Priority = 1
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "I was updating applications that creating the annual budget for institutes like town hall.",
+					Line = "Create microservices fetching data from external api systems.",
 					ExpirienceId = 3,
 					Priority = 2
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "I was creating new functionalities for applications that helps shift managers working with subordinates in call center company.",
+					Line = "Developing ticket applications for theaters",
+					ExpirienceId = 3,
+					Priority = 3
+				},
+				new ExpirienceDescriptionLine
+				{
+					Id = id++,
+					Line = "Creating and developing application for print receipts using payment terminal.",
+					ExpirienceId = 3,
+					Priority = 4
+				},
+				new ExpirienceDescriptionLine
+				{
+					Id = id++,
+					Line = "Create websites using PHP language and the first job where I start develop apps using .net framework",
 					ExpirienceId = 4,
 					Priority = 1
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "The first company where I have started application development. I was creating intranet website using Sharepoint and I was coding using basic structure of C# language ",
+					Line = "Developing applications those create the annual budget for institutes for city halls.",
+					ExpirienceId = 4,
+					Priority = 2
+				},
+				new ExpirienceDescriptionLine
+				{
+					Id = id++,
+					Line = "Create functionalities for applications those help shift managers work with subordinates in call center company",
 					ExpirienceId = 5,
+					Priority = 1
+				},
+				new ExpirienceDescriptionLine
+				{
+					Id = id++,
+					Line = "The first company where I have started application developing. I was creating intranet website using Sharepoint and I was coding using C#",
+					ExpirienceId = 6,
 					Priority = 1
 				}
 			};

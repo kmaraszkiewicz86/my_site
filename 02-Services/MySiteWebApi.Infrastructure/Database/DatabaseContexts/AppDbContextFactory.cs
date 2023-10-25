@@ -8,7 +8,7 @@ namespace MySiteWebApi.Infrastructure.Database.DatabaseContexts
         public AppDbContext CreateDbContext(string[] args)
         {
             var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
-            optionsBuilder.UseSqlServer("Server=KRZYSZTOFM;Database=mysite;Trusted_Connection=True;TrustServerCertificate=true;");
+            optionsBuilder.UseSqlServer("Server=USER;Database=mysite;Trusted_Connection=True;TrustServerCertificate=true;");
 
             return new AppDbContext(optionsBuilder.Options);
         }

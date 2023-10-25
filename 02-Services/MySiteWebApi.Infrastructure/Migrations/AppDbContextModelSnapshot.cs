@@ -272,7 +272,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasIndex("ResumeId");
 
-                    b.ToTable("Educations");
+                    b.ToTable("Educations", (string)null);
 
                     b.HasData(
                         new
@@ -321,7 +321,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasIndex("Priority");
 
-                    b.ToTable("EducationDescriptionLines");
+                    b.ToTable("EducationDescriptionLines", (string)null);
 
                     b.HasData(
                         new
@@ -371,7 +371,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasIndex("ResumeId");
 
-                    b.ToTable("Expiriences");
+                    b.ToTable("Expiriences", (string)null);
 
                     b.HasData(
                         new
@@ -454,7 +454,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasIndex("Priority");
 
-                    b.ToTable("ExpirienceDescriptionLines");
+                    b.ToTable("ExpirienceDescriptionLines", (string)null);
 
                     b.HasData(
                         new
@@ -574,7 +574,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasIndex("Priority");
 
-                    b.ToTable("MainRoles");
+                    b.ToTable("MainRoles", (string)null);
 
                     b.HasData(
                         new
@@ -649,7 +649,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PersonalData");
+                    b.ToTable("PersonalData", (string)null);
 
                     b.HasData(
                         new
@@ -692,7 +692,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasIndex("Priority");
 
-                    b.ToTable("PersonalDataDescriptionLines");
+                    b.ToTable("PersonalDataDescriptionLines", (string)null);
 
                     b.HasData(
                         new
@@ -742,7 +742,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Resumes");
+                    b.ToTable("Resumes", (string)null);
 
                     b.HasData(
                         new
@@ -785,7 +785,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasIndex("Priority");
 
-                    b.ToTable("Services");
+                    b.ToTable("Services", (string)null);
 
                     b.HasData(
                         new
@@ -844,7 +844,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasIndex("ResumeId");
 
-                    b.ToTable("Skills");
+                    b.ToTable("Skills", (string)null);
 
                     b.HasData(
                         new
