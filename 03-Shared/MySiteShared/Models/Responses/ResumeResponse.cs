@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace MySiteShared.Models.Responses
 {
@@ -28,10 +27,14 @@ namespace MySiteShared.Models.Responses
         [Required]
         public string CvPath { get; set; }
 
-        public IEnumerable<EducationResponse> Educations { get; set; }
+        public EducationResponse[] Educations { get; set; }
 
-        public IEnumerable<ExpirienceResponse> Expiriences { get; set; }
+        public ExpirienceResponse[] Expiriences { get; set; }
 
-        public IEnumerable<SkillResponse> Skills { get; set; }
+        public SkillResponse[] Skills { get; set; }
+
+        public LanguageResponse[] Languages { get; set; }
+
+        public ProjectResponse[] Projects { get; set; }
     }
 }

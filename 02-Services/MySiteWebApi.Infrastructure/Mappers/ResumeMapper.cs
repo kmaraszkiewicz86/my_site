@@ -3,7 +3,7 @@ using MySiteWebApi.Domain.Entities;
 
 namespace MySiteWebApi.Infrastructure.Mappers
 {
-	public static class ResumeMapper
+    public static class ResumeMapper
 	{
 		public static ResumeResponse? ToEducationResponse(
 			this Resume? resume,
@@ -12,7 +12,10 @@ namespace MySiteWebApi.Infrastructure.Mappers
 			if (resume == null)
 				return new ResumeResponse();
 
-			return new ResumeResponse
+			LanguageMapper languageMapper = new();
+            ProjectMapper projectMapper = new();
+
+            return new ResumeResponse
 			{
 				Id = resume.Id,
 				Name = personalData!.Name,
@@ -24,9 +27,11 @@ namespace MySiteWebApi.Infrastructure.Mappers
 				Email = personalData.Email,
 				YearsOfExpirience = resume.YearsOfExpirience,
 				CvPath = resume.CvPath,
-				Skills = resume.Skills.ToSkillResponseList(),
+				Skills = resume.Skills.ToSkillResponseArray(),
 				Educations = resume.Education.ToEducationResponseList(),
-				Expiriences = resume.Expirience.ToExpirienceResponseList()
+				Expiriences = resume.Expirience.ToExpirienceResponseList(),
+				Languages = languageMapper.LanguageToLanguageResponse(resume.Languages),
+				Projects = projectMapper.ToProjectResponses(resume.Projects),
 			};
 		}
 	}

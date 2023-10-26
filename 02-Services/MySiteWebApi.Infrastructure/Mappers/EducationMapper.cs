@@ -23,11 +23,11 @@ namespace MySiteWebApi.Infrastructure.Mappers
 			};
 		}
 
-		public static IEnumerable<EducationResponse> ToEducationResponseList(
+		public static EducationResponse[] ToEducationResponseList(
 			this IEnumerable<Education> educationItems)
 		{
-			return educationItems?.Select(ToEducationResponse)
-				?? new List<EducationResponse>();
+			return educationItems?.Select(ToEducationResponse).ToArray()
+				?? new EducationResponse[] { };
 		}
 	}
 }

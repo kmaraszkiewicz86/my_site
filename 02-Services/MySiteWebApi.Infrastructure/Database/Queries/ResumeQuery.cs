@@ -20,11 +20,15 @@ namespace MySiteWebApi.Infrastructure.Database.Queries
         {
             PersonalData? personalData = await _db.PersonalData.FirstOrDefaultAsync();
             Resume? resume = await _db.Resumes
+                .AsNoTracking()
                 .Include(r => r.Skills)
                 .Include(r => r.Expirience)
                 .ThenInclude(e => e.ExpirienceDescriptionLines)
                 .Include(r => r.Education)
                 .ThenInclude(e => e.EducationDescriptionLines)
+                .Include(r => r.Languages)
+                .Include(r => r.Projects)
+                .ThenInclude(r => r.DescriptionLines)
                 .FirstOrDefaultAsync();
 
             return resume?

@@ -5,7 +5,7 @@ namespace MySiteWebApi.Infrastructure.Mappers
 {
 	public static class ExpirienceMapper
 	{
-		public static ExpirienceResponse ToExpirienceResponse(
+		public static ExpirienceResponse ToExperienceResponse(
 			this Expirience expirience)
 		{
 			return new ExpirienceResponse
@@ -23,11 +23,11 @@ namespace MySiteWebApi.Infrastructure.Mappers
 			};
 		}
 
-		public static IEnumerable<ExpirienceResponse> ToExpirienceResponseList(
+		public static ExpirienceResponse[] ToExpirienceResponseList(
 			this IEnumerable<Expirience> expirienceDescriptionLine)
 		{
-			return expirienceDescriptionLine?.Select(ToExpirienceResponse)
-				?? new List<ExpirienceResponse>();
+			return expirienceDescriptionLine?.Select(ToExperienceResponse).ToArray()
+				?? new ExpirienceResponse[] { };
 		}
 	}
 }

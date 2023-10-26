@@ -24,7 +24,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
 		{
 			byte[] mainPhotoBytes = await GetMainPhotoBase64StringAsync();
 			BasicPersonalDataResponse basicPersonalDataResponse = await _personalDataService.GetBasicDataAsync();
-			ResumeResponse resumeResponse = await _resumeService.GetAsync();
+			ResumeResponse resumeResponse = (await _resumeService.GetAsync())!;
 			ContactResponse contactResponse = await _personalDataService.GetContactDataAsync();
 
 			QuestPDF.Settings.License = LicenseType.Community;
@@ -37,14 +37,12 @@ namespace MySiteWebApi.Infrastructure.Pdf
 
 					page
 					.Content()
-					.ExtendHorizontal()
 					.Padding(5, Unit.Millimetre)
 					.Row(row =>
 					{
 						row.ConstantItem(200)
 							.Background("#ff8502")
 							.Padding(2)
-							.ExtendVertical()
 							.Column(column =>
 							{
 								column
@@ -53,19 +51,17 @@ namespace MySiteWebApi.Infrastructure.Pdf
 
 								GeneratePersonalInfoSection(column, contactResponse);
 								GenerateSkillsSection(column, resumeResponse);
-								GenerateLanguagesSection(column);
+								GenerateLanguagesSection(column, resumeResponse);
 							});
 
 						row.RelativeItem()
 							.Background("#555")
-							.Padding(10)
-							.ExtendVertical()
-							.ExtendHorizontal()
+							.PaddingLeft(10)
 							.Column(column =>
 							{
 								column
 									.Item()
-									.PaddingBottom(20)
+									.PaddingBottom(10)
 									.Text(basicPersonalDataResponse.Name)
 									.ExtraBold()
 									.FontColor(CustomColors.RightPaneFontColor)
@@ -74,7 +70,8 @@ namespace MySiteWebApi.Infrastructure.Pdf
 								GenerateMainDescriptionSection(column, basicPersonalDataResponse);
 								GenerateEducationSection(column, resumeResponse);
 								GenerateWorkHistorySection(column, resumeResponse);
-								GenerateCvClauseSection(column);
+								GenerateProjectsSection(column, resumeResponse);
+                                GenerateCvClauseSection(column);
 							});
 
 					});
@@ -138,10 +135,27 @@ namespace MySiteWebApi.Infrastructure.Pdf
 			}
 		}
 
-		private void GenerateLanguagesSection(ColumnDescriptor column)
+		private void GenerateLanguagesSection(ColumnDescriptor column, ResumeResponse resume)
 		{
 			AddTitleTextForLeftPanel(column, "Languages");
-		}
+
+            column
+				.Item()
+				.Table(table =>
+				{
+					table.ColumnsDefinition(columns =>
+					{
+						columns.RelativeColumn(1);
+						columns.RelativeColumn(1);
+					});
+
+					foreach (LanguageResponse language in resume.Languages)
+					{
+                        AddTableRowForLeftPanel(table, 1, 1, $"{language.Name}: ");
+                        AddTableRowForLeftPanel(table, 1, 2, language.Level);
+                    }
+				});
+        }
 
 		private void GenerateMainDescriptionSection(ColumnDescriptor column, BasicPersonalDataResponse basicPersonalDataResponse)
 		{
@@ -172,7 +186,6 @@ namespace MySiteWebApi.Infrastructure.Pdf
 				{
 					GenerateEductionItemSection(table, education, rowIndex++);
 				}
-
 			});
 		}
 
@@ -198,20 +211,107 @@ namespace MySiteWebApi.Infrastructure.Pdf
 					resumeTable.Cell()
 						.Row(contentIndex++)
 						.Column(1)
-						.Text(education.SpecializationName)
+                        .PaddingBottom(2)
+                        .Text(education.SpecializationName)
 						.ExtraBold()
 						.FontColor(CustomColors.RightPaneFontColor);
 
 					resumeTable.Cell()
 						.Row(contentIndex)
 						.Column(1)
+						.PaddingBottom(10)
 						.Text(education.SchoolName)
 						.NormalWeight()
 						.FontColor(CustomColors.RightPaneFontColor);
 				});
 		}
 
-		private void GenerateWorkHistorySection(ColumnDescriptor column, ResumeResponse resumeResponse)
+        private void GenerateProjectsSection(ColumnDescriptor column, ResumeResponse resumeResponse)
+        {
+            AddTitleTextForRightPanel(column, "Projects");
+
+            column.Item().Table(table =>
+            {
+                table.ColumnsDefinition(columns =>
+                {
+                    columns.RelativeColumn(1);
+                    columns.RelativeColumn(3);
+                });
+
+                uint rowIndex = 1;
+                foreach (ProjectResponse project in resumeResponse.Projects)
+                {
+                    GenerateProjectSection(table, project, rowIndex++);
+                }
+            });
+        }
+
+        private void GenerateProjectSection(TableDescriptor table, ProjectResponse project, uint rowIndex)
+        {
+            table
+                .Cell()
+                .Row(rowIndex)
+                .Column(1)
+                .Text($"{project.StartDate.ToCustomString()} - {project.EndDate.ToCustomString()}")
+                .FontColor(CustomColors.RightPaneFontColor);
+
+            uint columnRowIndex = 1;
+            table
+            .Cell()
+            .Row(rowIndex++)
+            .Column(2)
+            .Table(columnTable =>
+            {
+                columnTable.ColumnsDefinition(columns =>
+                {
+                    columns.RelativeColumn(1);
+                });
+
+                columnTable
+                    .Cell()
+                    .Row(columnRowIndex++)
+                    .Column(1)
+                    .Text(project.Name)
+                    .ExtraBold()
+                    .FontColor(CustomColors.RightPaneFontColor);
+
+                GenerateDescriptionForProjectItem(columnTable, project, columnRowIndex++);
+
+                columnTable
+                    .Cell()
+                    .Row(columnRowIndex++)
+                    .Column(1)
+                    .Padding(5)
+                    .Text(project.SkillsUsed)
+                    .Italic()
+                    .NormalWeight()
+                    .FontColor(CustomColors.RightPaneFontColor);
+            });
+        }
+
+        private void GenerateDescriptionForProjectItem(TableDescriptor table, ProjectResponse project, uint columnRowIndex)
+        {
+            table
+                .Cell()
+                .Row(columnRowIndex)
+                .Column(1)
+                .Table(descriptionTable =>
+                {
+                    descriptionTable.ColumnsDefinition(columns =>
+                    {
+                        columns.RelativeColumn(1);
+                    });
+
+                    uint lineRowIndex = 1;
+                    foreach (ProjectDescriptionLineResponse line in project.DescriptionLines)
+                    {
+                        GenerateDecriptionLineItem(descriptionTable, line.Line, lineRowIndex++);
+                    }
+                });
+        }
+
+
+        private void GenerateWorkHistorySection(ColumnDescriptor column, ResumeResponse resumeResponse)
 		{
 			AddTitleTextForRightPanel(column, "Work History");
 
@@ -228,7 +328,6 @@ namespace MySiteWebApi.Infrastructure.Pdf
 				{
 					GenerateWorkHistoryItemSection(table, expirience, rowIndex++);
 				}
-
 			});
 		}
 
@@ -292,29 +391,29 @@ namespace MySiteWebApi.Infrastructure.Pdf
 					uint lineRowIndex = 1;
 					foreach (ExpirienceDescriptionLineResponse line in expirience.ExpirienceDescriptionLines)
 					{
-						descriptionTable
-							.Cell()
-							.Row(lineRowIndex++)
-							.Column(1)
-							.PaddingBottom(5)
-							.Text($"* {line.Line}")
-							.NormalWeight()
-							.FontColor(CustomColors.RightPaneFontColor);
+						GenerateDecriptionLineItem(descriptionTable, line.Line, lineRowIndex++);
 					}
-
-					descriptionTable
-						.Cell()
-						.PaddingBottom(10)
-						.BorderBottom(1)
-						.BorderColor("#eee");
 				});
 		}
+
+		private void GenerateDecriptionLineItem(TableDescriptor table, string text, uint lineIndex)
+		{
+            table
+				.Cell()
+				.Row(lineIndex)
+				.Column(1)
+				.PaddingLeft(15)
+				.PaddingBottom(5)
+				.Text($"* {text}")
+				.NormalWeight()
+				.FontColor(CustomColors.RightPaneFontColor);
+        }
 
 		private void GenerateCvClauseSection(ColumnDescriptor column)
 		{
 			column
 				.Item()
-				.PaddingTop(520)
+				.PaddingTop(570)
 				.Text("I hereby give consent for my personal data included in my application to be processed for the purposes of the recruitment process under the " +
 					"European Parliament's and Council of the European Union Regulation on the Protection of Natural Persons as of 27 April 2016, with regard " +
 					"to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (Data Protection Directive)")
@@ -345,6 +444,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
 			table.Cell()
 				.Row(rowIndex)
 				.Column(columnIndex)
+				.PaddingLeft(10)
 				.Text(text)
 				.FontSize(CustomFontSize.NormalFontSize)
 				.FontColor(CustomColors.LeftPaneFontColor);

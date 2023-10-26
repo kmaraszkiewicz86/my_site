@@ -18,15 +18,17 @@ namespace MySiteWebApi.Infrastructure.Mappers
 			};
 		}
 
-		public static IEnumerable<SkillResponse> ToSkillResponseList(
+		public static SkillResponse[] ToSkillResponseArray(
 			this IEnumerable<Skill> skills)
 		{
 			if (skills is null)
 			{
-				return Enumerable.Empty<SkillResponse>();
+				return new SkillResponse[] { };
 			}
 
-			return skills.Select(ToSkillResponse).OrderBy(s => s.Priority);
+			return skills.Select(ToSkillResponse)
+				.OrderBy(s => s.Priority)
+				.ToArray();
 		}
 	}
 }

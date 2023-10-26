@@ -13,7 +13,10 @@ namespace MySiteWebApi.Configuration
 			services.AddDbContext<AppDbContext>(options =>
 			{
 				options.UseSqlServer(configuration
-					.GetSection("StringConnections")["Dev"]);
+					.GetSection("StringConnections")["Dev"], builder =>
+                    {
+                        builder.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
+                    });
 			});
 		}
 	}
