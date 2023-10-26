@@ -104,29 +104,36 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				new PersonalDataDescriptionLine
 				{
 					Id = id++,
-					Line = "I create web sites using .net Blazor framework. I create mobile app for iOS or Android using Xamarin Forms. I communicate with applications using ASP.NET Web API",
+					Line = "I create web sites using .net Blazor, React, Angular framework. I create mobile app for iOS or Android using Xamarin Forms / MAUI. I communicate with applications by ASP.NET Web API",
 					PersonalDataId = _entities.First().Id,
 					Priority = 1
 				},
 				new PersonalDataDescriptionLine
 				{
 					Id = id++,
-					Line = "I work with database models using Microsoft Sql Server or Oracle database and using Entity Framework or nHibernate to communicate database from .net language",
+					Line = "I work with database using Microsoft Sql Server or Oracle database and using Entity Framework or nHibernate to communicate database from .net",
 					PersonalDataId = _entities.First().Id,
 					Priority = 2
 				}, new PersonalDataDescriptionLine
 				{
 					Id = id++,
-					Line = "I know how to build a mobile application using Xamarin Forms, Swift language",
-					PersonalDataId = _entities.First().Id,
-					Priority = 3
-				},
-				new PersonalDataDescriptionLine
-				{
-					Id = id++,
-					Line = "I am currently focusing on learning Azure Services, Docker, Kubernetes and refreshing knowledge about React and typescript + javascript languages,  .",
+					Line = "I have knowladge to build mobile application using Xamarin Forms / MAUI",
 					PersonalDataId = _entities.First().Id,
 					Priority = 4
+				},
+                new PersonalDataDescriptionLine
+                {
+                    Id = id++,
+                    Line = "I also have knowladge with Azure, Docker, RabbitMQ technologies and I develop application using DDD",
+                    PersonalDataId = _entities.First().Id,
+                    Priority = 5
+                },
+                new PersonalDataDescriptionLine
+				{
+					Id = id++,
+					Line = "I am currently focusing on learning Azure, Docker, Kubernetes, Angular and DDD.",
+					PersonalDataId = _entities.First().Id,
+					Priority = 6
 				}
 			};
 
@@ -144,7 +151,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				Name = "Krzysztof M.",
 				MainDescription = "I am Fullstack Developer",
 				PhotoPath = "main_photo.jpg",
-				Age = 34,
+				Age = 37,
 				Residance = "Poland",
 				Addres = "Poznan",
 				Email = "kmaraszkiewicz86@gmail.com",

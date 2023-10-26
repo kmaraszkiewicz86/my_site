@@ -799,7 +799,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         {
                             Id = 1,
                             Addres = "Poznan",
-                            Age = 34,
+                            Age = 37,
                             Email = "kmaraszkiewicz86@gmail.com",
                             GitHub = "https://gitlab.com/kmaraszkiewicz86",
                             LinkedIn = "https://www.linkedin.com/in/krzysztof-maras-86b02a67",
@@ -841,30 +841,37 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Line = "I create web sites using .net Blazor framework. I create mobile app for iOS or Android using Xamarin Forms. I communicate with applications using ASP.NET Web API",
+                            Line = "I create web sites using .net Blazor, React, Angular framework. I create mobile app for iOS or Android using Xamarin Forms / MAUI. I communicate with applications by ASP.NET Web API",
                             PersonalDataId = 1,
                             Priority = 1
                         },
                         new
                         {
                             Id = 2,
-                            Line = "I work with database models using Microsoft Sql Server or Oracle database and using Entity Framework or nHibernate to communicate database from .net language",
+                            Line = "I work with database using Microsoft Sql Server or Oracle database and using Entity Framework or nHibernate to communicate database from .net",
                             PersonalDataId = 1,
                             Priority = 2
                         },
                         new
                         {
                             Id = 3,
-                            Line = "I know how to build a mobile application using Xamarin Forms, Swift language",
+                            Line = "I have knowladge to build mobile application using Xamarin Forms / MAUI",
                             PersonalDataId = 1,
-                            Priority = 3
+                            Priority = 4
                         },
                         new
                         {
                             Id = 4,
-                            Line = "I am currently focusing on learning Azure Services, Docker, Kubernetes and refreshing knowledge about React and typescript + javascript languages,  .",
+                            Line = "I also have knowladge with Azure, Docker, RabbitMQ technologies and I develop application using DDD",
                             PersonalDataId = 1,
-                            Priority = 4
+                            Priority = 5
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Line = "I am currently focusing on learning Azure, Docker, Kubernetes, Angular and DDD.",
+                            PersonalDataId = 1,
+                            Priority = 6
                         });
                 });
 
