@@ -2,46 +2,7 @@
 
 namespace MySiteWebApi.Domain.Entities
 {
-	public class Language : OrderByModel
-	{
-		public int Id { get; set; }
-
-		public string Name { get; set; }
-
-		public string Level { get; set; }
-
-		public int ResumeId { get; set; }
-	}
-
-	public class ProjectDescriptionLine : OrderByModel
-	{
-		public int Id { get; set; }
-
-		public string Line { get; set; }
-
-		public int ProjectId { get; set; }
-	}
-
-	public class Project : OrderByModel
-	{
-		public int Id { get; set; }
-
-		[Required]
-		public string Name { get; set; }
-
-		[Required]
-		public DateTime StartDate { get; set; }
-
-		public DateTime? EndDate { get; set; }
-
-		public string SkillsUsed { get; set; }
-
-		public int ResumeId { get; set; }
-
-		public IEnumerable<ProjectDescriptionLine> DescriptionLines { get; set; }
-	}
-
-	public class Resume
+    public class Resume
 	{
 		public int Id { get; set; }
 
