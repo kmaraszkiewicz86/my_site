@@ -286,13 +286,18 @@ namespace MySiteWebApi.Infrastructure.Pdf
                     .Row(columnRowIndex++)
                     .Column(1)
                     .Padding(5)
-                    .PaddingBottom(5)
+                    .PaddingBottom(GetExtraPadding(project))
                     .Text(project.SkillsUsed)
                     .Italic()
                     .NormalWeight()
                     .FontColor(CustomColors.RightPaneFontColor);
             });
         }
+
+        private uint GetExtraPadding(ProjectResponse project) 
+            => project.Priority == 5
+                ? (uint)50
+                : 5;
 
         private void GenerateDescriptionForProjectItem(TableDescriptor table, ProjectResponse project, uint columnRowIndex)
         {
@@ -446,7 +451,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
         {
             column
                 .Item()
-                .PaddingTop(525)
+                .PaddingTop(495)
                 .Text("I hereby give consent for my personal data included in my application to be processed for the purposes of the recruitment process under the " +
                     "European Parliament's and Council of the European Union Regulation on the Protection of Natural Persons as of 27 April 2016, with regard " +
                     "to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (Data Protection Directive)")
@@ -500,7 +505,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
         {
             column
                 .Item()
-                .PaddingTop(10)
+                .PaddingTop(5)
                 .PaddingBottom(10)
                 .Text(text)
                 .Underline()
