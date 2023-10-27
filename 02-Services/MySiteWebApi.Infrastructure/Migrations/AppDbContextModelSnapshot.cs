@@ -929,15 +929,17 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            EndDate = new DateTime(2022, 8, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Name = "Flashcard",
                             Priority = 1,
                             ResumeId = 1,
                             SkillsUsed = "Swift, CoreData, CloudKit, XCode, C#, Web API, Angular, Blazor, EntityFramework, ASP.NET Core",
-                            StartDate = new DateTime(2019, 4, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                            StartDate = new DateTime(2022, 6, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 2,
+                            EndDate = new DateTime(2019, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Name = "Days without sugar counter",
                             Priority = 2,
                             ResumeId = 1,

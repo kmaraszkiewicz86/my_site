@@ -408,8 +408,9 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				new Project
 				{
 					Id = id++,
-					StartDate = new DateTime(2019, 4, 1, 0, 0, 0, DateTimeKind.Utc),
-					Name = "Flashcard",
+					StartDate = new DateTime(2022, 6, 1, 0, 0, 0, DateTimeKind.Utc),
+					EndDate = new DateTime(2022, 8, 1, 0, 0, 0, DateTimeKind.Utc),
+                    Name = "Flashcard",
 					SkillsUsed = "Swift, CoreData, CloudKit, XCode, C#, Web API, Angular, Blazor, EntityFramework, ASP.NET Core",
 					DescriptionLines = lines.Take(4),
 					Priority = 1,
@@ -419,6 +420,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     StartDate = new DateTime(2019, 4, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2019, 5, 1, 0, 0, 0, DateTimeKind.Utc),
                     Name = "Days without sugar counter",
                     SkillsUsed = "C#, MAUI, Sqlite",
                     DescriptionLines = lines.Skip(4).Take(1),
