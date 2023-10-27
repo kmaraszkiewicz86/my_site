@@ -683,63 +683,77 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Create logic to storing data in azure storage blob cotainers",
+                    Line = "Create logic to storing data in azure storage blob cotainers and azure table storage",
                     ExpirienceId = 1,
                     Priority = 5
+                },
+				new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create logic using azure functions",
+                    ExpirienceId = 1,
+                    Priority = 6
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
                     Line = "Create docker containers using docker compose",
                     ExpirienceId = 1,
-                    Priority = 6
+                    Priority = 7
                 },
 				new ExpirienceDescriptionLine
                 {
                     Id = id++,
                     Line = "Create azure piplines (CI/CD)",
                     ExpirienceId = 1,
-                    Priority = 7
+                    Priority = 8
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
                     Line = "Create web api to storing logs from robots from factory and inserting its to Sql server database",
                     ExpirienceId = 1,
-                    Priority = 8
+                    Priority = 9
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
                     Line = "Create api to generate pdf with google charts using data from sql server database",
                     ExpirienceId = 1,
-                    Priority = 9
+                    Priority = 10
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
                     Line = "Create api to generate pdf with google charts",
                     ExpirienceId = 1,
-                    Priority = 10
+                    Priority = 11
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
                     Line = "Create Web api and UI system like ebay using .net 7 and ui using Angular",
                     ExpirienceId = 1,
-                    Priority = 11
+                    Priority = 12
                 },
 				new ExpirienceDescriptionLine
                 {
                     Id = id++,
                     Line = "Create payment system using external system (Stripe)",
                     ExpirienceId = 1,
-                    Priority = 12
+                    Priority = 13
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Use NUnit / XUnit / MSTest for testing applications",
+                    ExpirienceId = 1,
+                    Priority = 13
                 },
                 new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Created autonomic system for transport materials in tire factory that use autonomic vehicles",
+					Line = "Create autonomic system for transport materials in tire factory that use autonomic vehicles",
 					ExpirienceId = 2,
 					Priority = 1
 				},
@@ -774,7 +788,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Create UI using React, Angular framewroks with Typescript and javascript",
+					Line = "Create UI using Blazor, React, Angular framewroks with Typescript and javascript",
 					ExpirienceId = 2,
 					Priority = 4
 				},

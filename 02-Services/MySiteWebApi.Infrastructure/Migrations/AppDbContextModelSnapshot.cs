@@ -500,152 +500,166 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         {
                             Id = 5,
                             ExpirienceId = 1,
-                            Line = "Create logic to storing data in azure storage blob cotainers",
+                            Line = "Create logic to storing data in azure storage blob cotainers and azure table storage",
                             Priority = 5
                         },
                         new
                         {
                             Id = 6,
                             ExpirienceId = 1,
-                            Line = "Create docker containers using docker compose",
+                            Line = "Create logic using azure functions",
                             Priority = 6
                         },
                         new
                         {
                             Id = 7,
                             ExpirienceId = 1,
-                            Line = "Create azure piplines (CI/CD)",
+                            Line = "Create docker containers using docker compose",
                             Priority = 7
                         },
                         new
                         {
                             Id = 8,
                             ExpirienceId = 1,
-                            Line = "Create web api to storing logs from robots from factory and inserting its to Sql server database",
+                            Line = "Create azure piplines (CI/CD)",
                             Priority = 8
                         },
                         new
                         {
                             Id = 9,
                             ExpirienceId = 1,
-                            Line = "Create api to generate pdf with google charts using data from sql server database",
+                            Line = "Create web api to storing logs from robots from factory and inserting its to Sql server database",
                             Priority = 9
                         },
                         new
                         {
                             Id = 10,
                             ExpirienceId = 1,
-                            Line = "Create api to generate pdf with google charts",
+                            Line = "Create api to generate pdf with google charts using data from sql server database",
                             Priority = 10
                         },
                         new
                         {
                             Id = 11,
                             ExpirienceId = 1,
-                            Line = "Create Web api and UI system like ebay using .net 7 and ui using Angular",
+                            Line = "Create api to generate pdf with google charts",
                             Priority = 11
                         },
                         new
                         {
                             Id = 12,
                             ExpirienceId = 1,
-                            Line = "Create payment system using external system (Stripe)",
+                            Line = "Create Web api and UI system like ebay using .net 7 and ui using Angular",
                             Priority = 12
                         },
                         new
                         {
                             Id = 13,
-                            ExpirienceId = 2,
-                            Line = "Created autonomic system for transport materials in tire factory that use autonomic vehicles",
-                            Priority = 1
+                            ExpirienceId = 1,
+                            Line = "Create payment system using external system (Stripe)",
+                            Priority = 13
                         },
                         new
                         {
                             Id = 14,
+                            ExpirienceId = 1,
+                            Line = "Use NUnit / XUnit / MSTest for testing applications",
+                            Priority = 13
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ExpirienceId = 2,
+                            Line = "Create autonomic system for transport materials in tire factory that use autonomic vehicles",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 16,
                             ExpirienceId = 2,
                             Line = "Developing Web api, WPF, Xamarin Form tehnologies for autonomic system",
                             Priority = 2
                         },
                         new
                         {
-                            Id = 15,
+                            Id = 17,
                             ExpirienceId = 2,
                             Line = "Developing the autonomic system using Oracle database",
                             Priority = 2
                         },
                         new
                         {
-                            Id = 16,
+                            Id = 18,
                             ExpirienceId = 2,
                             Line = "Create automation projects for testing Web API, Azure Data Warehouse, Service Fabric functionalities",
                             Priority = 3
                         },
                         new
                         {
-                            Id = 17,
+                            Id = 19,
                             ExpirienceId = 2,
                             Line = "Create Web API RESTful services using C# and manage data using Microsoft Sql Server Database",
                             Priority = 4
                         },
                         new
                         {
-                            Id = 18,
+                            Id = 20,
                             ExpirienceId = 2,
-                            Line = "Create UI using React, Angular framewroks with Typescript and javascript",
+                            Line = "Create UI using Blazor, React, Angular framewroks with Typescript and javascript",
                             Priority = 4
                         },
                         new
                         {
-                            Id = 19,
+                            Id = 21,
                             ExpirienceId = 3,
                             Line = "Developing, managing and extending applications those work with bank websites.",
                             Priority = 1
                         },
                         new
                         {
-                            Id = 20,
+                            Id = 22,
                             ExpirienceId = 3,
                             Line = "Create microservices fetching data from external api systems.",
                             Priority = 2
                         },
                         new
                         {
-                            Id = 21,
+                            Id = 23,
                             ExpirienceId = 3,
                             Line = "Developing ticket applications for theaters",
                             Priority = 3
                         },
                         new
                         {
-                            Id = 22,
+                            Id = 24,
                             ExpirienceId = 3,
                             Line = "Creating and developing application for print receipts using payment terminal.",
                             Priority = 4
                         },
                         new
                         {
-                            Id = 23,
+                            Id = 25,
                             ExpirienceId = 4,
                             Line = "Create websites using PHP language and the first job where I start develop apps using .net framework",
                             Priority = 1
                         },
                         new
                         {
-                            Id = 24,
+                            Id = 26,
                             ExpirienceId = 4,
                             Line = "Developing applications those create the annual budget for institutes for city halls.",
                             Priority = 2
                         },
                         new
                         {
-                            Id = 25,
+                            Id = 27,
                             ExpirienceId = 5,
                             Line = "Create functionalities for applications those help shift managers work with subordinates in call center company",
                             Priority = 1
                         },
                         new
                         {
-                            Id = 26,
+                            Id = 28,
                             ExpirienceId = 6,
                             Line = "The first company where I have started application developing. I was creating intranet website using Sharepoint and I was coding using C#",
                             Priority = 1
