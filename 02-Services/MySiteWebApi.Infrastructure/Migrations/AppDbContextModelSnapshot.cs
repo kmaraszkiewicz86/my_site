@@ -700,7 +700,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Level = "C1",
+                            Level = "B2",
                             Name = "English",
                             Priority = 1,
                             ResumeId = 1

@@ -385,7 +385,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				{
 					Id = id++,
 					Name = "English",
-					Level = "C1",
+					Level = "B2",
 					Priority = 1,
 					ResumeId = _entities.First().Id,
 				}
