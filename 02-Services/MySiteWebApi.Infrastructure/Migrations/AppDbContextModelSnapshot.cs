@@ -1300,7 +1300,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
-                            Name = "Xamarin Forms",
+                            Name = "Angular",
                             Percentages = 60,
                             Priority = 3,
                             ResumeId = 1
@@ -1324,103 +1324,103 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 5,
-                            Name = "ASP.NET Core",
-                            Percentages = 80,
+                            Name = "Xamarin Forms",
+                            Percentages = 50,
                             Priority = 6,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 6,
-                            Name = "Microsoft Azure",
-                            Percentages = 40,
+                            Name = "MAUI",
+                            Percentages = 50,
                             Priority = 7,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 7,
-                            Name = "ASP.NET MVC 5",
-                            Percentages = 60,
+                            Name = "ASP.NET Core",
+                            Percentages = 80,
                             Priority = 8,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 8,
-                            Name = "Windows Forms",
-                            Percentages = 60,
+                            Name = "Microsoft Azure",
+                            Percentages = 40,
                             Priority = 9,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 9,
-                            Name = "SQL Server / TSQL",
-                            Percentages = 70,
+                            Name = "ASP.NET MVC",
+                            Percentages = 60,
                             Priority = 10,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 10,
-                            Name = "Oracle / PL SQL",
-                            Percentages = 70,
+                            Name = "WPF",
+                            Percentages = 60,
                             Priority = 11,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 11,
-                            Name = "Entity Framework",
-                            Percentages = 70,
+                            Name = "Windows Forms",
+                            Percentages = 60,
                             Priority = 12,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 12,
-                            Name = "nHibernate",
-                            Percentages = 60,
+                            Name = "SQL Server / TSQL",
+                            Percentages = 70,
                             Priority = 13,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 13,
-                            Name = "IOS Development / Swift",
-                            Percentages = 30,
+                            Name = "Oracle / SQL Server",
+                            Percentages = 70,
                             Priority = 14,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 14,
-                            Name = "jQuery",
-                            Percentages = 50,
+                            Name = "Entity Framework Core",
+                            Percentages = 70,
                             Priority = 15,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 15,
-                            Name = "Typescript",
-                            Percentages = 40,
+                            Name = "Entity Framework",
+                            Percentages = 70,
                             Priority = 16,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 16,
-                            Name = "Redis",
-                            Percentages = 20,
+                            Name = "nHibernate",
+                            Percentages = 60,
                             Priority = 17,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 17,
-                            Name = "RabitMQ",
+                            Name = "IOS Development / Swift",
                             Percentages = 30,
                             Priority = 18,
                             ResumeId = 1
@@ -1428,65 +1428,97 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 18,
-                            Name = "SignalR",
-                            Percentages = 30,
+                            Name = "jQuery",
+                            Percentages = 50,
                             Priority = 19,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 19,
-                            Name = "Swagger",
-                            Percentages = 90,
+                            Name = "Typescript",
+                            Percentages = 40,
                             Priority = 20,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 20,
-                            Name = "Docker",
-                            Percentages = 40,
+                            Name = "Redis",
+                            Percentages = 20,
                             Priority = 21,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 21,
-                            Name = "Kubernates",
-                            Percentages = 10,
+                            Name = "RabitMQ",
+                            Percentages = 30,
                             Priority = 22,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 22,
-                            Name = "Visual Studio",
-                            Percentages = 80,
+                            Name = "SignalR",
+                            Percentages = 30,
                             Priority = 23,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 23,
-                            Name = "Rider / Resharper",
-                            Percentages = 50,
+                            Name = "Swagger",
+                            Percentages = 90,
                             Priority = 24,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 24,
-                            Name = "Windows",
-                            Percentages = 80,
+                            Name = "Docker",
+                            Percentages = 40,
                             Priority = 25,
                             ResumeId = 1
                         },
                         new
                         {
                             Id = 25,
+                            Name = "Kubernates",
+                            Percentages = 10,
+                            Priority = 26,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Name = "Visual Studio",
+                            Percentages = 80,
+                            Priority = 27,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Name = "Rider / Resharper",
+                            Percentages = 50,
+                            Priority = 28,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Name = "Windows",
+                            Percentages = 80,
+                            Priority = 29,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 29,
                             Name = "MacOs / Unix systems",
                             Percentages = 60,
-                            Priority = 26,
+                            Priority = 30,
                             ResumeId = 1
                         });
                 });

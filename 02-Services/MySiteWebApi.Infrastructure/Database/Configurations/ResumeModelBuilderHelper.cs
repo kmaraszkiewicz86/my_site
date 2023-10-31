@@ -162,15 +162,15 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					Percentages = 90,
 					Priority = id
 				},
-				new Skill
-				{
-					Id = id++,
-					Name = "Xamarin Forms",
-					ResumeId = _entities.First().Id,
-					Percentages = 60,
-					Priority = id
-				},
-				new Skill
+                new Skill
+                {
+                    Id = id++,
+                    Name = "Angular",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 60,
+                    Priority = id
+                },
+                new Skill
 				{
 					Id = id++,
 					Name = "React",
@@ -186,7 +186,23 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					Percentages = 70,
 					Priority = id
 				},
-				new Skill
+                new Skill
+                {
+                    Id = id++,
+                    Name = "Xamarin Forms",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 50,
+                    Priority = id
+                },
+                new Skill
+                {
+                    Id = id++,
+                    Name = "MAUI",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 50,
+                    Priority = id
+                },
+                new Skill
 				{
 					Id = id++,
 					Name = "ASP.NET Core",
@@ -205,12 +221,20 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				new Skill
 				{
 					Id = id++,
-					Name = "ASP.NET MVC 5",
+					Name = "ASP.NET MVC",
 					ResumeId = _entities.First().Id,
 					Percentages = 60,
 					Priority = id
 				},
-				new Skill
+                new Skill
+                {
+                    Id = id++,
+                    Name = "WPF",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 60,
+                    Priority = id
+                },
+                new Skill
 				{
 					Id = id++,
 					Name = "Windows Forms",
@@ -229,12 +253,20 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				new Skill
 				{
 					Id = id++,
-					Name = "Oracle / PL SQL",
+					Name = "Oracle / SQL Server",
 					ResumeId = _entities.First().Id,
 					Percentages = 70,
 					Priority = id
 				},
-				new Skill
+                new Skill
+                {
+                    Id = id++,
+                    Name = "Entity Framework Core",
+                    ResumeId = _entities.First().Id,
+                    Percentages = 70,
+                    Priority = id
+                },
+                new Skill
 				{
 					Id = id++,
 					Name = "Entity Framework",
