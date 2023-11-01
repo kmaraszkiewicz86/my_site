@@ -157,8 +157,8 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				Email = "kmaraszkiewicz86@gmail.com",
 				Phone = "+48 693 699 809",
 				GitHub = "https://gitlab.com/kmaraszkiewicz86",
-				LinkedIn = "https://www.linkedin.com/in/krzysztof-maras-86b02a67"
-			});
+				LinkedIn = "https://www.linkedin.com/in/krzysztof-m-86b02a67"
+            });
 
 			return this;
 		}

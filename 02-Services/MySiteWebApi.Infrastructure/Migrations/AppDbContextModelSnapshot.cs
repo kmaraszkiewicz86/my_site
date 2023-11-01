@@ -816,7 +816,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                             Age = 37,
                             Email = "kmaraszkiewicz86@gmail.com",
                             GitHub = "https://gitlab.com/kmaraszkiewicz86",
-                            LinkedIn = "https://www.linkedin.com/in/krzysztof-maras-86b02a67",
+                            LinkedIn = "https://www.linkedin.com/in/krzysztof-m-86b02a67",
                             MainDescription = "I am Fullstack Developer",
                             Name = "Krzysztof M.",
                             Phone = "+48 693 699 809",
