@@ -8,6 +8,7 @@ using MySiteWebApi.Infrastructure.Pdf.Properties;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace MySiteWebApi.Infrastructure.Pdf
 {
@@ -117,8 +118,8 @@ namespace MySiteWebApi.Infrastructure.Pdf
                     AddTableTitleColumnForLeftPanel(table, 4, 1, "Git:");
                     AddTableValueColumnForLeftPanel(table, 4, 2, contactResponse.Github);
 
-                    //AddTableTitleColumnForLeftPanel(table, 5, 1, "LinkedIn:");
-                    //AddTableValueColumnForLeftPanel(table, 5, 2, contactResponse.LinkedIn);
+                    AddTableTitleColumnForLeftPanel(table, 5, 1, "LinkedIn:");
+                    AddTableValueColumnForLeftPanel(table, 5, 2, contactResponse.LinkedIn);
                 });
         }
 
@@ -286,18 +287,13 @@ namespace MySiteWebApi.Infrastructure.Pdf
                     .Row(columnRowIndex++)
                     .Column(1)
                     .Padding(5)
-                    .PaddingBottom(GetExtraPadding(project))
+                    .PaddingBottom(5)
                     .Text(project.SkillsUsed)
                     .Italic()
                     .NormalWeight()
                     .FontColor(CustomColors.RightPaneFontColor);
             });
         }
-
-        private uint GetExtraPadding(ProjectResponse project) 
-            => project.Priority == 5
-                ? (uint)50
-                : 5;
 
         private void GenerateDescriptionForProjectItem(TableDescriptor table, ProjectResponse project, uint columnRowIndex)
         {
@@ -352,50 +348,9 @@ namespace MySiteWebApi.Infrastructure.Pdf
 
             uint columnRowIndex = 1;
             table
-            .Cell()
-            .Row(rowIndex++)
-            .Column(2)
-            .Table(columnTable =>
-            {
-                columnTable.ColumnsDefinition(columns =>
-                {
-                    columns.RelativeColumn(1);
-                });
-
-                columnTable
-                    .Cell()
-                    .Row(columnRowIndex++)
-                    .Column(1)
-                    .Text(expirience.Position)
-                    .ExtraBold()
-                    .FontColor(CustomColors.RightPaneFontColor);
-
-                columnTable
-                    .Cell()
-                    .Row(columnRowIndex++)
-                    .Column(1)
-                    .Padding(5)
-                    .Text(expirience.CompanyName)
-                    .Italic()
-                    .NormalWeight()
-                    .FontColor(CustomColors.RightPaneFontColor);
-
-                GenerateDescriptionForWorkHistoryItem(columnTable, expirience, columnRowIndex++);
-
-            });
-
-            GeneratePageBreakForWorkItems(table, expirience, rowIndex++);
-        }
-
-        private void GeneratePageBreakForWorkItems(TableDescriptor table, ExpirienceResponse expirience, uint rowIndex)
-        {
-            if (expirience.Priority == 2)
-            {
-                table
                 .Cell()
-                .Row(rowIndex)
+                .Row(rowIndex++)
                 .Column(2)
-                .PaddingBottom(50)
                 .Table(columnTable =>
                 {
                     columnTable.ColumnsDefinition(columns =>
@@ -405,12 +360,36 @@ namespace MySiteWebApi.Infrastructure.Pdf
 
                     columnTable
                         .Cell()
-                        .Row(1)
+                        .Row(columnRowIndex++)
+                        .Column(1)
+                        .Text(expirience.Position)
+                        .ExtraBold()
+                        .FontColor(CustomColors.RightPaneFontColor);
+
+                    columnTable
+                        .Cell()
+                        .Row(columnRowIndex++)
                         .Column(1)
                         .Padding(5)
-                        .Text(string.Empty);
+                        .Text(expirience.CompanyName)
+                        .Italic()
+                        .NormalWeight()
+                        .FontColor(CustomColors.RightPaneFontColor);
+
+                    GenerateDescriptionForWorkHistoryItem(columnTable, expirience, columnRowIndex++);
+
+                    columnTable
+                        .Cell()
+                        .Row(columnRowIndex)
+                        .Column(1)
+                        .PaddingLeft(15)
+                        .PaddingTop(2)
+                        .Text($"* {expirience.UsedSkills}")
+                        .Italic()
+                        .NormalWeight()
+                        .FontColor(CustomColors.RightPaneFontColor);
+
                 });
-            }
         }
 
         private void GenerateDescriptionForWorkHistoryItem(TableDescriptor table, ExpirienceResponse expirience, uint columnRowIndex)
@@ -451,7 +430,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
         {
             column
                 .Item()
-                .PaddingTop(495)
+                .PaddingTop(365)
                 .Text("I hereby give consent for my personal data included in my application to be processed for the purposes of the recruitment process under the " +
                     "European Parliament's and Council of the European Union Regulation on the Protection of Natural Persons as of 27 April 2016, with regard " +
                     "to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (Data Protection Directive)")
