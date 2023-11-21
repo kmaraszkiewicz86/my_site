@@ -417,7 +417,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				{
 					Id = id++,
 					Name = "English",
-					Level = "B2",
+					Level = "C1",
 					Priority = 1,
 					ResumeId = _entities.First().Id,
 				}
@@ -534,128 +534,86 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				new ProjectDescriptionLine
 				{
 					Id = id++,
-					Line = "User can add/edit/delete flashcards and languages",
+					Line = "Develop an application for adding foreign language words and utilize the possibility to learn them through tests within the application.",
 					ProjectId = 1,
 					Priority = 1
 				},
 				new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "User can create exam to learn words",
+                    Line = "Exams are randomized based on conditions such as when the user last answered a word and how many times the user has correctly answered that word.",
                     ProjectId = 1,
                     Priority = 2
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "Application exams and generates random list of flashard",
+                    Line = "The application was created twice. The first version was coded with Swift, and the second one was developed using MAUI and Entity Framework Core.",
                     ProjectId = 1,
                     Priority = 3
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "Application stores exam status and can generate list depend on time where an user aswered e.g",
-                    ProjectId = 1,
-                    Priority = 4
-                },
-                new ProjectDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Simple application with day week calendar and possibility to mark day as day without sugar",
+                    Line = "A simple application with a daily and weekly calendar, providing the option to mark a day as 'sugar-free.'",
                     ProjectId = 2,
                     Priority = 1
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "List of job offers and offers crud",
+                    Line = "A website for displaying a list of jobs with the ability to create exams and conduct online interviews with selected job candidates.",
                     ProjectId = 3,
                     Priority = 1
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "Online meetings management system",
+                    Line = "Develop Facebook integration for the login process.",
                     ProjectId = 3,
                     Priority = 2
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "Recrutment online exams",
+                    Line = "Develop an invoice module for creating PDFs.",
                     ProjectId = 3,
                     Priority = 3
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "Facebook intergration",
-                    ProjectId = 3,
-                    Priority = 4
-                },
-                new ProjectDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Invoice module",
-                    ProjectId = 3,
-                    Priority = 5
-                },
-                new ProjectDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Receive sms from a mobile sim card",
+                    Line = "Develop logic for fetching SMS from a mobile SIM card.",
                     ProjectId = 4,
                     Priority = 1
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "User can send sms messages by time intervals",
+                    Line = "Develop logic to send SMS messages at specific time intervals.",
                     ProjectId = 4,
                     Priority = 2
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "Service for find the best restaurants in city",
+                    Line = "Develop a website to display a list of the most popular restaurants in Polish cities.",
                     ProjectId = 5,
                     Priority = 1
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "Add crud for adding restaurants to city",
+                    Line = "Develop logic for adding restaurants and implement ordering based on user ratings.",
                     ProjectId = 5,
                     Priority = 2
                 },
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "List of restaurants ordered by user rating",
+                    Line = "Develop authorization and authentication.",
                     ProjectId = 5,
                     Priority = 3
-                },
-                new ProjectDescriptionLine
-                {
-                    Id = id++,
-                    Line = "User management",
-                    ProjectId = 5,
-                    Priority = 4
-                },
-                new ProjectDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Authentication and authorization",
-                    ProjectId = 5,
-                    Priority = 5
-                },
-                new ProjectDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Newsletter",
-                    ProjectId = 5,
-                    Priority = 6
                 },
                 new ProjectDescriptionLine
                 {
@@ -667,7 +625,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 new ProjectDescriptionLine
                 {
                     Id = id++,
-                    Line = "Website to add/edit/show photos with photo edit management",
+                    Line = "Develop a website to display a list of clothes and add the possibility to manage this list with user authentication and authorization.",
                     ProjectId = 7,
                     Priority = 1
                 },
@@ -689,100 +647,65 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Convert old asp.net project to blazor",
+                    Line = "Develop APIs using REST constraints and utilize Swagger to create a testing UI.",
                     ExpirienceId = 1,
                     Priority = 1
                 },
-                new ExpirienceDescriptionLine
+				new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Create applications using DDD architecture pattern",
+                    Line = "Create an application using Entity Framework Core to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.",
                     ExpirienceId = 1,
                     Priority = 2
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Create azure services like azure functions, azure storage queues and tables",
+                    Line = "Manage applications using the Domain-Driven Design (DDD) pattern and apply it with the Model-View-Controller (MVC) approach, along with the Command Query Responsibility Segregation (CQRS) pattern using the Mediator pattern.",
                     ExpirienceId = 1,
                     Priority = 3
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Create logic for storing and fetching keys from Azure KeyVault",
+                    Line = "Create user interfaces using Angular and Blazor technologies, additionally incorporating CSS or SCSS styling conventions.",
                     ExpirienceId = 1,
                     Priority = 4
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Create logic to storing data in azure storage blob cotainers and azure table storage",
+                    Line = "Develop unit tests and integration tests using nUnit, Moq, and NSubstitute packages.",
                     ExpirienceId = 1,
                     Priority = 5
-                },
-				new ExpirienceDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Create logic using azure functions",
-                    ExpirienceId = 1,
-                    Priority = 6
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Create docker containers using docker compose",
+                    Line = "Deploy applications using CI/CD in the Azure environment.",
                     ExpirienceId = 1,
-                    Priority = 7
+                    Priority = 6
                 },
 				new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Create azure piplines (CI/CD)",
+                    Line = "Utilize Azure services such as Blob Storage, Tables, Queues, App Services, Azure Functions with Event Hub, and Azure Key Vault.",
+                    ExpirienceId = 1,
+                    Priority = 7
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create databases using Sqlite and SQL Server.",
                     ExpirienceId = 1,
                     Priority = 8
                 },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Create web api to storing logs from robots from factory and inserting its to Sql server database",
+                    Line = "Use English every day in team meetings, such as daily stand-ups, planning sessions, retrospectives, etc.",
                     ExpirienceId = 1,
                     Priority = 9
-                },
-                new ExpirienceDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Create api to generate pdf with google charts using data from sql server database",
-                    ExpirienceId = 1,
-                    Priority = 10
-                },
-                new ExpirienceDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Create api to generate pdf with google charts",
-                    ExpirienceId = 1,
-                    Priority = 11
-                },
-                new ExpirienceDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Create Web api and UI system like ebay using .net 7 and ui using Angular",
-                    ExpirienceId = 1,
-                    Priority = 12
-                },
-				new ExpirienceDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Create payment system using external system (Stripe)",
-                    ExpirienceId = 1,
-                    Priority = 13
-                },
-                new ExpirienceDescriptionLine
-                {
-                    Id = id++,
-                    Line = "Use NUnit / XUnit / MSTest for testing applications",
-                    ExpirienceId = 1,
-                    Priority = 13
                 },
                 new ExpirienceDescriptionLine
 				{
@@ -791,95 +714,138 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					ExpirienceId = 2,
 					Priority = 1
 				},
-				new ExpirienceDescriptionLine
-				{
-					Id = id++,
-					Line = "Developing Web api, WPF, Xamarin Form tehnologies for autonomic system",
-					ExpirienceId = 2,
-					Priority = 2
-				},
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Developing the autonomic system using Oracle database",
-                    ExpirienceId = 2,
+                    Line = "Create an application using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.",
+                    ExpirienceId = 1,
                     Priority = 2
                 },
                 new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Create automation projects for testing Web API, Azure Data Warehouse, Service Fabric functionalities",
+					Line = "Develop a backend application using RESTful API and WCF. Additional using the CQRS architecture.",
 					ExpirienceId = 2,
 					Priority = 3
 				},
-				new ExpirienceDescriptionLine
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create integration tests using Selenium to test the user interface.",
+                    ExpirienceId = 2,
+                    Priority = 4
+                },
+                new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Create Web API RESTful services using C# and manage data using Microsoft Sql Server Database",
+					Line = "Develop integration tests to test API endpoints and SQL procedures in SQL Server.",
 					ExpirienceId = 2,
-					Priority = 4
+					Priority = 5
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Create UI using Blazor, React, Angular framewroks with Typescript and javascript",
+					Line = "Develop services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.",
 					ExpirienceId = 2,
-					Priority = 4
+					Priority = 6
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Developing, managing and extending applications those work with bank websites.",
+					Line = "Create logic in functions/procedures using SQL Server and Oracle databases.",
+					ExpirienceId = 2,
+					Priority = 7
+				},
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Develop a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.",
+                    ExpirienceId = 2,
+                    Priority = 8
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create mobile applications using Xamarin Forms and MAUI technologies.",
+                    ExpirienceId = 2,
+                    Priority = 9
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create user interfaces using Angular, Blazor, and React.",
+                    ExpirienceId = 2,
+                    Priority = 10
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.",
+                    ExpirienceId = 2,
+                    Priority = 11
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create desktop applications using MVVM and XAML views.",
+                    ExpirienceId = 2,
+                    Priority = 12
+                },
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Create a system infrastructure model and plan functionalities using UML languages.",
+                    ExpirienceId = 2,
+                    Priority = 13
+                },
+                new ExpirienceDescriptionLine
+				{
+					Id = id++,
+					Line = "Create parsers to automatically fetch data from the history on bank websites and send it further to the payment system.",
 					ExpirienceId = 3,
 					Priority = 1
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Create microservices fetching data from external api systems.",
+					Line = "Create logic to work with external APIs.",
 					ExpirienceId = 3,
 					Priority = 2
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Developing ticket applications for theaters",
+					Line = "Develop a ticket system for theaters.",
 					ExpirienceId = 3,
 					Priority = 3
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Creating and developing application for print receipts using payment terminal.",
+					Line = "Create applications to print receipts through a payment terminal.",
 					ExpirienceId = 3,
 					Priority = 4
 				},
+
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Create websites using PHP language and the first job where I start develop apps using .net framework",
+					Line = "Create websites using the PHP language and the .NET framework.",
 					ExpirienceId = 4,
 					Priority = 1
 				},
-				new ExpirienceDescriptionLine
+                new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Developing applications those create the annual budget for institutes for city halls.",
+					Line = "Develop applications for the annual budget for city halls.",
 					ExpirienceId = 4,
 					Priority = 2
 				},
 				new ExpirienceDescriptionLine
 				{
 					Id = id++,
-					Line = "Create functionalities for applications those help shift managers work with subordinates in call center company",
+					Line = "Create functionalities for applications that help shift managers work with subordinates in a call center company.",
 					ExpirienceId = 5,
-					Priority = 1
-				},
-				new ExpirienceDescriptionLine
-				{
-					Id = id++,
-					Line = "The first company where I have started application developing. I was creating intranet website using Sharepoint and I was coding using C#",
-					ExpirienceId = 6,
 					Priority = 1
 				}
 			};
@@ -895,7 +861,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				new EducationDescriptionLine
 				{
 					Id = 1,
-					Line = "BBA degree, Course: It specialist",
+					Line = "BBA degree with a focus on IT specialist courses",
 					EducationId = 1,
 					Priority = 1
 				}
