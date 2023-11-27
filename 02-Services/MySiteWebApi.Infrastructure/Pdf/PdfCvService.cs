@@ -118,8 +118,8 @@ namespace MySiteWebApi.Infrastructure.Pdf
                     AddTableTitleColumnForLeftPanel(table, 4, 1, "Git:");
                     AddTableValueColumnForLeftPanel(table, 4, 2, contactResponse.Github);
 
-                    AddTableTitleColumnForLeftPanel(table, 5, 1, "LinkedIn:");
-                    AddTableValueColumnForLeftPanel(table, 5, 2, contactResponse.LinkedIn);
+                    //AddTableTitleColumnForLeftPanel(table, 5, 1, "LinkedIn:");
+                    //AddTableValueColumnForLeftPanel(table, 5, 2, contactResponse.LinkedIn);
                 });
         }
 
@@ -430,7 +430,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
         {
             column
                 .Item()
-                .PaddingTop(180)
+                .PaddingTop(135)
                 .Text("I hereby give consent for my personal data included in my application to be processed for the purposes of the recruitment process under the " +
                     "European Parliament's and Council of the European Union Regulation on the Protection of Natural Persons as of 27 April 2016, with regard " +
                     "to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (Data Protection Directive)")

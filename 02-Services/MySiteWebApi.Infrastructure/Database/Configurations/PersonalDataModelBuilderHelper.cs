@@ -104,7 +104,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				new PersonalDataDescriptionLine
 				{
 					Id = id++,
-					Line = "I am a passionate full-stack developer working with .NET technologies. I would love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.",
+					Line = "I am a passionate full-stack developer working with .NET technologies. I love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.",
 					PersonalDataId = _entities.First().Id,
 					Priority = 1
 				},

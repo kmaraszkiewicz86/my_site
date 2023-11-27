@@ -507,7 +507,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         {
                             Id = 6,
                             ExpirienceId = 1,
-                            Line = "Deploy applications using CI/CD in the Azure environment.",
+                            Line = "Deploy applications on Azure using CI/CD and Docker Compose.",
                             Priority = 6
                         },
                         new
@@ -534,141 +534,169 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 10,
-                            ExpirienceId = 2,
-                            Line = "Create autonomic system for transport materials in tire factory that use autonomic vehicles",
-                            Priority = 1
+                            ExpirienceId = 1,
+                            Line = "Provide support and feedback including refactoring, code reviews and collaborative problem analysis.",
+                            Priority = 10
                         },
                         new
                         {
                             Id = 11,
                             ExpirienceId = 1,
-                            Line = "Create an application using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.",
-                            Priority = 2
+                            Line = "Work with Azure DevOps and Git for Scrum/Agile development.",
+                            Priority = 11
                         },
                         new
                         {
                             Id = 12,
                             ExpirienceId = 2,
-                            Line = "Develop a backend application using RESTful API and WCF. Additional using the CQRS architecture.",
-                            Priority = 3
+                            Line = "Created autonomic system for transport materials in tire factory that uses autonomic vehicles",
+                            Priority = 1
                         },
                         new
                         {
                             Id = 13,
-                            ExpirienceId = 2,
-                            Line = "Create integration tests using Selenium to test the user interface.",
-                            Priority = 4
+                            ExpirienceId = 1,
+                            Line = "Created an application using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Created database schemas using Entity Framework migrations.",
+                            Priority = 2
                         },
                         new
                         {
                             Id = 14,
                             ExpirienceId = 2,
-                            Line = "Develop integration tests to test API endpoints and SQL procedures in SQL Server.",
-                            Priority = 5
+                            Line = "Developed a backend application using RESTful API and WCF. Additional using the CQRS architecture.",
+                            Priority = 3
                         },
                         new
                         {
                             Id = 15,
                             ExpirienceId = 2,
-                            Line = "Develop services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.",
-                            Priority = 6
+                            Line = "Created integration tests using Selenium to test the user interface.",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 16,
                             ExpirienceId = 2,
-                            Line = "Create logic in functions/procedures using SQL Server and Oracle databases.",
-                            Priority = 7
+                            Line = "Developed integration tests to test API endpoints and SQL procedures in SQL Server.",
+                            Priority = 5
                         },
                         new
                         {
                             Id = 17,
                             ExpirienceId = 2,
-                            Line = "Develop a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.",
-                            Priority = 8
+                            Line = "Developed services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.",
+                            Priority = 6
                         },
                         new
                         {
                             Id = 18,
                             ExpirienceId = 2,
-                            Line = "Create mobile applications using Xamarin Forms and MAUI technologies.",
-                            Priority = 9
+                            Line = "Created logic in functions/procedures using SQL Server and Oracle databases.",
+                            Priority = 7
                         },
                         new
                         {
                             Id = 19,
                             ExpirienceId = 2,
-                            Line = "Create user interfaces using Angular, Blazor, and React.",
-                            Priority = 10
+                            Line = "Developed a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.",
+                            Priority = 8
                         },
                         new
                         {
                             Id = 20,
                             ExpirienceId = 2,
-                            Line = "Create unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.",
-                            Priority = 11
+                            Line = "Created mobile applications using Xamarin Forms and MAUI technologies.",
+                            Priority = 9
                         },
                         new
                         {
                             Id = 21,
                             ExpirienceId = 2,
-                            Line = "Create desktop applications using MVVM and XAML views.",
-                            Priority = 12
+                            Line = "Created user interfaces using Angular, Blazor, and React.",
+                            Priority = 10
                         },
                         new
                         {
                             Id = 22,
                             ExpirienceId = 2,
-                            Line = "Create a system infrastructure model and plan functionalities using UML languages.",
-                            Priority = 13
+                            Line = "Created unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.",
+                            Priority = 11
                         },
                         new
                         {
                             Id = 23,
-                            ExpirienceId = 3,
-                            Line = "Create parsers to automatically fetch data from the history on bank websites and send it further to the payment system.",
-                            Priority = 1
+                            ExpirienceId = 2,
+                            Line = "Created desktop applications using MVVM and XAML views.",
+                            Priority = 12
                         },
                         new
                         {
                             Id = 24,
-                            ExpirienceId = 3,
-                            Line = "Create logic to work with external APIs.",
-                            Priority = 2
+                            ExpirienceId = 2,
+                            Line = "Created a system infrastructure model and plan functionalities using UML languages.",
+                            Priority = 13
                         },
                         new
                         {
                             Id = 25,
-                            ExpirienceId = 3,
-                            Line = "Develop a ticket system for theaters.",
-                            Priority = 3
+                            ExpirienceId = 1,
+                            Line = "Provided support and feedback including refactoring, code reviews and collaborative problem analysis.",
+                            Priority = 14
                         },
                         new
                         {
                             Id = 26,
-                            ExpirienceId = 3,
-                            Line = "Create applications to print receipts through a payment terminal.",
-                            Priority = 4
+                            ExpirienceId = 1,
+                            Line = "Worked with Azure DevOps and Git for Scrum/Agile development.",
+                            Priority = 15
                         },
                         new
                         {
                             Id = 27,
-                            ExpirienceId = 4,
-                            Line = "Create websites using the PHP language and the .NET framework.",
+                            ExpirienceId = 3,
+                            Line = "Created parsers to automatically fetch data from the history on bank websites and send it further to the payment system.",
                             Priority = 1
                         },
                         new
                         {
                             Id = 28,
-                            ExpirienceId = 4,
-                            Line = "Develop applications for the annual budget for city halls.",
+                            ExpirienceId = 3,
+                            Line = "Created logic to work with external APIs.",
                             Priority = 2
                         },
                         new
                         {
                             Id = 29,
+                            ExpirienceId = 3,
+                            Line = "Developed a ticket system for theaters.",
+                            Priority = 3
+                        },
+                        new
+                        {
+                            Id = 30,
+                            ExpirienceId = 3,
+                            Line = "Created applications to print receipts through a payment terminal.",
+                            Priority = 4
+                        },
+                        new
+                        {
+                            Id = 31,
+                            ExpirienceId = 4,
+                            Line = "Created websites using the PHP language and the .NET framework.",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 32,
+                            ExpirienceId = 4,
+                            Line = "Developed applications for the annual budget for city halls.",
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 33,
                             ExpirienceId = 5,
-                            Line = "Create functionalities for applications that help shift managers work with subordinates in a call center company.",
+                            Line = "Created functionalities for applications that help shift managers work with subordinates in a call center company.",
                             Priority = 1
                         });
                 });
@@ -707,7 +735,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Level = "C1",
+                            Level = "B2",
                             Name = "English",
                             Priority = 1,
                             ResumeId = 1
@@ -862,7 +890,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Line = "I am a passionate full-stack developer working with .NET technologies. I would love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.",
+                            Line = "I am a passionate full-stack developer working with .NET technologies. I love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.",
                             PersonalDataId = 1,
                             Priority = 1
                         },
@@ -999,16 +1027,6 @@ namespace MySiteWebApi.Infrastructure.Migrations
                             ResumeId = 1,
                             SkillsUsed = "PHP, Twitter Bootstrap, Zend Framework, Mysql, JQuery, JS",
                             StartDate = new DateTime(2012, 4, 1, 0, 0, 0, 0, DateTimeKind.Utc)
-                        },
-                        new
-                        {
-                            Id = 7,
-                            EndDate = new DateTime(2011, 12, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Name = "Photo galery",
-                            Priority = 8,
-                            ResumeId = 1,
-                            SkillsUsed = "PHP5, JQuery, JQuery UI, Kohana, Html, CSS, MySQL",
-                            StartDate = new DateTime(2011, 12, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -1042,7 +1060,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Line = "Develop an application for adding foreign language words and utilize the possibility to learn them through tests within the application.",
+                            Line = "Developed an application for adding foreign language words and utilize the possibility to learn them through tests within the application.",
                             Priority = 1,
                             ProjectId = 1
                         },
@@ -1077,65 +1095,58 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 6,
-                            Line = "Develop Facebook integration for the login process.",
+                            Line = "Developed Facebook integration for the login process.",
                             Priority = 2,
                             ProjectId = 3
                         },
                         new
                         {
                             Id = 7,
-                            Line = "Develop an invoice module for creating PDFs.",
+                            Line = "Developed an invoice module for creating PDFs.",
                             Priority = 3,
                             ProjectId = 3
                         },
                         new
                         {
                             Id = 8,
-                            Line = "Develop logic for fetching SMS from a mobile SIM card.",
+                            Line = "Developed logic for fetching SMS from a mobile SIM card.",
                             Priority = 1,
                             ProjectId = 4
                         },
                         new
                         {
                             Id = 9,
-                            Line = "Develop logic to send SMS messages at specific time intervals.",
+                            Line = "Developed logic to send SMS messages at specific time intervals.",
                             Priority = 2,
                             ProjectId = 4
                         },
                         new
                         {
                             Id = 10,
-                            Line = "Develop a website to display a list of the most popular restaurants in Polish cities.",
+                            Line = "Developed a website to display a list of the most popular restaurants in Polish cities.",
                             Priority = 1,
                             ProjectId = 5
                         },
                         new
                         {
                             Id = 11,
-                            Line = "Develop logic for adding restaurants and implement ordering based on user ratings.",
+                            Line = "Developed logic for adding restaurants and implement ordering based on user ratings.",
                             Priority = 2,
                             ProjectId = 5
                         },
                         new
                         {
                             Id = 12,
-                            Line = "Develop authorization and authentication.",
+                            Line = "Developed authorization and authentication.",
                             Priority = 3,
                             ProjectId = 5
                         },
                         new
                         {
                             Id = 13,
-                            Line = "Website clothes seller with admin portal",
-                            Priority = 1,
-                            ProjectId = 6
-                        },
-                        new
-                        {
-                            Id = 14,
                             Line = "Develop a website to display a list of clothes and add the possibility to manage this list with user authentication and authorization.",
                             Priority = 1,
-                            ProjectId = 7
+                            ProjectId = 6
                         });
                 });
 

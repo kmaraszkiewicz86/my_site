@@ -479,7 +479,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "Language",
                 columns: new[] { "Id", "Level", "Name", "Priority", "ResumeId" },
-                values: new object[] { 1, "C1", "English", 1, 1 });
+                values: new object[] { 1, "B2", "English", 1, 1 });
 
             migrationBuilder.InsertData(
                 table: "MainRoles",
@@ -496,7 +496,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 columns: new[] { "Id", "Line", "PersonalDataId", "Priority" },
                 values: new object[,]
                 {
-                    { 1, "I am a passionate full-stack developer working with .NET technologies. I would love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.", 1, 1 },
+                    { 1, "I am a passionate full-stack developer working with .NET technologies. I love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.", 1, 1 },
                     { 2, "I develop logic using APIs and the .NET framework. I have the skills to build applications from .NET 4 to .NET 8.", 1, 2 },
                     { 3, "I create user interfaces using technologies such as Blazor, Angular, Xamarin Forms/MAUI, and React.", 1, 4 },
                     { 4, "I have skills in using Onion, Microservice, or Monolithic architecture patterns and applying them with MVVM, MVC, and Restful API. Additionally, I use the Mediator and CQRS approach to build clean code applications. I have knowledge in building architectures using Domain-Driven Design.", 1, 5 },
@@ -514,8 +514,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                     { 3, new DateTime(2017, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Rekrutacyjna rewolucja", 3, 1, "C#, ASP.NET, jQuery, HTML, CSS, Bootstrap, Open meetings, NHibernate", new DateTime(2016, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc) },
                     { 4, new DateTime(2014, 2, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Sms receiver from sim card", 5, 1, "C#, Windows Forms, Huawei modem", new DateTime(2014, 2, 1, 0, 0, 0, 0, DateTimeKind.Utc) },
                     { 5, new DateTime(2012, 1, 10, 0, 0, 0, 0, DateTimeKind.Utc), "GŁODNA PANDA", 6, 1, "C#, ASP.NET, jQuery, HTML, CSS, Bootstrap, Open meetings, NHibernate", new DateTime(2012, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc) },
-                    { 6, new DateTime(2012, 7, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Grabbit", 7, 1, "PHP, Twitter Bootstrap, Zend Framework, Mysql, JQuery, JS", new DateTime(2012, 4, 1, 0, 0, 0, 0, DateTimeKind.Utc) },
-                    { 7, new DateTime(2011, 12, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Photo galery", 8, 1, "PHP5, JQuery, JQuery UI, Kohana, Html, CSS, MySQL", new DateTime(2011, 12, 1, 0, 0, 0, 0, DateTimeKind.Utc) }
+                    { 6, new DateTime(2012, 7, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Grabbit", 7, 1, "PHP, Twitter Bootstrap, Zend Framework, Mysql, JQuery, JS", new DateTime(2012, 4, 1, 0, 0, 0, 0, DateTimeKind.Utc) }
                 });
 
             migrationBuilder.InsertData(
@@ -579,30 +578,34 @@ namespace MySiteWebApi.Infrastructure.Migrations
                     { 3, 1, "Manage applications using the Domain-Driven Design (DDD) pattern and apply it with the Model-View-Controller (MVC) approach, along with the Command Query Responsibility Segregation (CQRS) pattern using the Mediator pattern.", 3 },
                     { 4, 1, "Create user interfaces using Angular and Blazor technologies, additionally incorporating CSS or SCSS styling conventions.", 4 },
                     { 5, 1, "Develop unit tests and integration tests using nUnit, Moq, and NSubstitute packages.", 5 },
-                    { 6, 1, "Deploy applications using CI/CD in the Azure environment.", 6 },
+                    { 6, 1, "Deploy applications on Azure using CI/CD and Docker Compose.", 6 },
                     { 7, 1, "Utilize Azure services such as Blob Storage, Tables, Queues, App Services, Azure Functions with Event Hub, and Azure Key Vault.", 7 },
                     { 8, 1, "Create databases using Sqlite and SQL Server.", 8 },
                     { 9, 1, "Use English every day in team meetings, such as daily stand-ups, planning sessions, retrospectives, etc.", 9 },
-                    { 10, 2, "Create autonomic system for transport materials in tire factory that use autonomic vehicles", 1 },
-                    { 11, 1, "Create an application using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.", 2 },
-                    { 12, 2, "Develop a backend application using RESTful API and WCF. Additional using the CQRS architecture.", 3 },
-                    { 13, 2, "Create integration tests using Selenium to test the user interface.", 4 },
-                    { 14, 2, "Develop integration tests to test API endpoints and SQL procedures in SQL Server.", 5 },
-                    { 15, 2, "Develop services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.", 6 },
-                    { 16, 2, "Create logic in functions/procedures using SQL Server and Oracle databases.", 7 },
-                    { 17, 2, "Develop a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.", 8 },
-                    { 18, 2, "Create mobile applications using Xamarin Forms and MAUI technologies.", 9 },
-                    { 19, 2, "Create user interfaces using Angular, Blazor, and React.", 10 },
-                    { 20, 2, "Create unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.", 11 },
-                    { 21, 2, "Create desktop applications using MVVM and XAML views.", 12 },
-                    { 22, 2, "Create a system infrastructure model and plan functionalities using UML languages.", 13 },
-                    { 23, 3, "Create parsers to automatically fetch data from the history on bank websites and send it further to the payment system.", 1 },
-                    { 24, 3, "Create logic to work with external APIs.", 2 },
-                    { 25, 3, "Develop a ticket system for theaters.", 3 },
-                    { 26, 3, "Create applications to print receipts through a payment terminal.", 4 },
-                    { 27, 4, "Create websites using the PHP language and the .NET framework.", 1 },
-                    { 28, 4, "Develop applications for the annual budget for city halls.", 2 },
-                    { 29, 5, "Create functionalities for applications that help shift managers work with subordinates in a call center company.", 1 }
+                    { 10, 1, "Provide support and feedback including refactoring, code reviews and collaborative problem analysis.", 10 },
+                    { 11, 1, "Work with Azure DevOps and Git for Scrum/Agile development.", 11 },
+                    { 12, 2, "Created autonomic system for transport materials in tire factory that uses autonomic vehicles", 1 },
+                    { 13, 1, "Created an application using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Created database schemas using Entity Framework migrations.", 2 },
+                    { 14, 2, "Developed a backend application using RESTful API and WCF. Additional using the CQRS architecture.", 3 },
+                    { 15, 2, "Created integration tests using Selenium to test the user interface.", 4 },
+                    { 16, 2, "Developed integration tests to test API endpoints and SQL procedures in SQL Server.", 5 },
+                    { 17, 2, "Developed services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.", 6 },
+                    { 18, 2, "Created logic in functions/procedures using SQL Server and Oracle databases.", 7 },
+                    { 19, 2, "Developed a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.", 8 },
+                    { 20, 2, "Created mobile applications using Xamarin Forms and MAUI technologies.", 9 },
+                    { 21, 2, "Created user interfaces using Angular, Blazor, and React.", 10 },
+                    { 22, 2, "Created unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.", 11 },
+                    { 23, 2, "Created desktop applications using MVVM and XAML views.", 12 },
+                    { 24, 2, "Created a system infrastructure model and plan functionalities using UML languages.", 13 },
+                    { 25, 1, "Provided support and feedback including refactoring, code reviews and collaborative problem analysis.", 14 },
+                    { 26, 1, "Worked with Azure DevOps and Git for Scrum/Agile development.", 15 },
+                    { 27, 3, "Created parsers to automatically fetch data from the history on bank websites and send it further to the payment system.", 1 },
+                    { 28, 3, "Created logic to work with external APIs.", 2 },
+                    { 29, 3, "Developed a ticket system for theaters.", 3 },
+                    { 30, 3, "Created applications to print receipts through a payment terminal.", 4 },
+                    { 31, 4, "Created websites using the PHP language and the .NET framework.", 1 },
+                    { 32, 4, "Developed applications for the annual budget for city halls.", 2 },
+                    { 33, 5, "Created functionalities for applications that help shift managers work with subordinates in a call center company.", 1 }
                 });
 
             migrationBuilder.InsertData(
@@ -610,20 +613,19 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 columns: new[] { "Id", "Line", "Priority", "ProjectId" },
                 values: new object[,]
                 {
-                    { 1, "Develop an application for adding foreign language words and utilize the possibility to learn them through tests within the application.", 1, 1 },
+                    { 1, "Developed an application for adding foreign language words and utilize the possibility to learn them through tests within the application.", 1, 1 },
                     { 2, "Exams are randomized based on conditions such as when the user last answered a word and how many times the user has correctly answered that word.", 2, 1 },
                     { 3, "The application was created twice. The first version was coded with Swift, and the second one was developed using MAUI and Entity Framework Core.", 3, 1 },
                     { 4, "A simple application with a daily and weekly calendar, providing the option to mark a day as 'sugar-free.'", 1, 2 },
                     { 5, "A website for displaying a list of jobs with the ability to create exams and conduct online interviews with selected job candidates.", 1, 3 },
-                    { 6, "Develop Facebook integration for the login process.", 2, 3 },
-                    { 7, "Develop an invoice module for creating PDFs.", 3, 3 },
-                    { 8, "Develop logic for fetching SMS from a mobile SIM card.", 1, 4 },
-                    { 9, "Develop logic to send SMS messages at specific time intervals.", 2, 4 },
-                    { 10, "Develop a website to display a list of the most popular restaurants in Polish cities.", 1, 5 },
-                    { 11, "Develop logic for adding restaurants and implement ordering based on user ratings.", 2, 5 },
-                    { 12, "Develop authorization and authentication.", 3, 5 },
-                    { 13, "Website clothes seller with admin portal", 1, 6 },
-                    { 14, "Develop a website to display a list of clothes and add the possibility to manage this list with user authentication and authorization.", 1, 7 }
+                    { 6, "Developed Facebook integration for the login process.", 2, 3 },
+                    { 7, "Developed an invoice module for creating PDFs.", 3, 3 },
+                    { 8, "Developed logic for fetching SMS from a mobile SIM card.", 1, 4 },
+                    { 9, "Developed logic to send SMS messages at specific time intervals.", 2, 4 },
+                    { 10, "Developed a website to display a list of the most popular restaurants in Polish cities.", 1, 5 },
+                    { 11, "Developed logic for adding restaurants and implement ordering based on user ratings.", 2, 5 },
+                    { 12, "Developed authorization and authentication.", 3, 5 },
+                    { 13, "Develop a website to display a list of clothes and add the possibility to manage this list with user authentication and authorization.", 1, 6 }
                 });
 
             migrationBuilder.CreateIndex(
