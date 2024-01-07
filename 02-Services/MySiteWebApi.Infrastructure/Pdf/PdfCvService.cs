@@ -1,14 +1,13 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using MySiteShared.Models.Responses;
+﻿using MySiteShared.Models.Responses;
 using MySiteWebApi.Domain.Database.Queries;
 using MySiteWebApi.Domain.Entities;
+using MySiteWebApi.Domain.Enums;
 using MySiteWebApi.Domain.Pdf;
 using MySiteWebApi.Infrastructure.Extensions;
 using MySiteWebApi.Infrastructure.Pdf.Properties;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace MySiteWebApi.Infrastructure.Pdf
 {
@@ -23,11 +22,11 @@ namespace MySiteWebApi.Infrastructure.Pdf
             _resumeService = resumeService;
         }
 
-        public async Task<byte[]> CreatePdfAsync()
+        public async Task<byte[]> CreatePdfAsync(ApplicationLanguageType type = ApplicationLanguageType.PL)
         {
             byte[] mainPhotoBytes = await GetMainPhotoBase64StringAsync();
-            BasicPersonalDataResponse basicPersonalDataResponse = await _personalDataService.GetBasicDataAsync();
-            ResumeResponse resumeResponse = (await _resumeService.GetAsync())!;
+            BasicPersonalDataResponse basicPersonalDataResponse = await _personalDataService.GetBasicDataAsync(type);
+            ResumeResponse resumeResponse = (await _resumeService.GetAsync(type))!;
             ContactResponse contactResponse = await _personalDataService.GetContactDataAsync();
 
             QuestPDF.Settings.License = LicenseType.Community;
@@ -52,9 +51,9 @@ namespace MySiteWebApi.Infrastructure.Pdf
                                     .Item()
                                     .Image(mainPhotoBytes);
 
-                                GeneratePersonalInfoSection(column, contactResponse);
-                                GenerateSkillsSection(column, resumeResponse);
-                                GenerateLanguagesSection(column, resumeResponse);
+                                GeneratePersonalInfoSection(column, contactResponse, type);
+                                GenerateSkillsSection(column, resumeResponse, type);
+                                GenerateLanguagesSection(column, resumeResponse, type);
                             });
 
                         row.RelativeItem()
@@ -71,10 +70,10 @@ namespace MySiteWebApi.Infrastructure.Pdf
                                     .FontSize(CustomFontSize.MainTitleFontSize);
 
                                 GenerateMainDescriptionSection(column, basicPersonalDataResponse);
-                                GenerateEducationSection(column, resumeResponse);
-                                GenerateWorkHistorySection(column, resumeResponse);
-                                GenerateProjectsSection(column, resumeResponse);
-                                GenerateCvClauseSection(column);
+                                GenerateEducationSection(column, resumeResponse, type);
+                                GenerateWorkHistorySection(column, resumeResponse, type);
+                                GenerateProjectsSection(column, resumeResponse, type);
+                                GenerateCvClauseSection(column, type);
                             });
 
                     });
@@ -92,9 +91,9 @@ namespace MySiteWebApi.Infrastructure.Pdf
             page.DefaultTextStyle(x => x.FontSize(CustomFontSize.NormalFontSize));
         }
 
-        private void GeneratePersonalInfoSection(ColumnDescriptor column, ContactResponse contactResponse)
+        private void GeneratePersonalInfoSection(ColumnDescriptor column, ContactResponse contactResponse, ApplicationLanguageType type)
         {
-            AddTitleTextForLeftPanel(column, "Personal Info");
+            AddTitleTextForLeftPanel(column, GetTranslatedWord(type, "Personal Info", "Informacje ogólne"));
 
             column
                 .Item()
@@ -109,11 +108,13 @@ namespace MySiteWebApi.Infrastructure.Pdf
                     AddTableTitleColumnForLeftPanel(table, 1, 1, "Email:");
                     AddTableValueColumnForLeftPanel(table, 1, 2, contactResponse.Email);
 
-                    AddTableTitleColumnForLeftPanel(table, 2, 1, "Phone:");
+                    AddTableTitleColumnForLeftPanel(table, 2, 1,
+                        GetTranslatedWord(type, "Phone", "Telefon"));
+
                     AddTableValueColumnForLeftPanel(table, 2, 2, contactResponse.Phone);
 
-                    AddTableTitleColumnForLeftPanel(table, 3, 1, "Address:");
-                    AddTableValueColumnForLeftPanel(table, 3, 2, contactResponse.Residance);
+                    AddTableTitleColumnForLeftPanel(table, 3, 1, GetTranslatedWord(type, "Address", "Adres"));
+                    AddTableValueColumnForLeftPanel(table, 3, 2, $"{contactResponse.Adress}, {contactResponse.Residance}");
 
                     AddTableTitleColumnForLeftPanel(table, 4, 1, "Git:");
                     AddTableValueColumnForLeftPanel(table, 4, 2, contactResponse.Github);
@@ -123,14 +124,14 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 });
         }
 
-        private void GenerateSkillsSection(ColumnDescriptor column, ResumeResponse resumeResponse)
+        private void GenerateSkillsSection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
         {
             if (!resumeResponse.Skills.Any())
             {
                 return;
             }
 
-            AddTitleTextForLeftPanel(column, "Skills");
+            AddTitleTextForLeftPanel(column, GetTranslatedWord(type, "Skills", "Umiejętności"));
 
             foreach (SkillResponse skill in resumeResponse.Skills)
             {
@@ -138,9 +139,11 @@ namespace MySiteWebApi.Infrastructure.Pdf
             }
         }
 
-        private void GenerateLanguagesSection(ColumnDescriptor column, ResumeResponse resume)
+        private void GenerateLanguagesSection(ColumnDescriptor column, ResumeResponse resume, ApplicationLanguageType type)
         {
-            AddTitleTextForLeftPanel(column, "Languages");
+            AddTitleTextForLeftPanel(column, GetTranslatedWord(type, "Languages", "Języki"));
+
+            uint rowIndex = 1;
 
             column
                 .Item()
@@ -148,14 +151,14 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 {
                     table.ColumnsDefinition(columns =>
                     {
-                        columns.ConstantColumn(40);
+                        columns.ConstantColumn(50);
                         columns.RelativeColumn();
                     });
 
                     foreach (LanguageResponse language in resume.Languages)
                     {
-                        AddTableTitleColumnForLeftPanel(table, 1, 1, $"{language.Name}: ");
-                        AddTableTitleColumnForLeftPanel(table, 1, 2, language.Level);
+                        AddTableTitleColumnForLeftPanel(table, rowIndex, 1, $"{language.Name}: ");
+                        AddTableTitleColumnForLeftPanel(table, rowIndex++, 2, language.Level);
                     }
                 });
 
@@ -174,9 +177,9 @@ namespace MySiteWebApi.Infrastructure.Pdf
             }
         }
 
-        private void GenerateEducationSection(ColumnDescriptor column, ResumeResponse resumeResponse)
+        private void GenerateEducationSection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
         {
-            AddTitleTextForRightPanel(column, "Education");
+            AddTitleTextForRightPanel(column, GetTranslatedWord(type, "Education", "Edukacja"));
 
             column.Item().Table(table =>
             {
@@ -189,17 +192,17 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 uint rowIndex = 1;
                 foreach (EducationResponse education in resumeResponse.Educations)
                 {
-                    GenerateEductionItemSection(table, education, rowIndex++);
+                    GenerateEductionItemSection(table, education, rowIndex++, type);
                 }
             });
         }
 
-        private void GenerateEductionItemSection(TableDescriptor table, EducationResponse education, uint rowIndex)
+        private void GenerateEductionItemSection(TableDescriptor table, EducationResponse education, uint rowIndex, ApplicationLanguageType type)
         {
             table.Cell()
                 .Row(rowIndex)
                 .Column(1)
-                .Text($"{education.StartYear} - {(education.EndYear.HasValue ? education.EndYear : "Present")}")
+                .Text($"{education.StartYear} - {(education.EndYear.HasValue ? education.EndYear : GetTranslatedWord(type, "Present", "Obecnie"))}")
                 .FontColor(CustomColors.RightPaneFontColor);
 
             uint contentIndex = 1;
@@ -222,18 +225,27 @@ namespace MySiteWebApi.Infrastructure.Pdf
                         .FontColor(CustomColors.RightPaneFontColor);
 
                     resumeTable.Cell()
-                        .Row(contentIndex)
+                        .Row(contentIndex++)
                         .Column(1)
-                        .PaddingBottom(10)
+                        .PaddingBottom(2)
                         .Text(education.SchoolName)
                         .NormalWeight()
                         .FontColor(CustomColors.RightPaneFontColor);
+
+                    resumeTable.Cell()
+                        .Row(contentIndex)
+                        .Column(1)
+                        .PaddingBottom(10)
+                        .Text(education.EducationDescription)
+                        .NormalWeight()
+                        .FontColor(CustomColors.RightPaneFontColor);
+
                 });
         }
 
-        private void GenerateProjectsSection(ColumnDescriptor column, ResumeResponse resumeResponse)
+        private void GenerateProjectsSection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
         {
-            AddTitleTextForRightPanel(column, "Projects");
+            AddTitleTextForRightPanel(column, GetTranslatedWord(type, "Projects", "Projekty"));
 
             column.Item().Table(table =>
             {
@@ -317,9 +329,9 @@ namespace MySiteWebApi.Infrastructure.Pdf
         }
 
 
-        private void GenerateWorkHistorySection(ColumnDescriptor column, ResumeResponse resumeResponse)
+        private void GenerateWorkHistorySection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
         {
-            AddTitleTextForRightPanel(column, "Work History");
+            AddTitleTextForRightPanel(column, GetTranslatedWord(type, "Work History", "Doświadczenie zawodowe"));
 
             column.Item().Table(table =>
             {
@@ -426,14 +438,26 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 .FontColor(CustomColors.RightPaneFontColor);
         }
 
-        private void GenerateCvClauseSection(ColumnDescriptor column)
+        private void GenerateCvClauseSection(ColumnDescriptor column, ApplicationLanguageType type)
         {
+            var cvClause = "I hereby give consent for my personal data included in my application to be processed for the purposes of the recruitment process under the " +
+                    "European Parliament's and Council of the European Union Regulation on the Protection of Natural Persons as of 27 April 2016, with regard " +
+                    "to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (Data Protection Directive)";
+            if (type == ApplicationLanguageType.PL)
+            {
+                cvClause = "Wyrażam zgodę na przetwarzanie podanych przeze mnie moich danych osobowych, których podanie nie wynika z przepisów prawa, " +
+                    "przez PKP Polskie Linie Kolejowe Spółka Akcyjna z siedzibą znajdującą się pod adresem: 03-734 Warszawa, ul. Targowa 74, " +
+                    "w celu rozpatrzenia mojej kandydatury na potrzeby niniejszej rekrutacji.";
+            }
+
+            uint paddingTop = type == ApplicationLanguageType.En
+                               ? (uint)135
+                               : 10;
+
             column
                 .Item()
-                .PaddingTop(135)
-                .Text("I hereby give consent for my personal data included in my application to be processed for the purposes of the recruitment process under the " +
-                    "European Parliament's and Council of the European Union Regulation on the Protection of Natural Persons as of 27 April 2016, with regard " +
-                    "to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (Data Protection Directive)")
+                .PaddingTop(paddingTop)
+                .Text(cvClause)
                 .FontSize(8)
                 .FontColor(CustomColors.RightPaneFontColor);
         }
@@ -517,5 +541,12 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 .FontSize(CustomFontSize.NormalFontSize)
                 .FontColor(CustomColors.LeftPaneFontColor);
         }
+
+        private string GetTranslatedWord(ApplicationLanguageType type, string englishWord, string polishWord)
+            => type switch
+            {
+                ApplicationLanguageType.En => englishWord,
+                _ => polishWord,
+            };
     }
 }

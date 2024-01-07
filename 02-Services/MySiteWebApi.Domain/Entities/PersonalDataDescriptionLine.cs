@@ -10,5 +10,9 @@
 
 		public PersonalData PersonalData { get; set; }
 
-	}
+        public int ApplicationLanguageId { get; set; }
+
+        public ApplicationLanguage ApplicationLanguage { get; set; }
+
+    }
 }

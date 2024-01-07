@@ -238,6 +238,41 @@ namespace MySiteWebApi.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("MySiteWebApi.Domain.Entities.ApplicationLanguage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ApplicationLanguage");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Code = "en",
+                            Name = "English"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Code = "pl",
+                            Name = "Polski"
+                        });
+                });
+
             modelBuilder.Entity("MySiteWebApi.Domain.Entities.Education", b =>
                 {
                     b.Property<int>("Id")
@@ -245,6 +280,9 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ApplicationLanguageId")
+                        .HasColumnType("int");
 
                     b.Property<int?>("EndYear")
                         .HasColumnType("int");
@@ -268,6 +306,8 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ApplicationLanguageId");
+
                     b.HasIndex("Priority");
 
                     b.HasIndex("ResumeId");
@@ -278,21 +318,45 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            ApplicationLanguageId = 1,
                             EndYear = 2011,
                             Priority = 1,
                             ResumeId = 1,
-                            SchoolName = "Collegium Da Vinci",
+                            SchoolName = "Collegium Da Vinci, Bachelor of Engineering",
                             SpecializationName = "Web Technologies",
                             StartYear = 2007
                         },
                         new
                         {
                             Id = 2,
+                            ApplicationLanguageId = 1,
                             EndYear = 2007,
                             Priority = 2,
                             ResumeId = 1,
                             SchoolName = "Apedukacja",
                             SpecializationName = "Computer Graphics",
+                            StartYear = 2006
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ApplicationLanguageId = 2,
+                            EndYear = 2011,
+                            Priority = 1,
+                            ResumeId = 1,
+                            SchoolName = "Collegium Da Vinci",
+                            SpecializationName = "Technologie internetowe",
+                            StartYear = 2007
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ApplicationLanguageId = 2,
+                            EndYear = 2007,
+                            Priority = 2,
+                            ResumeId = 1,
+                            SchoolName = "Apedukacja",
+                            SpecializationName = "Grafika komputerowa",
                             StartYear = 2006
                         });
                 });
@@ -304,6 +368,9 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ApplicationLanguageId")
+                        .HasColumnType("int");
 
                     b.Property<int>("EducationId")
                         .HasColumnType("int");
@@ -317,6 +384,8 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ApplicationLanguageId");
+
                     b.HasIndex("EducationId");
 
                     b.HasIndex("Priority");
@@ -327,8 +396,17 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            ApplicationLanguageId = 1,
                             EducationId = 1,
-                            Line = "BBA degree with a focus on IT specialist courses",
+                            Line = "Bachelor of Engineering degree with a focus on IT specialist and programming courses",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ApplicationLanguageId = 2,
+                            EducationId = 3,
+                            Line = "Tytuł inżyniera wraz z pozyskiwaniem wiedzy na tematy IT i programownia",
                             Priority = 1
                         });
                 });
@@ -449,6 +527,9 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ApplicationLanguageId")
+                        .HasColumnType("int");
+
                     b.Property<int>("ExpirienceId")
                         .HasColumnType("int");
 
@@ -461,6 +542,8 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ApplicationLanguageId");
+
                     b.HasIndex("ExpirienceId");
 
                     b.HasIndex("Priority");
@@ -471,20 +554,23 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
-                            Line = "Develop APIs using REST constraints and utilize Swagger to create a testing UI.",
+                            Line = "Develop APIs using REST constraints and utilize Swagger to create a testing UI for API",
                             Priority = 1
                         },
                         new
                         {
                             Id = 2,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
-                            Line = "Create an application using Entity Framework Core to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.",
+                            Line = "Create applications using Entity Framework Core to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.",
                             Priority = 2
                         },
                         new
                         {
                             Id = 3,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Manage applications using the Domain-Driven Design (DDD) pattern and apply it with the Model-View-Controller (MVC) approach, along with the Command Query Responsibility Segregation (CQRS) pattern using the Mediator pattern.",
                             Priority = 3
@@ -492,6 +578,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 4,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Create user interfaces using Angular and Blazor technologies, additionally incorporating CSS or SCSS styling conventions.",
                             Priority = 4
@@ -499,6 +586,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 5,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Develop unit tests and integration tests using nUnit, Moq, and NSubstitute packages.",
                             Priority = 5
@@ -506,6 +594,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 6,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Deploy applications on Azure using CI/CD and Docker Compose.",
                             Priority = 6
@@ -513,6 +602,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 7,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Utilize Azure services such as Blob Storage, Tables, Queues, App Services, Azure Functions with Event Hub, and Azure Key Vault.",
                             Priority = 7
@@ -520,6 +610,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 8,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Create databases using Sqlite and SQL Server.",
                             Priority = 8
@@ -527,6 +618,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 9,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Use English every day in team meetings, such as daily stand-ups, planning sessions, retrospectives, etc.",
                             Priority = 9
@@ -534,6 +626,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 10,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Provide support and feedback including refactoring, code reviews and collaborative problem analysis.",
                             Priority = 10
@@ -541,6 +634,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 11,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Work with Azure DevOps and Git for Scrum/Agile development.",
                             Priority = 11
@@ -548,6 +642,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 12,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Created autonomic system for transport materials in tire factory that uses autonomic vehicles",
                             Priority = 1
@@ -555,20 +650,23 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 13,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
-                            Line = "Created an application using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Created database schemas using Entity Framework migrations.",
+                            Line = "Created applications using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Created database schemas using Entity Framework migrations.",
                             Priority = 2
                         },
                         new
                         {
                             Id = 14,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
-                            Line = "Developed a backend application using RESTful API and WCF. Additional using the CQRS architecture.",
+                            Line = "Developed backend applications using RESTful API and WCF. Additional using the CQRS architecture.",
                             Priority = 3
                         },
                         new
                         {
                             Id = 15,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Created integration tests using Selenium to test the user interface.",
                             Priority = 4
@@ -576,6 +674,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 16,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Developed integration tests to test API endpoints and SQL procedures in SQL Server.",
                             Priority = 5
@@ -583,6 +682,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 17,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Developed services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.",
                             Priority = 6
@@ -590,6 +690,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 18,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Created logic in functions/procedures using SQL Server and Oracle databases.",
                             Priority = 7
@@ -597,6 +698,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 19,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Developed a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.",
                             Priority = 8
@@ -604,6 +706,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 20,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Created mobile applications using Xamarin Forms and MAUI technologies.",
                             Priority = 9
@@ -611,6 +714,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 21,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Created user interfaces using Angular, Blazor, and React.",
                             Priority = 10
@@ -618,6 +722,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 22,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Created unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.",
                             Priority = 11
@@ -625,6 +730,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 23,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Created desktop applications using MVVM and XAML views.",
                             Priority = 12
@@ -632,6 +738,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 24,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 2,
                             Line = "Created a system infrastructure model and plan functionalities using UML languages.",
                             Priority = 13
@@ -639,6 +746,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 25,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Provided support and feedback including refactoring, code reviews and collaborative problem analysis.",
                             Priority = 14
@@ -646,6 +754,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 26,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Worked with Azure DevOps and Git for Scrum/Agile development.",
                             Priority = 15
@@ -653,6 +762,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 27,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 3,
                             Line = "Created parsers to automatically fetch data from the history on bank websites and send it further to the payment system.",
                             Priority = 1
@@ -660,6 +770,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 28,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 3,
                             Line = "Created logic to work with external APIs.",
                             Priority = 2
@@ -667,6 +778,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 29,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 3,
                             Line = "Developed a ticket system for theaters.",
                             Priority = 3
@@ -674,6 +786,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 30,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 3,
                             Line = "Created applications to print receipts through a payment terminal.",
                             Priority = 4
@@ -681,6 +794,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 31,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 4,
                             Line = "Created websites using the PHP language and the .NET framework.",
                             Priority = 1
@@ -688,6 +802,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 32,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 4,
                             Line = "Developed applications for the annual budget for city halls.",
                             Priority = 2
@@ -695,8 +810,273 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 33,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 5,
                             Line = "Created functionalities for applications that help shift managers work with subordinates in a call center company.",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 34,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Tworzenie API przy pomocy Rest oraz używania technologi Swagger do tworzenia podstawowego widoku listy akcji w API",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 35,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Tworzenie aplikcaji używając Entity Framework Core oraz Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. Tworzenie schematów baz danych używająć migracji Entity Framework",
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 36,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Rozszerzanie logiki w aplikacjach używająć wzorca MVC z wzorcami Domain-Driven Design (DDD) oraz Commnad Query Responsibility Segregation (CQRS) z użyciem biblioteki Mediatr (wzorzec Mediator)",
+                            Priority = 3
+                        },
+                        new
+                        {
+                            Id = 37,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Tworzenie interfejsu UI za pomocą Angulara lub technologi Blazor, dodatkowy używając stylowania w konwencji CSS, SCSS",
+                            Priority = 4
+                        },
+                        new
+                        {
+                            Id = 38,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Tworzenie unit testów oraz testów integracyjnych używajać nUnit, xUnit, MSTest oraz bibliotek takich jak Moq, NSubstitute",
+                            Priority = 5
+                        },
+                        new
+                        {
+                            Id = 39,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Wdrażać aplikacje na Azure za pomocą CI/CD oraz Docker Compose",
+                            Priority = 6
+                        },
+                        new
+                        {
+                            Id = 40,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Korzystanie z serwisów Azure takich jak Blob Storage, Tables, Queues, App Services, Azure Functions z Event Hub oraz Azure Key Vault",
+                            Priority = 7
+                        },
+                        new
+                        {
+                            Id = 41,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Tworzenie baz danych używajać Sqlite oraz Sql Server.",
+                            Priority = 8
+                        },
+                        new
+                        {
+                            Id = 42,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Używanie angielskiego w codziennej komunikacji podczas spotkań takich jak daily, stand-ups, sesji planowania, retrospectives itp.",
+                            Priority = 9
+                        },
+                        new
+                        {
+                            Id = 43,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.",
+                            Priority = 10
+                        },
+                        new
+                        {
+                            Id = 44,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Praca z system kontroli wersji Git w metodologi Scrum/Agile.",
+                            Priority = 11
+                        },
+                        new
+                        {
+                            Id = 45,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie autonimicznego systemu dla logiki transportowania materiałów w fabryce tworzącej koła samochodowe, które są dostarczane przez autonomiczne wóżki",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 46,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Tworzenie aplikcaji używając Entity Framework Core orez Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. Tworznie schematów baz danych używająć migracji Entity Framework",
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 47,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie aplikacji używająć RESTful API oraz WCF. Dodatkowo używajac architektury CQRS.",
+                            Priority = 3
+                        },
+                        new
+                        {
+                            Id = 48,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie testów integracyjnych korzystająć z Selenium do testowana interfejsu użytkownika.",
+                            Priority = 4
+                        },
+                        new
+                        {
+                            Id = 49,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie testów integracyjnych do testowania ackji API oraz dla procedur Sql Server.",
+                            Priority = 5
+                        },
+                        new
+                        {
+                            Id = 50,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie serwisów korzystająć z serwisów Azure takich jak Blob Storage, Azure Functions wraz z Event Hub, Service Fabric oraz Azure Key Vaults.",
+                            Priority = 6
+                        },
+                        new
+                        {
+                            Id = 51,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie logiki w funkcjach / procedurach Sql dla baz danych: Sql Server oraz Oracle.",
+                            Priority = 7
+                        },
+                        new
+                        {
+                            Id = 52,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworznie architektury mikroserwisowej do komunikacji pomiędzy systemem fabryki z autonomicznymi wózkami poprzez wewnętrzne API oraz do tworzenie architektury mikroserwisowej dla miedzynarodowej aplikacji.",
+                            Priority = 8
+                        },
+                        new
+                        {
+                            Id = 53,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie aplikacji mobilnych używająć Xamarin Form oraz technologi MAUI.",
+                            Priority = 9
+                        },
+                        new
+                        {
+                            Id = 54,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie interfejsu użytkownika używając Angulara, Blazor oraz React",
+                            Priority = 10
+                        },
+                        new
+                        {
+                            Id = 55,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie unit testów używająć MSTest, NUnit oraz paczek NuGet takich jak Moq, NSubstitute itp.",
+                            Priority = 11
+                        },
+                        new
+                        {
+                            Id = 56,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie aplikacji desktopowych używajac MVVM oraz widoków XAML.",
+                            Priority = 12
+                        },
+                        new
+                        {
+                            Id = 57,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 2,
+                            Line = "Tworzenie modelu infratruktury systemowej oraz planu funkcjonalności używając języka UML.",
+                            Priority = 13
+                        },
+                        new
+                        {
+                            Id = 58,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.",
+                            Priority = 14
+                        },
+                        new
+                        {
+                            Id = 59,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 1,
+                            Line = "Praca z Azure DevOps oraz systemem kontroli wersji Git",
+                            Priority = 15
+                        },
+                        new
+                        {
+                            Id = 60,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 3,
+                            Line = "Tworzenie automatycznych parserów do pobierania danych z histori ze stron bankowych oraz wysyłanie tych danych do wewnętrznego systemu płatniczego.",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 61,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 3,
+                            Line = "Tworzenie logiki do pracy z zewnętrznymi systemami API.",
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 62,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 3,
+                            Line = "Tworzenie systemów biletowych dla teatrów.",
+                            Priority = 3
+                        },
+                        new
+                        {
+                            Id = 63,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 3,
+                            Line = "Tworzenie aplikacji do drukowania biletów poprzez terminal płatniczy.",
+                            Priority = 4
+                        },
+                        new
+                        {
+                            Id = 64,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 4,
+                            Line = "Tworzenie stron internetowych uzywając PHP oraz framework .net",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 65,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 4,
+                            Line = "Tworzenie aplikacji dla planowania budżetu dla urzędów miejskich.",
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 66,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 5,
+                            Line = "Tworzenie funkcjonalności dla aplikacji, które pomagają kierownikom zmian zarządzać podwładnymi w centrach telefonicznych.",
                             Priority = 1
                         });
                 });
@@ -708,6 +1088,9 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ApplicationLanguageId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Level")
                         .IsRequired()
@@ -725,6 +1108,8 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ApplicationLanguageId");
+
                     b.HasIndex("Priority");
 
                     b.HasIndex("ResumeId");
@@ -735,9 +1120,37 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            ApplicationLanguageId = 1,
                             Level = "B2",
                             Name = "English",
                             Priority = 1,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ApplicationLanguageId = 1,
+                            Level = "C2",
+                            Name = "Polish",
+                            Priority = 2,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ApplicationLanguageId = 2,
+                            Level = "B2",
+                            Name = "Angielski",
+                            Priority = 1,
+                            ResumeId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ApplicationLanguageId = 2,
+                            Level = "C2",
+                            Name = "Polski",
+                            Priority = 2,
                             ResumeId = 1
                         });
                 });
@@ -847,12 +1260,12 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Addres = "Poznan",
+                            Addres = "Poznań",
                             Age = 37,
                             Email = "kmaraszkiewicz86@gmail.com",
                             GitHub = "https://gitlab.com/kmaraszkiewicz86\n https://gitlab.com/kmaraszkiewicz861",
                             LinkedIn = "https://www.linkedin.com/in/krzysztof-m-86b02a67",
-                            MainDescription = "I'm Fullstack Developer",
+                            MainDescription = "Fullstack Developer",
                             Name = "Krzysztof Maraszkiewicz",
                             Phone = "+48 693 699 809",
                             PhotoPath = "main_photo.jpg",
@@ -868,6 +1281,9 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ApplicationLanguageId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Line")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -880,6 +1296,8 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ApplicationLanguageId");
+
                     b.HasIndex("PersonalDataId");
 
                     b.HasIndex("Priority");
@@ -890,6 +1308,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            ApplicationLanguageId = 1,
                             Line = "I am a passionate full-stack developer working with .NET technologies. I love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.",
                             PersonalDataId = 1,
                             Priority = 1
@@ -897,6 +1316,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
+                            ApplicationLanguageId = 1,
                             Line = "I develop logic using APIs and the .NET framework. I have the skills to build applications from .NET 4 to .NET 8.",
                             PersonalDataId = 1,
                             Priority = 2
@@ -904,6 +1324,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 3,
+                            ApplicationLanguageId = 1,
                             Line = "I create user interfaces using technologies such as Blazor, Angular, Xamarin Forms/MAUI, and React.",
                             PersonalDataId = 1,
                             Priority = 4
@@ -911,6 +1332,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 4,
+                            ApplicationLanguageId = 1,
                             Line = "I have skills in using Onion, Microservice, or Monolithic architecture patterns and applying them with MVVM, MVC, and Restful API. Additionally, I use the Mediator and CQRS approach to build clean code applications. I have knowledge in building architectures using Domain-Driven Design.",
                             PersonalDataId = 1,
                             Priority = 5
@@ -918,6 +1340,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 5,
+                            ApplicationLanguageId = 1,
                             Line = "I have knowledge in deploying services and applications in Azure or IIS servers. I know how to use .NET tools for deployment, and I am also familiar with configuring CI/CD.",
                             PersonalDataId = 1,
                             Priority = 6
@@ -925,7 +1348,56 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 6,
+                            ApplicationLanguageId = 1,
                             Line = "I use xUnit, NUnit, and tools like Selenium, as well as .NET packages like NSubstitute and Moq, to create good unit tests and integration tests for .NET applications.",
+                            PersonalDataId = 1,
+                            Priority = 7
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ApplicationLanguageId = 2,
+                            Line = "Jestem programistą full-stack pracującym z technologiami .net. Uwielbiam uczyć się nowych technologi, głównie w obrębie .NET jednak jestem również zainteresowany nauką technologi UI takich jak JavaScript/TypeScript oraz baz danych np. SQL Server lub Oracle.",
+                            PersonalDataId = 1,
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworze logike z wykorzystaniem API używając .net framework. Mam doświadczenie w budowaniu aplikacji w .net ode wersji 4 do 8",
+                            PersonalDataId = 1,
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworze interfejs użytkownika używając technologi takich jak Blazor, Angular, React oraz Xamarin Form/MAUI",
+                            PersonalDataId = 1,
+                            Priority = 4
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ApplicationLanguageId = 2,
+                            Line = "Mam doświadczenie w używaniu architektury takiej jak architektury monolitycznej, architektury mikroserwisu, onion oraz hexagonal, które współpracują z MVVM, MVC oraz Restful API. Dodatkowo, używam wzroca Mediator wraz z CQRS do budowania aplikacji w konwencji Clean Code z wykorzystaniem Domain-Driven Design.",
+                            PersonalDataId = 1,
+                            Priority = 5
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ApplicationLanguageId = 2,
+                            Line = "Posiadam wiedze w publikowaniu serwisów oraz aplikacji z wykorzystaniem Azure oraz IIS. Wiem jak używać narzędzi takich do publikowania .net, oraz znam narzędzia CI/CD",
+                            PersonalDataId = 1,
+                            Priority = 6
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ApplicationLanguageId = 2,
+                            Line = "Używan xUnit, NUnit oraz narzędzi takich jak Selenium, jak również paczek .net takich jak Moq albo NSubstitute do tworzenia dobrych testów jednostkowych oraz testów integracyjnych dla aplikacji .net",
                             PersonalDataId = 1,
                             Priority = 7
                         });
@@ -1038,6 +1510,9 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ApplicationLanguageId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Line")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -1050,6 +1525,8 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ApplicationLanguageId");
+
                     b.HasIndex("Priority");
 
                     b.HasIndex("ProjectId");
@@ -1060,6 +1537,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            ApplicationLanguageId = 1,
                             Line = "Developed an application for adding foreign language words and utilize the possibility to learn them through tests within the application.",
                             Priority = 1,
                             ProjectId = 1
@@ -1067,6 +1545,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 2,
+                            ApplicationLanguageId = 1,
                             Line = "Exams are randomized based on conditions such as when the user last answered a word and how many times the user has correctly answered that word.",
                             Priority = 2,
                             ProjectId = 1
@@ -1074,6 +1553,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 3,
+                            ApplicationLanguageId = 1,
                             Line = "The application was created twice. The first version was coded with Swift, and the second one was developed using MAUI and Entity Framework Core.",
                             Priority = 3,
                             ProjectId = 1
@@ -1081,70 +1561,184 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 4,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworzenie aplikacji do dodawania słów w obcym języku oraz dodanie testów, gdzie użytkownik może przetestować swój poziom wiedzy.",
+                            Priority = 1,
+                            ProjectId = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ApplicationLanguageId = 2,
+                            Line = "Testy są losowane wraz z waunkami takimi jak data ostatniej poprawnej odpowiedzi oraz ile razy użytkownik odpowiedział poprawnie na dane słowo",
+                            Priority = 2,
+                            ProjectId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ApplicationLanguageId = 2,
+                            Line = "Aplikacja została stworzona w wersji z użyciem języka Swift oraz z wykorzystaniem biblioteki MAUI wraz z użyciem Entity Framework Core.",
+                            Priority = 3,
+                            ProjectId = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ApplicationLanguageId = 1,
                             Line = "A simple application with a daily and weekly calendar, providing the option to mark a day as 'sugar-free.'",
                             Priority = 1,
                             ProjectId = 2
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 8,
+                            ApplicationLanguageId = 2,
+                            Line = "Prosta aplikacja napisana w Xamarin Forms zwierająca kalendarz pozwalający oznaczać dni bez spożywania cukru.",
+                            Priority = 1,
+                            ProjectId = 2
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ApplicationLanguageId = 1,
                             Line = "A website for displaying a list of jobs with the ability to create exams and conduct online interviews with selected job candidates.",
                             Priority = 1,
                             ProjectId = 3
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 10,
+                            ApplicationLanguageId = 1,
                             Line = "Developed Facebook integration for the login process.",
                             Priority = 2,
                             ProjectId = 3
                         },
                         new
                         {
-                            Id = 7,
+                            Id = 11,
+                            ApplicationLanguageId = 1,
                             Line = "Developed an invoice module for creating PDFs.",
                             Priority = 3,
                             ProjectId = 3
                         },
                         new
                         {
-                            Id = 8,
+                            Id = 12,
+                            ApplicationLanguageId = 2,
+                            Line = "Strona internetowa wyświetlająca liste ofert pracy z możliwością dodawania testów rekrutacyjnych oraz prowadzenia rozmów kwalifikacyjnych online dla wybranych kandydatów.",
+                            Priority = 1,
+                            ProjectId = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworzenie integracji z Facebook dla potrzeb logowania do portalu",
+                            Priority = 2,
+                            ProjectId = 3
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworzenie logiki umożliwiającej drukowanie faktur w formacie pdf.",
+                            Priority = 3,
+                            ProjectId = 3
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ApplicationLanguageId = 1,
                             Line = "Developed logic for fetching SMS from a mobile SIM card.",
                             Priority = 1,
                             ProjectId = 4
                         },
                         new
                         {
-                            Id = 9,
+                            Id = 16,
+                            ApplicationLanguageId = 1,
                             Line = "Developed logic to send SMS messages at specific time intervals.",
                             Priority = 2,
                             ProjectId = 4
                         },
                         new
                         {
-                            Id = 10,
+                            Id = 17,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworzenie logiki do pobierania sms z telefonu z systemem android.",
+                            Priority = 1,
+                            ProjectId = 4
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworzenie logiki do wysyłania SMS z telefonu z system android.",
+                            Priority = 2,
+                            ProjectId = 4
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ApplicationLanguageId = 1,
                             Line = "Developed a website to display a list of the most popular restaurants in Polish cities.",
                             Priority = 1,
                             ProjectId = 5
                         },
                         new
                         {
-                            Id = 11,
+                            Id = 20,
+                            ApplicationLanguageId = 1,
                             Line = "Developed logic for adding restaurants and implement ordering based on user ratings.",
                             Priority = 2,
                             ProjectId = 5
                         },
                         new
                         {
-                            Id = 12,
+                            Id = 21,
+                            ApplicationLanguageId = 1,
                             Line = "Developed authorization and authentication.",
                             Priority = 3,
                             ProjectId = 5
                         },
                         new
                         {
-                            Id = 13,
+                            Id = 22,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworzenie strony zawierającej liste najbardziej popularnych restauracji w polskich miastach, z możliwościa zarzadzania listą resturacji.",
+                            Priority = 1,
+                            ProjectId = 5
+                        },
+                        new
+                        {
+                            Id = 23,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworzenie logiki sortowania restauracji bazującej na ocenach użytkownika.",
+                            Priority = 2,
+                            ProjectId = 5
+                        },
+                        new
+                        {
+                            Id = 24,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworzenie autoryzacji oraz autentykacji użytkownika w aplikacji.",
+                            Priority = 3,
+                            ProjectId = 5
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ApplicationLanguageId = 1,
                             Line = "Develop a website to display a list of clothes and add the possibility to manage this list with user authentication and authorization.",
+                            Priority = 1,
+                            ProjectId = 6
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ApplicationLanguageId = 2,
+                            Line = "Tworzenie strony internetowej zawierającej list ubrań oraz mozliwość zarządzania listą wraz z sortowanie, filtrowaniem oraz autoryzacja i autentykacją",
                             Priority = 1,
                             ProjectId = 6
                         });
@@ -1559,22 +2153,38 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
             modelBuilder.Entity("MySiteWebApi.Domain.Entities.Education", b =>
                 {
+                    b.HasOne("MySiteWebApi.Domain.Entities.ApplicationLanguage", "ApplicationLanguage")
+                        .WithMany()
+                        .HasForeignKey("ApplicationLanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MySiteWebApi.Domain.Entities.Resume", "Resume")
                         .WithMany("Education")
                         .HasForeignKey("ResumeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("ApplicationLanguage");
+
                     b.Navigation("Resume");
                 });
 
             modelBuilder.Entity("MySiteWebApi.Domain.Entities.EducationDescriptionLine", b =>
                 {
+                    b.HasOne("MySiteWebApi.Domain.Entities.ApplicationLanguage", "ApplicationLanguage")
+                        .WithMany()
+                        .HasForeignKey("ApplicationLanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MySiteWebApi.Domain.Entities.Education", "Education")
                         .WithMany("EducationDescriptionLines")
                         .HasForeignKey("EducationId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("ApplicationLanguage");
 
                     b.Navigation("Education");
                 });
@@ -1592,22 +2202,38 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
             modelBuilder.Entity("MySiteWebApi.Domain.Entities.ExpirienceDescriptionLine", b =>
                 {
+                    b.HasOne("MySiteWebApi.Domain.Entities.ApplicationLanguage", "ApplicationLanguage")
+                        .WithMany()
+                        .HasForeignKey("ApplicationLanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MySiteWebApi.Domain.Entities.Expirience", "Education")
                         .WithMany("ExpirienceDescriptionLines")
                         .HasForeignKey("ExpirienceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.Navigation("ApplicationLanguage");
+
                     b.Navigation("Education");
                 });
 
             modelBuilder.Entity("MySiteWebApi.Domain.Entities.Language", b =>
                 {
+                    b.HasOne("MySiteWebApi.Domain.Entities.ApplicationLanguage", "ApplicationLanguage")
+                        .WithMany()
+                        .HasForeignKey("ApplicationLanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MySiteWebApi.Domain.Entities.Resume", null)
                         .WithMany("Languages")
                         .HasForeignKey("ResumeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("ApplicationLanguage");
                 });
 
             modelBuilder.Entity("MySiteWebApi.Domain.Entities.MainRole", b =>
@@ -1623,11 +2249,19 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
             modelBuilder.Entity("MySiteWebApi.Domain.Entities.PersonalDataDescriptionLine", b =>
                 {
+                    b.HasOne("MySiteWebApi.Domain.Entities.ApplicationLanguage", "ApplicationLanguage")
+                        .WithMany()
+                        .HasForeignKey("ApplicationLanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MySiteWebApi.Domain.Entities.PersonalData", "PersonalData")
                         .WithMany("PersonalDataDescriptionLines")
                         .HasForeignKey("PersonalDataId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("ApplicationLanguage");
 
                     b.Navigation("PersonalData");
                 });
@@ -1643,11 +2277,19 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
             modelBuilder.Entity("MySiteWebApi.Domain.Entities.ProjectDescriptionLine", b =>
                 {
+                    b.HasOne("MySiteWebApi.Domain.Entities.ApplicationLanguage", "ApplicationLanguage")
+                        .WithMany()
+                        .HasForeignKey("ApplicationLanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("MySiteWebApi.Domain.Entities.Project", null)
                         .WithMany("DescriptionLines")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("ApplicationLanguage");
                 });
 
             modelBuilder.Entity("MySiteWebApi.Domain.Entities.Service", b =>

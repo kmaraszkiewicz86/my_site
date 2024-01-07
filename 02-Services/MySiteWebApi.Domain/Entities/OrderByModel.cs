@@ -6,5 +6,5 @@ namespace MySiteWebApi.Domain.Entities
 	{
 		[Required]
 		public int Priority { get; set; }
-	}
+    }
 }

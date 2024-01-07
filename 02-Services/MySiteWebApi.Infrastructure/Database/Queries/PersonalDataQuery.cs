@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MySiteShared.Models.Responses;
 using MySiteWebApi.Domain.Database.Queries;
+using MySiteWebApi.Domain.Enums;
 using MySiteWebApi.Infrastructure.Database.DatabaseContexts;
 using MySiteWebApi.Infrastructure.Mappers;
 
@@ -15,10 +16,10 @@ namespace MySiteWebApi.Infrastructure.Database.Queries
             _dbContext = db;
         }
 
-        public async Task<BasicPersonalDataResponse> GetBasicDataAsync()
+        public async Task<BasicPersonalDataResponse> GetBasicDataAsync(ApplicationLanguageType type)
         {
             var basicDataFromDb = await _dbContext.PersonalData
-                .Include(p => p.PersonalDataDescriptionLines)
+                .Include(p => p.PersonalDataDescriptionLines.Where(p => p.ApplicationLanguage.Code == type.ToString().ToLower()))
                 .FirstOrDefaultAsync();
 
             return new BasicPersonalDataResponse
@@ -38,7 +39,8 @@ namespace MySiteWebApi.Infrastructure.Database.Queries
                     LinkedIn = p.LinkedIn,
                     Residance = p.Residance,
                     Email = p.Email,
-                    Phone = p.Phone
+                    Phone = p.Phone,
+                    Adress = p.Addres
                 })
                 .FirstOrDefaultAsync();
     }

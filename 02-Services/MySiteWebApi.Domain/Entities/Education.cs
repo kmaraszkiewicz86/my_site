@@ -22,6 +22,10 @@ namespace MySiteWebApi.Domain.Entities
 		[Required]
 		public Resume Resume { get; set; }
 
-		public IEnumerable<EducationDescriptionLine> EducationDescriptionLines { get; set; }
+		public int ApplicationLanguageId { get; set; }
+
+        public ApplicationLanguage ApplicationLanguage { get; set; }
+
+        public IEnumerable<EducationDescriptionLine> EducationDescriptionLines { get; set; }
 	}
 }

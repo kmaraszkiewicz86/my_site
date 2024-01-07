@@ -14,6 +14,20 @@ namespace MySiteWebApi.Infrastructure.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "ApplicationLanguage",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Code = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ApplicationLanguage", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "AspNetRoles",
                 columns: table => new
                 {
@@ -223,11 +237,18 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Line = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PersonalDataId = table.Column<int>(type: "int", nullable: false),
+                    ApplicationLanguageId = table.Column<int>(type: "int", nullable: false),
                     Priority = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_PersonalDataDescriptionLines", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_PersonalDataDescriptionLines_ApplicationLanguage_ApplicationLanguageId",
+                        column: x => x.ApplicationLanguageId,
+                        principalTable: "ApplicationLanguage",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_PersonalDataDescriptionLines_PersonalData_PersonalDataId",
                         column: x => x.PersonalDataId,
@@ -270,11 +291,18 @@ namespace MySiteWebApi.Infrastructure.Migrations
                     StartYear = table.Column<int>(type: "int", nullable: false),
                     EndYear = table.Column<int>(type: "int", nullable: true),
                     ResumeId = table.Column<int>(type: "int", nullable: false),
+                    ApplicationLanguageId = table.Column<int>(type: "int", nullable: false),
                     Priority = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Educations", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Educations_ApplicationLanguage_ApplicationLanguageId",
+                        column: x => x.ApplicationLanguageId,
+                        principalTable: "ApplicationLanguage",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Educations_Resumes_ResumeId",
                         column: x => x.ResumeId,
@@ -317,11 +345,18 @@ namespace MySiteWebApi.Infrastructure.Migrations
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Level = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ResumeId = table.Column<int>(type: "int", nullable: false),
+                    ApplicationLanguageId = table.Column<int>(type: "int", nullable: false),
                     Priority = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Language", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Language_ApplicationLanguage_ApplicationLanguageId",
+                        column: x => x.ApplicationLanguageId,
+                        principalTable: "ApplicationLanguage",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Language_Resumes_ResumeId",
                         column: x => x.ResumeId,
@@ -384,17 +419,23 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Line = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     EducationId = table.Column<int>(type: "int", nullable: false),
+                    ApplicationLanguageId = table.Column<int>(type: "int", nullable: false),
                     Priority = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_EducationDescriptionLines", x => x.Id);
                     table.ForeignKey(
+                        name: "FK_EducationDescriptionLines_ApplicationLanguage_ApplicationLanguageId",
+                        column: x => x.ApplicationLanguageId,
+                        principalTable: "ApplicationLanguage",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
                         name: "FK_EducationDescriptionLines_Educations_EducationId",
                         column: x => x.EducationId,
                         principalTable: "Educations",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -405,11 +446,18 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Line = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ExpirienceId = table.Column<int>(type: "int", nullable: false),
+                    ApplicationLanguageId = table.Column<int>(type: "int", nullable: false),
                     Priority = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_ExpirienceDescriptionLines", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ExpirienceDescriptionLines_ApplicationLanguage_ApplicationLanguageId",
+                        column: x => x.ApplicationLanguageId,
+                        principalTable: "ApplicationLanguage",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_ExpirienceDescriptionLines_Expiriences_ExpirienceId",
                         column: x => x.ExpirienceId,
@@ -426,17 +474,33 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Line = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ProjectId = table.Column<int>(type: "int", nullable: false),
+                    ApplicationLanguageId = table.Column<int>(type: "int", nullable: false),
                     Priority = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_ProjectDescriptionLine", x => x.Id);
                     table.ForeignKey(
+                        name: "FK_ProjectDescriptionLine_ApplicationLanguage_ApplicationLanguageId",
+                        column: x => x.ApplicationLanguageId,
+                        principalTable: "ApplicationLanguage",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
                         name: "FK_ProjectDescriptionLine_Project_ProjectId",
                         column: x => x.ProjectId,
                         principalTable: "Project",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.InsertData(
+                table: "ApplicationLanguage",
+                columns: new[] { "Id", "Code", "Name" },
+                values: new object[,]
+                {
+                    { 1, "en", "English" },
+                    { 2, "pl", "Polski" }
                 });
 
             migrationBuilder.InsertData(
@@ -447,7 +511,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "PersonalData",
                 columns: new[] { "Id", "Addres", "Age", "Email", "GitHub", "LinkedIn", "MainDescription", "Name", "Phone", "PhotoPath", "Residance" },
-                values: new object[] { 1, "Poznan", 37, "kmaraszkiewicz86@gmail.com", "https://gitlab.com/kmaraszkiewicz86\n https://gitlab.com/kmaraszkiewicz861", "https://www.linkedin.com/in/krzysztof-m-86b02a67", "I'm Fullstack Developer", "Krzysztof Maraszkiewicz", "+48 693 699 809", "main_photo.jpg", "Poland" });
+                values: new object[] { 1, "Poznań", 37, "kmaraszkiewicz86@gmail.com", "https://gitlab.com/kmaraszkiewicz86\n https://gitlab.com/kmaraszkiewicz861", "https://www.linkedin.com/in/krzysztof-m-86b02a67", "Fullstack Developer", "Krzysztof Maraszkiewicz", "+48 693 699 809", "main_photo.jpg", "Poland" });
 
             migrationBuilder.InsertData(
                 table: "Resumes",
@@ -456,11 +520,13 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
             migrationBuilder.InsertData(
                 table: "Educations",
-                columns: new[] { "Id", "EndYear", "Priority", "ResumeId", "SchoolName", "SpecializationName", "StartYear" },
+                columns: new[] { "Id", "ApplicationLanguageId", "EndYear", "Priority", "ResumeId", "SchoolName", "SpecializationName", "StartYear" },
                 values: new object[,]
                 {
-                    { 1, 2011, 1, 1, "Collegium Da Vinci", "Web Technologies", 2007 },
-                    { 2, 2007, 2, 1, "Apedukacja", "Computer Graphics", 2006 }
+                    { 1, 1, 2011, 1, 1, "Collegium Da Vinci, Bachelor of Engineering", "Web Technologies", 2007 },
+                    { 2, 1, 2007, 2, 1, "Apedukacja", "Computer Graphics", 2006 },
+                    { 3, 2, 2011, 1, 1, "Collegium Da Vinci", "Technologie internetowe", 2007 },
+                    { 4, 2, 2007, 2, 1, "Apedukacja", "Grafika komputerowa", 2006 }
                 });
 
             migrationBuilder.InsertData(
@@ -478,8 +544,14 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
             migrationBuilder.InsertData(
                 table: "Language",
-                columns: new[] { "Id", "Level", "Name", "Priority", "ResumeId" },
-                values: new object[] { 1, "B2", "English", 1, 1 });
+                columns: new[] { "Id", "ApplicationLanguageId", "Level", "Name", "Priority", "ResumeId" },
+                values: new object[,]
+                {
+                    { 1, 1, "B2", "English", 1, 1 },
+                    { 2, 1, "C2", "Polish", 2, 1 },
+                    { 3, 2, "B2", "Angielski", 1, 1 },
+                    { 4, 2, "C2", "Polski", 2, 1 }
+                });
 
             migrationBuilder.InsertData(
                 table: "MainRoles",
@@ -493,15 +565,21 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
             migrationBuilder.InsertData(
                 table: "PersonalDataDescriptionLines",
-                columns: new[] { "Id", "Line", "PersonalDataId", "Priority" },
+                columns: new[] { "Id", "ApplicationLanguageId", "Line", "PersonalDataId", "Priority" },
                 values: new object[,]
                 {
-                    { 1, "I am a passionate full-stack developer working with .NET technologies. I love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.", 1, 1 },
-                    { 2, "I develop logic using APIs and the .NET framework. I have the skills to build applications from .NET 4 to .NET 8.", 1, 2 },
-                    { 3, "I create user interfaces using technologies such as Blazor, Angular, Xamarin Forms/MAUI, and React.", 1, 4 },
-                    { 4, "I have skills in using Onion, Microservice, or Monolithic architecture patterns and applying them with MVVM, MVC, and Restful API. Additionally, I use the Mediator and CQRS approach to build clean code applications. I have knowledge in building architectures using Domain-Driven Design.", 1, 5 },
-                    { 5, "I have knowledge in deploying services and applications in Azure or IIS servers. I know how to use .NET tools for deployment, and I am also familiar with configuring CI/CD.", 1, 6 },
-                    { 6, "I use xUnit, NUnit, and tools like Selenium, as well as .NET packages like NSubstitute and Moq, to create good unit tests and integration tests for .NET applications.", 1, 7 }
+                    { 1, 1, "I am a passionate full-stack developer working with .NET technologies. I love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.", 1, 1 },
+                    { 2, 1, "I develop logic using APIs and the .NET framework. I have the skills to build applications from .NET 4 to .NET 8.", 1, 2 },
+                    { 3, 1, "I create user interfaces using technologies such as Blazor, Angular, Xamarin Forms/MAUI, and React.", 1, 4 },
+                    { 4, 1, "I have skills in using Onion, Microservice, or Monolithic architecture patterns and applying them with MVVM, MVC, and Restful API. Additionally, I use the Mediator and CQRS approach to build clean code applications. I have knowledge in building architectures using Domain-Driven Design.", 1, 5 },
+                    { 5, 1, "I have knowledge in deploying services and applications in Azure or IIS servers. I know how to use .NET tools for deployment, and I am also familiar with configuring CI/CD.", 1, 6 },
+                    { 6, 1, "I use xUnit, NUnit, and tools like Selenium, as well as .NET packages like NSubstitute and Moq, to create good unit tests and integration tests for .NET applications.", 1, 7 },
+                    { 7, 2, "Jestem programistą full-stack pracującym z technologiami .net. Uwielbiam uczyć się nowych technologi, głównie w obrębie .NET jednak jestem również zainteresowany nauką technologi UI takich jak JavaScript/TypeScript oraz baz danych np. SQL Server lub Oracle.", 1, 1 },
+                    { 8, 2, "Tworze logike z wykorzystaniem API używając .net framework. Mam doświadczenie w budowaniu aplikacji w .net ode wersji 4 do 8", 1, 2 },
+                    { 9, 2, "Tworze interfejs użytkownika używając technologi takich jak Blazor, Angular, React oraz Xamarin Form/MAUI", 1, 4 },
+                    { 10, 2, "Mam doświadczenie w używaniu architektury takiej jak architektury monolitycznej, architektury mikroserwisu, onion oraz hexagonal, które współpracują z MVVM, MVC oraz Restful API. Dodatkowo, używam wzroca Mediator wraz z CQRS do budowania aplikacji w konwencji Clean Code z wykorzystaniem Domain-Driven Design.", 1, 5 },
+                    { 11, 2, "Posiadam wiedze w publikowaniu serwisów oraz aplikacji z wykorzystaniem Azure oraz IIS. Wiem jak używać narzędzi takich do publikowania .net, oraz znam narzędzia CI/CD", 1, 6 },
+                    { 12, 2, "Używan xUnit, NUnit oraz narzędzi takich jak Selenium, jak również paczek .net takich jak Moq albo NSubstitute do tworzenia dobrych testów jednostkowych oraz testów integracyjnych dla aplikacji .net", 1, 7 }
                 });
 
             migrationBuilder.InsertData(
@@ -565,67 +643,117 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
             migrationBuilder.InsertData(
                 table: "EducationDescriptionLines",
-                columns: new[] { "Id", "EducationId", "Line", "Priority" },
-                values: new object[] { 1, 1, "BBA degree with a focus on IT specialist courses", 1 });
+                columns: new[] { "Id", "ApplicationLanguageId", "EducationId", "Line", "Priority" },
+                values: new object[,]
+                {
+                    { 1, 1, 1, "Bachelor of Engineering degree with a focus on IT specialist and programming courses", 1 },
+                    { 2, 2, 3, "Tytuł inżyniera wraz z pozyskiwaniem wiedzy na tematy IT i programownia", 1 }
+                });
 
             migrationBuilder.InsertData(
                 table: "ExpirienceDescriptionLines",
-                columns: new[] { "Id", "ExpirienceId", "Line", "Priority" },
+                columns: new[] { "Id", "ApplicationLanguageId", "ExpirienceId", "Line", "Priority" },
                 values: new object[,]
                 {
-                    { 1, 1, "Develop APIs using REST constraints and utilize Swagger to create a testing UI.", 1 },
-                    { 2, 1, "Create an application using Entity Framework Core to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.", 2 },
-                    { 3, 1, "Manage applications using the Domain-Driven Design (DDD) pattern and apply it with the Model-View-Controller (MVC) approach, along with the Command Query Responsibility Segregation (CQRS) pattern using the Mediator pattern.", 3 },
-                    { 4, 1, "Create user interfaces using Angular and Blazor technologies, additionally incorporating CSS or SCSS styling conventions.", 4 },
-                    { 5, 1, "Develop unit tests and integration tests using nUnit, Moq, and NSubstitute packages.", 5 },
-                    { 6, 1, "Deploy applications on Azure using CI/CD and Docker Compose.", 6 },
-                    { 7, 1, "Utilize Azure services such as Blob Storage, Tables, Queues, App Services, Azure Functions with Event Hub, and Azure Key Vault.", 7 },
-                    { 8, 1, "Create databases using Sqlite and SQL Server.", 8 },
-                    { 9, 1, "Use English every day in team meetings, such as daily stand-ups, planning sessions, retrospectives, etc.", 9 },
-                    { 10, 1, "Provide support and feedback including refactoring, code reviews and collaborative problem analysis.", 10 },
-                    { 11, 1, "Work with Azure DevOps and Git for Scrum/Agile development.", 11 },
-                    { 12, 2, "Created autonomic system for transport materials in tire factory that uses autonomic vehicles", 1 },
-                    { 13, 1, "Created an application using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Created database schemas using Entity Framework migrations.", 2 },
-                    { 14, 2, "Developed a backend application using RESTful API and WCF. Additional using the CQRS architecture.", 3 },
-                    { 15, 2, "Created integration tests using Selenium to test the user interface.", 4 },
-                    { 16, 2, "Developed integration tests to test API endpoints and SQL procedures in SQL Server.", 5 },
-                    { 17, 2, "Developed services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.", 6 },
-                    { 18, 2, "Created logic in functions/procedures using SQL Server and Oracle databases.", 7 },
-                    { 19, 2, "Developed a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.", 8 },
-                    { 20, 2, "Created mobile applications using Xamarin Forms and MAUI technologies.", 9 },
-                    { 21, 2, "Created user interfaces using Angular, Blazor, and React.", 10 },
-                    { 22, 2, "Created unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.", 11 },
-                    { 23, 2, "Created desktop applications using MVVM and XAML views.", 12 },
-                    { 24, 2, "Created a system infrastructure model and plan functionalities using UML languages.", 13 },
-                    { 25, 1, "Provided support and feedback including refactoring, code reviews and collaborative problem analysis.", 14 },
-                    { 26, 1, "Worked with Azure DevOps and Git for Scrum/Agile development.", 15 },
-                    { 27, 3, "Created parsers to automatically fetch data from the history on bank websites and send it further to the payment system.", 1 },
-                    { 28, 3, "Created logic to work with external APIs.", 2 },
-                    { 29, 3, "Developed a ticket system for theaters.", 3 },
-                    { 30, 3, "Created applications to print receipts through a payment terminal.", 4 },
-                    { 31, 4, "Created websites using the PHP language and the .NET framework.", 1 },
-                    { 32, 4, "Developed applications for the annual budget for city halls.", 2 },
-                    { 33, 5, "Created functionalities for applications that help shift managers work with subordinates in a call center company.", 1 }
+                    { 1, 1, 1, "Develop APIs using REST constraints and utilize Swagger to create a testing UI for API", 1 },
+                    { 2, 1, 1, "Create applications using Entity Framework Core to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.", 2 },
+                    { 3, 1, 1, "Manage applications using the Domain-Driven Design (DDD) pattern and apply it with the Model-View-Controller (MVC) approach, along with the Command Query Responsibility Segregation (CQRS) pattern using the Mediator pattern.", 3 },
+                    { 4, 1, 1, "Create user interfaces using Angular and Blazor technologies, additionally incorporating CSS or SCSS styling conventions.", 4 },
+                    { 5, 1, 1, "Develop unit tests and integration tests using nUnit, Moq, and NSubstitute packages.", 5 },
+                    { 6, 1, 1, "Deploy applications on Azure using CI/CD and Docker Compose.", 6 },
+                    { 7, 1, 1, "Utilize Azure services such as Blob Storage, Tables, Queues, App Services, Azure Functions with Event Hub, and Azure Key Vault.", 7 },
+                    { 8, 1, 1, "Create databases using Sqlite and SQL Server.", 8 },
+                    { 9, 1, 1, "Use English every day in team meetings, such as daily stand-ups, planning sessions, retrospectives, etc.", 9 },
+                    { 10, 1, 1, "Provide support and feedback including refactoring, code reviews and collaborative problem analysis.", 10 },
+                    { 11, 1, 1, "Work with Azure DevOps and Git for Scrum/Agile development.", 11 },
+                    { 12, 1, 2, "Created autonomic system for transport materials in tire factory that uses autonomic vehicles", 1 },
+                    { 13, 1, 1, "Created applications using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Created database schemas using Entity Framework migrations.", 2 },
+                    { 14, 1, 2, "Developed backend applications using RESTful API and WCF. Additional using the CQRS architecture.", 3 },
+                    { 15, 1, 2, "Created integration tests using Selenium to test the user interface.", 4 },
+                    { 16, 1, 2, "Developed integration tests to test API endpoints and SQL procedures in SQL Server.", 5 },
+                    { 17, 1, 2, "Developed services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.", 6 },
+                    { 18, 1, 2, "Created logic in functions/procedures using SQL Server and Oracle databases.", 7 },
+                    { 19, 1, 2, "Developed a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.", 8 },
+                    { 20, 1, 2, "Created mobile applications using Xamarin Forms and MAUI technologies.", 9 },
+                    { 21, 1, 2, "Created user interfaces using Angular, Blazor, and React.", 10 },
+                    { 22, 1, 2, "Created unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.", 11 },
+                    { 23, 1, 2, "Created desktop applications using MVVM and XAML views.", 12 },
+                    { 24, 1, 2, "Created a system infrastructure model and plan functionalities using UML languages.", 13 },
+                    { 25, 1, 1, "Provided support and feedback including refactoring, code reviews and collaborative problem analysis.", 14 },
+                    { 26, 1, 1, "Worked with Azure DevOps and Git for Scrum/Agile development.", 15 },
+                    { 27, 1, 3, "Created parsers to automatically fetch data from the history on bank websites and send it further to the payment system.", 1 },
+                    { 28, 1, 3, "Created logic to work with external APIs.", 2 },
+                    { 29, 1, 3, "Developed a ticket system for theaters.", 3 },
+                    { 30, 1, 3, "Created applications to print receipts through a payment terminal.", 4 },
+                    { 31, 1, 4, "Created websites using the PHP language and the .NET framework.", 1 },
+                    { 32, 1, 4, "Developed applications for the annual budget for city halls.", 2 },
+                    { 33, 1, 5, "Created functionalities for applications that help shift managers work with subordinates in a call center company.", 1 },
+                    { 34, 2, 1, "Tworzenie API przy pomocy Rest oraz używania technologi Swagger do tworzenia podstawowego widoku listy akcji w API", 1 },
+                    { 35, 2, 1, "Tworzenie aplikcaji używając Entity Framework Core oraz Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. Tworzenie schematów baz danych używająć migracji Entity Framework", 2 },
+                    { 36, 2, 1, "Rozszerzanie logiki w aplikacjach używająć wzorca MVC z wzorcami Domain-Driven Design (DDD) oraz Commnad Query Responsibility Segregation (CQRS) z użyciem biblioteki Mediatr (wzorzec Mediator)", 3 },
+                    { 37, 2, 1, "Tworzenie interfejsu UI za pomocą Angulara lub technologi Blazor, dodatkowy używając stylowania w konwencji CSS, SCSS", 4 },
+                    { 38, 2, 1, "Tworzenie unit testów oraz testów integracyjnych używajać nUnit, xUnit, MSTest oraz bibliotek takich jak Moq, NSubstitute", 5 },
+                    { 39, 2, 1, "Wdrażać aplikacje na Azure za pomocą CI/CD oraz Docker Compose", 6 },
+                    { 40, 2, 1, "Korzystanie z serwisów Azure takich jak Blob Storage, Tables, Queues, App Services, Azure Functions z Event Hub oraz Azure Key Vault", 7 },
+                    { 41, 2, 1, "Tworzenie baz danych używajać Sqlite oraz Sql Server.", 8 },
+                    { 42, 2, 1, "Używanie angielskiego w codziennej komunikacji podczas spotkań takich jak daily, stand-ups, sesji planowania, retrospectives itp.", 9 },
+                    { 43, 2, 1, "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.", 10 },
+                    { 44, 2, 1, "Praca z system kontroli wersji Git w metodologi Scrum/Agile.", 11 },
+                    { 45, 2, 2, "Tworzenie autonimicznego systemu dla logiki transportowania materiałów w fabryce tworzącej koła samochodowe, które są dostarczane przez autonomiczne wóżki", 1 },
+                    { 46, 2, 1, "Tworzenie aplikcaji używając Entity Framework Core orez Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. Tworznie schematów baz danych używająć migracji Entity Framework", 2 },
+                    { 47, 2, 2, "Tworzenie aplikacji używająć RESTful API oraz WCF. Dodatkowo używajac architektury CQRS.", 3 },
+                    { 48, 2, 2, "Tworzenie testów integracyjnych korzystająć z Selenium do testowana interfejsu użytkownika.", 4 },
+                    { 49, 2, 2, "Tworzenie testów integracyjnych do testowania ackji API oraz dla procedur Sql Server.", 5 },
+                    { 50, 2, 2, "Tworzenie serwisów korzystająć z serwisów Azure takich jak Blob Storage, Azure Functions wraz z Event Hub, Service Fabric oraz Azure Key Vaults.", 6 },
+                    { 51, 2, 2, "Tworzenie logiki w funkcjach / procedurach Sql dla baz danych: Sql Server oraz Oracle.", 7 },
+                    { 52, 2, 2, "Tworznie architektury mikroserwisowej do komunikacji pomiędzy systemem fabryki z autonomicznymi wózkami poprzez wewnętrzne API oraz do tworzenie architektury mikroserwisowej dla miedzynarodowej aplikacji.", 8 },
+                    { 53, 2, 2, "Tworzenie aplikacji mobilnych używająć Xamarin Form oraz technologi MAUI.", 9 },
+                    { 54, 2, 2, "Tworzenie interfejsu użytkownika używając Angulara, Blazor oraz React", 10 },
+                    { 55, 2, 2, "Tworzenie unit testów używająć MSTest, NUnit oraz paczek NuGet takich jak Moq, NSubstitute itp.", 11 },
+                    { 56, 2, 2, "Tworzenie aplikacji desktopowych używajac MVVM oraz widoków XAML.", 12 },
+                    { 57, 2, 2, "Tworzenie modelu infratruktury systemowej oraz planu funkcjonalności używając języka UML.", 13 },
+                    { 58, 2, 1, "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.", 14 },
+                    { 59, 2, 1, "Praca z Azure DevOps oraz systemem kontroli wersji Git", 15 },
+                    { 60, 2, 3, "Tworzenie automatycznych parserów do pobierania danych z histori ze stron bankowych oraz wysyłanie tych danych do wewnętrznego systemu płatniczego.", 1 },
+                    { 61, 2, 3, "Tworzenie logiki do pracy z zewnętrznymi systemami API.", 2 },
+                    { 62, 2, 3, "Tworzenie systemów biletowych dla teatrów.", 3 },
+                    { 63, 2, 3, "Tworzenie aplikacji do drukowania biletów poprzez terminal płatniczy.", 4 },
+                    { 64, 2, 4, "Tworzenie stron internetowych uzywając PHP oraz framework .net", 1 },
+                    { 65, 2, 4, "Tworzenie aplikacji dla planowania budżetu dla urzędów miejskich.", 2 },
+                    { 66, 2, 5, "Tworzenie funkcjonalności dla aplikacji, które pomagają kierownikom zmian zarządzać podwładnymi w centrach telefonicznych.", 1 }
                 });
 
             migrationBuilder.InsertData(
                 table: "ProjectDescriptionLine",
-                columns: new[] { "Id", "Line", "Priority", "ProjectId" },
+                columns: new[] { "Id", "ApplicationLanguageId", "Line", "Priority", "ProjectId" },
                 values: new object[,]
                 {
-                    { 1, "Developed an application for adding foreign language words and utilize the possibility to learn them through tests within the application.", 1, 1 },
-                    { 2, "Exams are randomized based on conditions such as when the user last answered a word and how many times the user has correctly answered that word.", 2, 1 },
-                    { 3, "The application was created twice. The first version was coded with Swift, and the second one was developed using MAUI and Entity Framework Core.", 3, 1 },
-                    { 4, "A simple application with a daily and weekly calendar, providing the option to mark a day as 'sugar-free.'", 1, 2 },
-                    { 5, "A website for displaying a list of jobs with the ability to create exams and conduct online interviews with selected job candidates.", 1, 3 },
-                    { 6, "Developed Facebook integration for the login process.", 2, 3 },
-                    { 7, "Developed an invoice module for creating PDFs.", 3, 3 },
-                    { 8, "Developed logic for fetching SMS from a mobile SIM card.", 1, 4 },
-                    { 9, "Developed logic to send SMS messages at specific time intervals.", 2, 4 },
-                    { 10, "Developed a website to display a list of the most popular restaurants in Polish cities.", 1, 5 },
-                    { 11, "Developed logic for adding restaurants and implement ordering based on user ratings.", 2, 5 },
-                    { 12, "Developed authorization and authentication.", 3, 5 },
-                    { 13, "Develop a website to display a list of clothes and add the possibility to manage this list with user authentication and authorization.", 1, 6 }
+                    { 1, 1, "Developed an application for adding foreign language words and utilize the possibility to learn them through tests within the application.", 1, 1 },
+                    { 2, 1, "Exams are randomized based on conditions such as when the user last answered a word and how many times the user has correctly answered that word.", 2, 1 },
+                    { 3, 1, "The application was created twice. The first version was coded with Swift, and the second one was developed using MAUI and Entity Framework Core.", 3, 1 },
+                    { 4, 2, "Tworzenie aplikacji do dodawania słów w obcym języku oraz dodanie testów, gdzie użytkownik może przetestować swój poziom wiedzy.", 1, 1 },
+                    { 5, 2, "Testy są losowane wraz z waunkami takimi jak data ostatniej poprawnej odpowiedzi oraz ile razy użytkownik odpowiedział poprawnie na dane słowo", 2, 1 },
+                    { 6, 2, "Aplikacja została stworzona w wersji z użyciem języka Swift oraz z wykorzystaniem biblioteki MAUI wraz z użyciem Entity Framework Core.", 3, 1 },
+                    { 7, 1, "A simple application with a daily and weekly calendar, providing the option to mark a day as 'sugar-free.'", 1, 2 },
+                    { 8, 2, "Prosta aplikacja napisana w Xamarin Forms zwierająca kalendarz pozwalający oznaczać dni bez spożywania cukru.", 1, 2 },
+                    { 9, 1, "A website for displaying a list of jobs with the ability to create exams and conduct online interviews with selected job candidates.", 1, 3 },
+                    { 10, 1, "Developed Facebook integration for the login process.", 2, 3 },
+                    { 11, 1, "Developed an invoice module for creating PDFs.", 3, 3 },
+                    { 12, 2, "Strona internetowa wyświetlająca liste ofert pracy z możliwością dodawania testów rekrutacyjnych oraz prowadzenia rozmów kwalifikacyjnych online dla wybranych kandydatów.", 1, 3 },
+                    { 13, 2, "Tworzenie integracji z Facebook dla potrzeb logowania do portalu", 2, 3 },
+                    { 14, 2, "Tworzenie logiki umożliwiającej drukowanie faktur w formacie pdf.", 3, 3 },
+                    { 15, 1, "Developed logic for fetching SMS from a mobile SIM card.", 1, 4 },
+                    { 16, 1, "Developed logic to send SMS messages at specific time intervals.", 2, 4 },
+                    { 17, 2, "Tworzenie logiki do pobierania sms z telefonu z systemem android.", 1, 4 },
+                    { 18, 2, "Tworzenie logiki do wysyłania SMS z telefonu z system android.", 2, 4 },
+                    { 19, 1, "Developed a website to display a list of the most popular restaurants in Polish cities.", 1, 5 },
+                    { 20, 1, "Developed logic for adding restaurants and implement ordering based on user ratings.", 2, 5 },
+                    { 21, 1, "Developed authorization and authentication.", 3, 5 },
+                    { 22, 2, "Tworzenie strony zawierającej liste najbardziej popularnych restauracji w polskich miastach, z możliwościa zarzadzania listą resturacji.", 1, 5 },
+                    { 23, 2, "Tworzenie logiki sortowania restauracji bazującej na ocenach użytkownika.", 2, 5 },
+                    { 24, 2, "Tworzenie autoryzacji oraz autentykacji użytkownika w aplikacji.", 3, 5 },
+                    { 25, 1, "Develop a website to display a list of clothes and add the possibility to manage this list with user authentication and authorization.", 1, 6 },
+                    { 26, 2, "Tworzenie strony internetowej zawierającej list ubrań oraz mozliwość zarządzania listą wraz z sortowanie, filtrowaniem oraz autoryzacja i autentykacją", 1, 6 }
                 });
 
             migrationBuilder.CreateIndex(
@@ -668,6 +796,11 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_EducationDescriptionLines_ApplicationLanguageId",
+                table: "EducationDescriptionLines",
+                column: "ApplicationLanguageId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_EducationDescriptionLines_EducationId",
                 table: "EducationDescriptionLines",
                 column: "EducationId");
@@ -678,6 +811,11 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 column: "Priority");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Educations_ApplicationLanguageId",
+                table: "Educations",
+                column: "ApplicationLanguageId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Educations_Priority",
                 table: "Educations",
                 column: "Priority");
@@ -686,6 +824,11 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 name: "IX_Educations_ResumeId",
                 table: "Educations",
                 column: "ResumeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ExpirienceDescriptionLines_ApplicationLanguageId",
+                table: "ExpirienceDescriptionLines",
+                column: "ApplicationLanguageId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ExpirienceDescriptionLines_ExpirienceId",
@@ -708,6 +851,11 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 column: "ResumeId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Language_ApplicationLanguageId",
+                table: "Language",
+                column: "ApplicationLanguageId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Language_Priority",
                 table: "Language",
                 column: "Priority");
@@ -728,6 +876,11 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 column: "Priority");
 
             migrationBuilder.CreateIndex(
+                name: "IX_PersonalDataDescriptionLines_ApplicationLanguageId",
+                table: "PersonalDataDescriptionLines",
+                column: "ApplicationLanguageId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_PersonalDataDescriptionLines_PersonalDataId",
                 table: "PersonalDataDescriptionLines",
                 column: "PersonalDataId");
@@ -746,6 +899,11 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 name: "IX_Project_ResumeId",
                 table: "Project",
                 column: "ResumeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ProjectDescriptionLine_ApplicationLanguageId",
+                table: "ProjectDescriptionLine",
+                column: "ApplicationLanguageId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProjectDescriptionLine_Priority",
@@ -837,6 +995,9 @@ namespace MySiteWebApi.Infrastructure.Migrations
 
             migrationBuilder.DropTable(
                 name: "PersonalData");
+
+            migrationBuilder.DropTable(
+                name: "ApplicationLanguage");
 
             migrationBuilder.DropTable(
                 name: "Resumes");

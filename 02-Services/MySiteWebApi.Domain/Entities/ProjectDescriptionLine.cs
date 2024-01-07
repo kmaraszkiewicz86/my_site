@@ -7,5 +7,9 @@
 		public string Line { get; set; }
 
 		public int ProjectId { get; set; }
-	}
+
+        public int ApplicationLanguageId { get; set; }
+
+        public ApplicationLanguage ApplicationLanguage { get; set; }
+    }
 }

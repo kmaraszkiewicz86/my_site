@@ -3,7 +3,7 @@ using MySiteWebApi.Domain.Entities;
 
 namespace MySiteWebApi.Infrastructure.Database.Configurations
 {
-	public class PersonalDataModelBuilderHelper :
+    public class PersonalDataModelBuilderHelper :
 		ModelBuilderHelper<PersonalData, PersonalDataModelBuilderHelper>
 	{
 		private List<Service> _services;
@@ -106,6 +106,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					Id = id++,
 					Line = "I am a passionate full-stack developer working with .NET technologies. I love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.",
 					PersonalDataId = _entities.First().Id,
+					ApplicationLanguageId = 1,
 					Priority = 1
 				},
 				new PersonalDataDescriptionLine
@@ -113,19 +114,22 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					Id = id++,
 					Line = "I develop logic using APIs and the .NET framework. I have the skills to build applications from .NET 4 to .NET 8.",
 					PersonalDataId = _entities.First().Id,
-					Priority = 2
+                    ApplicationLanguageId = 1,
+                    Priority = 2
 				}, new PersonalDataDescriptionLine
 				{
 					Id = id++,
 					Line = "I create user interfaces using technologies such as Blazor, Angular, Xamarin Forms/MAUI, and React.",
 					PersonalDataId = _entities.First().Id,
-					Priority = 4
+                    ApplicationLanguageId = 1,
+                    Priority = 4
 				},
                 new PersonalDataDescriptionLine
                 {
                     Id = id++,
                     Line = "I have skills in using Onion, Microservice, or Monolithic architecture patterns and applying them with MVVM, MVC, and Restful API. Additionally, I use the Mediator and CQRS approach to build clean code applications. I have knowledge in building architectures using Domain-Driven Design.",
                     PersonalDataId = _entities.First().Id,
+                    ApplicationLanguageId = 1,
                     Priority = 5
                 },
                 new PersonalDataDescriptionLine
@@ -133,18 +137,76 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 					Id = id++,
 					Line = "I have knowledge in deploying services and applications in Azure or IIS servers. I know how to use .NET tools for deployment, and I am also familiar with configuring CI/CD.",
 					PersonalDataId = _entities.First().Id,
-					Priority = 6
+                    ApplicationLanguageId = 1,
+                    Priority = 6
 				},
                 new PersonalDataDescriptionLine
                 {
                     Id = id++,
                     Line = "I use xUnit, NUnit, and tools like Selenium, as well as .NET packages like NSubstitute and Moq, to create good unit tests and integration tests for .NET applications.",
                     PersonalDataId = _entities.First().Id,
+                    ApplicationLanguageId = 1,
                     Priority = 7
                 }
             };
 
-			_modelBuilder.Entity<PersonalDataDescriptionLine>().HasIndex(c => c.Priority);
+            _personalDataDescriptions.AddRange(new List<PersonalDataDescriptionLine>
+            {
+                new PersonalDataDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Jestem programistą full-stack pracującym z technologiami .net. Uwielbiam uczyć się nowych technologi, " +
+						"głównie w obrębie .NET jednak jestem również zainteresowany nauką technologi UI takich jak JavaScript/TypeScript " +
+						"oraz baz danych np. SQL Server lub Oracle.",
+                    PersonalDataId = _entities.First().Id,
+                    ApplicationLanguageId = 2,
+                    Priority = 1
+                },
+                new PersonalDataDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Tworze logike z wykorzystaniem API używając .net framework. Mam doświadczenie w budowaniu aplikacji w .net ode wersji 4 do 8",
+                    PersonalDataId = _entities.First().Id,
+                    ApplicationLanguageId = 2,
+                    Priority = 2
+                }, new PersonalDataDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Tworze interfejs użytkownika używając technologi takich jak Blazor, Angular, React oraz Xamarin Form/MAUI",
+                    PersonalDataId = _entities.First().Id,
+                    ApplicationLanguageId = 2,
+                    Priority = 4
+                },
+                new PersonalDataDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Mam doświadczenie w używaniu architektury takiej jak architektury monolitycznej, architektury mikroserwisu, onion oraz hexagonal, " +
+						"które współpracują z MVVM, MVC oraz Restful API. " +
+						"Dodatkowo, używam wzroca Mediator wraz z CQRS do budowania aplikacji w konwencji Clean Code z wykorzystaniem Domain-Driven Design.",
+                    PersonalDataId = _entities.First().Id,
+                    ApplicationLanguageId = 2,
+                    Priority = 5
+                },
+                new PersonalDataDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Posiadam wiedze w publikowaniu serwisów oraz aplikacji z wykorzystaniem Azure oraz IIS. Wiem jak używać narzędzi takich do publikowania .net, oraz znam narzędzia CI/CD",
+                    PersonalDataId = _entities.First().Id,
+                    ApplicationLanguageId = 2,
+                    Priority = 6
+                },
+                new PersonalDataDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Używan xUnit, NUnit oraz narzędzi takich jak Selenium, jak również paczek .net takich jak Moq albo " +
+						"NSubstitute do tworzenia dobrych testów jednostkowych oraz testów integracyjnych dla aplikacji .net",
+                    PersonalDataId = _entities.First().Id,
+                    ApplicationLanguageId = 2,
+                    Priority = 7
+                }
+            });
+
+            _modelBuilder.Entity<PersonalDataDescriptionLine>().HasIndex(c => c.Priority);
 			MapEntities(_personalDataDescriptions);
 
 			return this;
@@ -156,11 +218,11 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 			{
 				Id = 1,
 				Name = "Krzysztof Maraszkiewicz",
-				MainDescription = "I'm Fullstack Developer",
+				MainDescription = "Fullstack Developer",
 				PhotoPath = "main_photo.jpg",
 				Age = 37,
 				Residance = "Poland",
-				Addres = "Poznan",
+				Addres = "Poznań",
 				Email = "kmaraszkiewicz86@gmail.com",
 				Phone = "+48 693 699 809",
 				GitHub = "https://gitlab.com/kmaraszkiewicz86\n https://gitlab.com/kmaraszkiewicz861",

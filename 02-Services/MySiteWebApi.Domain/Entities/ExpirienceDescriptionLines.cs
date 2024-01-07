@@ -10,5 +10,8 @@
 
 		public Expirience Education { get; set; }
 
-	}
+        public int ApplicationLanguageId { get; set; }
+
+        public ApplicationLanguage ApplicationLanguage { get; set; }
+    }
 }

@@ -35,7 +35,9 @@ namespace MySiteWebApi.Infrastructure.Database.DatabaseContexts
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
 		{
-			new PersonalDataModelBuilderHelper(modelBuilder)
+			modelBuilder.ApplyConfiguration(new EducationDescriptionLineEntityTypeConfiguration());
+
+            new PersonalDataModelBuilderHelper(modelBuilder)
 				.AddBasicData()
 				.AddMainRoles()
 				.AddPersonalDataDescriptionLines()
@@ -43,7 +45,8 @@ namespace MySiteWebApi.Infrastructure.Database.DatabaseContexts
 				.Build();
 
 			new ResumeModelBuilderHelper(modelBuilder)
-				.AddBasicData()
+				.AddApplicationLanguages()
+                .AddBasicData()
 				.AddLanguages()
 				.AddProjects()
 				.AddEducationItems()

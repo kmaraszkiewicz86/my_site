@@ -2,7 +2,7 @@
 
 namespace MySiteWebApi.Domain.Entities
 {
-	public class Expirience : OrderByModel
+    public class Expirience : OrderByModel
 	{
 		public int Id { get; set; }
 
@@ -24,6 +24,6 @@ namespace MySiteWebApi.Domain.Entities
 		[Required]
 		public Resume Resume { get; set; }
 
-		public IEnumerable<ExpirienceDescriptionLine> ExpirienceDescriptionLines { get; set; }
+        public IEnumerable<ExpirienceDescriptionLine> ExpirienceDescriptionLines { get; set; }
 	}
 }

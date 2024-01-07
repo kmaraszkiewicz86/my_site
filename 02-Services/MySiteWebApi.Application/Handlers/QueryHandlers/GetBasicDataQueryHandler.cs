@@ -2,6 +2,7 @@
 using MySiteShared.Models.Responses;
 using MySiteWebApi.Application.Handlers.Queries;
 using MySiteWebApi.Domain.Database.Queries;
+using MySiteWebApi.Domain.Enums;
 
 namespace MySiteWebApi.Application.Handlers.QueryHandlers
 {
@@ -16,7 +17,7 @@ namespace MySiteWebApi.Application.Handlers.QueryHandlers
 
 		public async Task<BasicPersonalDataResponse> Handle(GetBasicDataQuery request, CancellationToken cancellationToken)
 		{
-			return await _personalDataService.GetBasicDataAsync();
+			return await _personalDataService.GetBasicDataAsync(ApplicationLanguageType.En);
 		}
 	}
 }
