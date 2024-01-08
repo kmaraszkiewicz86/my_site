@@ -14,6 +14,6 @@ namespace MySiteWebApi.Application.Handlers.QueryHandlers
         }
 
         public async Task<byte[]> Handle(GeneratePdfQuery request, CancellationToken cancellationToken)
-            => await _cvService.CreatePdfAsync();
+            => await _cvService.CreatePdfAsync(request.Type);
 	}
 }

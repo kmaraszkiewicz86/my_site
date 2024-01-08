@@ -22,7 +22,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
             _resumeService = resumeService;
         }
 
-        public async Task<byte[]> CreatePdfAsync(ApplicationLanguageType type = ApplicationLanguageType.PL)
+        public async Task<byte[]> CreatePdfAsync(ApplicationLanguageType type)
         {
             byte[] mainPhotoBytes = await GetMainPhotoBase64StringAsync();
             BasicPersonalDataResponse basicPersonalDataResponse = await _personalDataService.GetBasicDataAsync(type);
@@ -451,7 +451,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
             }
 
             uint paddingTop = type == ApplicationLanguageType.En
-                               ? (uint)135
+                               ? (uint)100
                                : 10;
 
             column

@@ -5,6 +5,6 @@ namespace MySiteWebApi.Domain.Pdf
 {
 	public interface IPdfCvService
 	{
-		Task<byte[]> CreatePdfAsync(ApplicationLanguageType type = ApplicationLanguageType.PL);
+		Task<byte[]> CreatePdfAsync(ApplicationLanguageType type);
 	}
 }

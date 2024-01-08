@@ -17,9 +17,9 @@ namespace MySiteShared.Controllers
 		}
 
 		[HttpGet]
-        public async Task<IActionResult> GeneratePdfAsync()
+        public async Task<IActionResult> GeneratePdfAsync([FromQuery] GeneratePdfQuery request)
         {
-            byte[] pdfBytes = await _mediator.Send(new GeneratePdfQuery { });
+            byte[] pdfBytes = await _mediator.Send(request);
 
             return File(pdfBytes, "application/pdf");
         }
