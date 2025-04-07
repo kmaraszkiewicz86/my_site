@@ -225,8 +225,8 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
 				Addres = "Poznań",
 				Email = "kmaraszkiewicz86@gmail.com",
 				Phone = "+48 693 699 809",
-				GitHub = "https://gitlab.com/kmaraszkiewicz86\n https://gitlab.com/kmaraszkiewicz861",
-				LinkedIn = "https://www.linkedin.com/in/krzysztof-m-86b02a67"
+				GitHub = "https://github.com/kmaraszkiewicz86",
+				LinkedIn = "https://www.linkedin.com/in/krzysztof-maraszkiewicz-86b02a67"
             });
 
 			return this;

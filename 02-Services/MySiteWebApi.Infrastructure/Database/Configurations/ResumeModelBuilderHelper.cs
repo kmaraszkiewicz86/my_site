@@ -60,7 +60,19 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 new Expirience
                 {
                     Id = id++,
+                    StartDate = new DateTime(2024, 2, 1, 0, 0, 0, DateTimeKind.Utc),
+                    CompanyName = "Rossmann Supermarkety Drogeryjne Polska Sp. z o.o.",
+                    Position = "Programista .net",
+                    ExpirienceDescriptionLines = _expirienceDescriptionLines.Take(1),
+                    UsedSkills = "C#, Angular, ASP.NET Core, Windows Forms, EntityFramework, Visual Studio, .net framework, .net core / .net 5,6,7, MSSql, xUnit, AutoFixture, nSubtitute, Shouldly, Moq, Docker, Kubernetes, DDD, CQRS, Mediatr",
+                    ResumeId = _entities.First().Id,
+                    Priority = 1
+                },
+                new Expirience
+                {
+                    Id = id++,
                     StartDate = new DateTime(2023, 3, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2024, 2, 1, 0, 0, 0, DateTimeKind.Utc),
                     CompanyName = "Software Interactive",
                     Position = ".Net developer",
                     ExpirienceDescriptionLines = _expirienceDescriptionLines.Take(2),
@@ -151,14 +163,24 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
         private List<ExpirienceDescriptionLine> GetLinesForPolishExpireinceDescription(int startingIdValue)
         {
             var id = startingIdValue;
+            var expirienceId = 1;
 
             return new List<ExpirienceDescriptionLine>
             {
+
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Wspieranie aplikacji, serwisów API oraz systemy bazodanowe dla autoreskiego systemu kadrowego dla centrali firmy oraz dla drogerii Rossmann.",
+                    ExpirienceId = expirienceId++,
+                    ApplicationLanguageId = 2,
+                    Priority = 1
+                },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
                     Line = "Tworzenie API przy pomocy Rest oraz używania technologi Swagger do tworzenia podstawowego widoku listy akcji w API",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 1
                 },
@@ -167,7 +189,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                     Id = id++,
                     Line = "Tworzenie aplikcaji używając Entity Framework Core oraz Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. " +
                         "Tworzenie schematów baz danych używająć migracji Entity Framework",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 2
                 },
@@ -175,7 +197,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Rozszerzanie logiki w aplikacjach używająć wzorca MVC z wzorcami Domain-Driven Design (DDD) oraz Commnad Query Responsibility Segregation (CQRS) z użyciem biblioteki Mediatr (wzorzec Mediator)",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 3
                 },
@@ -183,7 +205,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie interfejsu UI za pomocą Angulara lub technologi Blazor, dodatkowy używając stylowania w konwencji CSS, SCSS",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 4
                 },
@@ -191,7 +213,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie unit testów oraz testów integracyjnych używajać nUnit, xUnit, MSTest oraz bibliotek takich jak Moq, NSubstitute",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 5
                 },
@@ -199,7 +221,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Wdrażać aplikacje na Azure za pomocą CI/CD oraz Docker Compose",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 6
                 },
@@ -207,7 +229,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Korzystanie z serwisów Azure takich jak Blob Storage, Tables, Queues, App Services, Azure Functions z Event Hub oraz Azure Key Vault",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 7
                 },
@@ -215,7 +237,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie baz danych używajać Sqlite oraz Sql Server.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 8
                 },
@@ -223,7 +245,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Używanie angielskiego w codziennej komunikacji podczas spotkań takich jak daily, stand-ups, sesji planowania, retrospectives itp.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 9
                 },
@@ -231,7 +253,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 10
                 },
@@ -239,7 +261,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Praca z system kontroli wersji Git w metodologi Scrum/Agile.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId++,
                     ApplicationLanguageId = 2,
                     Priority = 11
                 },
@@ -247,7 +269,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie autonimicznego systemu dla logiki transportowania materiałów w fabryce tworzącej koła samochodowe, które są dostarczane przez autonomiczne wóżki",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 1
                 },
@@ -256,7 +278,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                     Id = id++,
                     Line = "Tworzenie aplikcaji używając Entity Framework Core orez Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. " +
                         "Tworznie schematów baz danych używająć migracji Entity Framework",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 2
                 },
@@ -264,7 +286,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie aplikacji używająć RESTful API oraz WCF. Dodatkowo używajac architektury CQRS.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 3
                 },
@@ -272,7 +294,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie testów integracyjnych korzystająć z Selenium do testowana interfejsu użytkownika.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 4
                 },
@@ -280,7 +302,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie testów integracyjnych do testowania ackji API oraz dla procedur Sql Server.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 5
                 },
@@ -288,7 +310,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie serwisów korzystająć z serwisów Azure takich jak Blob Storage, Azure Functions wraz z Event Hub, Service Fabric oraz Azure Key Vaults.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 6
                 },
@@ -296,7 +318,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie logiki w funkcjach / procedurach Sql dla baz danych: Sql Server oraz Oracle.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 7
                 },
@@ -305,7 +327,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                     Id = id++,
                     Line = "Tworznie architektury mikroserwisowej do komunikacji pomiędzy systemem fabryki z autonomicznymi wózkami poprzez wewnętrzne API " +
                             "oraz do tworzenie architektury mikroserwisowej dla miedzynarodowej aplikacji.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 8
                 },
@@ -313,7 +335,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie aplikacji mobilnych używająć Xamarin Form oraz technologi MAUI.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 9
                 },
@@ -321,7 +343,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie interfejsu użytkownika używając Angulara, Blazor oraz React",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 10
                 },
@@ -329,7 +351,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie unit testów używająć MSTest, NUnit oraz paczek NuGet takich jak Moq, NSubstitute itp.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 11
                 },
@@ -337,7 +359,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie aplikacji desktopowych używajac MVVM oraz widoków XAML.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 12
                 },
@@ -345,7 +367,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie modelu infratruktury systemowej oraz planu funkcjonalności używając języka UML.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 13
                 },
@@ -353,7 +375,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 14
                 },
@@ -361,7 +383,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Praca z Azure DevOps oraz systemem kontroli wersji Git",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId++,
                     ApplicationLanguageId = 2,
                     Priority = 15
                 },
@@ -369,7 +391,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie automatycznych parserów do pobierania danych z histori ze stron bankowych oraz wysyłanie tych danych do wewnętrznego systemu płatniczego.",
-                    ExpirienceId = 3,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 1
                 },
@@ -377,7 +399,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie logiki do pracy z zewnętrznymi systemami API.",
-                    ExpirienceId = 3,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 2
                 },
@@ -385,7 +407,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie systemów biletowych dla teatrów.",
-                    ExpirienceId = 3,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 3
                 },
@@ -393,7 +415,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie aplikacji do drukowania biletów poprzez terminal płatniczy.",
-                    ExpirienceId = 3,
+                    ExpirienceId = expirienceId++,
                     ApplicationLanguageId = 2,
                     Priority = 4
                 },
@@ -402,7 +424,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie stron internetowych uzywając PHP oraz framework .net",
-                    ExpirienceId = 4,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 1
                 },
@@ -410,15 +432,15 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Tworzenie aplikacji dla planowania budżetu dla urzędów miejskich.",
-                    ExpirienceId = 4,
+                    ExpirienceId = expirienceId++,
                     ApplicationLanguageId = 2,
                     Priority = 2
                 },
                 new ExpirienceDescriptionLine
                 {
-                    Id = id++,
+                    Id = id,
                     Line = "Tworzenie funkcjonalności dla aplikacji, które pomagają kierownikom zmian zarządzać podwładnymi w centrach telefonicznych.",
-                    ExpirienceId = 5,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,
                     Priority = 1
                 }
@@ -428,13 +450,23 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
         private (List<ExpirienceDescriptionLine> Lines, int LastId) GetLinesForEnglishExpireinceDescription()
         {
             var id = 1;
+            var expirienceId = 1;
             var lines = new List<ExpirienceDescriptionLine>
             {
+
+                new ExpirienceDescriptionLine
+                {
+                    Id = id++,
+                    Line = "Manage, develop and extend applications and API services for HR systems used by the head office and Rossmann shops.",
+                    ExpirienceId = expirienceId++,
+                    ApplicationLanguageId = 2,
+                    Priority = 1
+                },
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
                     Line = "Develop APIs using REST constraints and utilize Swagger to create a testing UI for API",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 1
                 },
@@ -442,7 +474,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Create applications using Entity Framework Core to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 2
                 },
@@ -450,7 +482,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Manage applications using the Domain-Driven Design (DDD) pattern and apply it with the Model-View-Controller (MVC) approach, along with the Command Query Responsibility Segregation (CQRS) pattern using the Mediator pattern.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 3
                 },
@@ -458,7 +490,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Create user interfaces using Angular and Blazor technologies, additionally incorporating CSS or SCSS styling conventions.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 4
                 },
@@ -466,7 +498,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Develop unit tests and integration tests using nUnit, Moq, and NSubstitute packages.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 5
                 },
@@ -474,7 +506,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Deploy applications on Azure using CI/CD and Docker Compose.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 6
                 },
@@ -482,7 +514,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Utilize Azure services such as Blob Storage, Tables, Queues, App Services, Azure Functions with Event Hub, and Azure Key Vault.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 7
                 },
@@ -490,7 +522,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Create databases using Sqlite and SQL Server.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 8
                 },
@@ -498,7 +530,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Use English every day in team meetings, such as daily stand-ups, planning sessions, retrospectives, etc.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 9
                 },
@@ -506,7 +538,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Provide support and feedback including refactoring, code reviews and collaborative problem analysis.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 10
                 },
@@ -514,7 +546,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Work with Azure DevOps and Git for Scrum/Agile development.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId++,
                     ApplicationLanguageId = 1,
                     Priority = 11
                 },
@@ -522,7 +554,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created autonomic system for transport materials in tire factory that uses autonomic vehicles",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 1
                 },
@@ -530,7 +562,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created applications using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Created database schemas using Entity Framework migrations.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 2
                 },
@@ -538,7 +570,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Developed backend applications using RESTful API and WCF. Additional using the CQRS architecture.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 3
                 },
@@ -546,7 +578,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created integration tests using Selenium to test the user interface.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 4
                 },
@@ -554,7 +586,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Developed integration tests to test API endpoints and SQL procedures in SQL Server.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 5
                 },
@@ -562,7 +594,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Developed services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 6
                 },
@@ -570,7 +602,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created logic in functions/procedures using SQL Server and Oracle databases.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 7
                 },
@@ -578,7 +610,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Developed a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 8
                 },
@@ -586,7 +618,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created mobile applications using Xamarin Forms and MAUI technologies.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 9
                 },
@@ -594,7 +626,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created user interfaces using Angular, Blazor, and React.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 10
                 },
@@ -602,7 +634,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 11
                 },
@@ -610,7 +642,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created desktop applications using MVVM and XAML views.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 12
                 },
@@ -618,7 +650,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created a system infrastructure model and plan functionalities using UML languages.",
-                    ExpirienceId = 2,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 13
                 },
@@ -626,7 +658,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Provided support and feedback including refactoring, code reviews and collaborative problem analysis.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 14
                 },
@@ -634,7 +666,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Worked with Azure DevOps and Git for Scrum/Agile development.",
-                    ExpirienceId = 1,
+                    ExpirienceId = expirienceId++,
                     ApplicationLanguageId = 1,
                     Priority = 15
                 },
@@ -642,7 +674,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created parsers to automatically fetch data from the history on bank websites and send it further to the payment system.",
-                    ExpirienceId = 3,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 1
                 },
@@ -650,7 +682,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created logic to work with external APIs.",
-                    ExpirienceId = 3,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 2
                 },
@@ -658,7 +690,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Developed a ticket system for theaters.",
-                    ExpirienceId = 3,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 3
                 },
@@ -666,7 +698,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created applications to print receipts through a payment terminal.",
-                    ExpirienceId = 3,
+                    ExpirienceId = expirienceId++,
                     ApplicationLanguageId = 1,
                     Priority = 4
                 },
@@ -675,7 +707,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created websites using the PHP language and the .NET framework.",
-                    ExpirienceId = 4,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 1
                 },
@@ -683,7 +715,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Developed applications for the annual budget for city halls.",
-                    ExpirienceId = 4,
+                    ExpirienceId = expirienceId++,
                     ApplicationLanguageId = 1,
                     Priority = 2
                 },
@@ -691,7 +723,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 {
                     Id = id++,
                     Line = "Created functionalities for applications that help shift managers work with subordinates in a call center company.",
-                    ExpirienceId = 5,
+                    ExpirienceId = expirienceId,
                     ApplicationLanguageId = 1,
                     Priority = 1
                 }

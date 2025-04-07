@@ -1,6 +1,5 @@
 ﻿using MySiteShared.Models.Responses;
 using MySiteWebApi.Domain.Database.Queries;
-using MySiteWebApi.Domain.Entities;
 using MySiteWebApi.Domain.Enums;
 using MySiteWebApi.Domain.Pdf;
 using MySiteWebApi.Infrastructure.Extensions;

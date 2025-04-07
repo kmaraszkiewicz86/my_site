@@ -12,7 +12,7 @@ using MySiteWebApi.Infrastructure.Database.DatabaseContexts;
 namespace MySiteWebApi.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240107183709_init")]
+    [Migration("20250407200047_init")]
     partial class init
     {
         /// <inheritdoc />
@@ -458,7 +458,18 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
+                            CompanyName = "Rossmann Supermarkety Drogeryjne Polska Sp. z o.o.",
+                            Position = "Programista .net",
+                            Priority = 1,
+                            ResumeId = 1,
+                            StartDate = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UsedSkills = "C#, Angular, ASP.NET Core, Windows Forms, EntityFramework, Visual Studio, .net framework, .net core / .net 5,6,7, MSSql, xUnit, AutoFixture, nSubtitute, Shouldly, Moq, Docker, Kubernetes, DDD, CQRS, Mediatr"
+                        },
+                        new
+                        {
+                            Id = 2,
                             CompanyName = "Software Interactive",
+                            EndDate = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Position = ".Net developer",
                             Priority = 1,
                             ResumeId = 1,
@@ -467,7 +478,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 3,
                             CompanyName = "Cryptomage",
                             EndDate = new DateTime(2023, 3, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Position = "C# programmer",
@@ -478,7 +489,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 4,
                             CompanyName = "PayPro",
                             EndDate = new DateTime(2017, 7, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Position = ".NET Developer",
@@ -489,7 +500,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 5,
                             CompanyName = "PBSG Sp. z o.o.",
                             EndDate = new DateTime(2013, 2, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Position = "Programmer",
@@ -500,7 +511,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 6,
                             CompanyName = "Holicon",
                             EndDate = new DateTime(2012, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Position = "Programmer",
@@ -511,7 +522,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 7,
                             CompanyName = "Kronospan Szczecinek Sp. z o.o",
                             EndDate = new DateTime(2010, 10, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Position = "Programmer",
@@ -557,273 +568,273 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            ApplicationLanguageId = 1,
+                            ApplicationLanguageId = 2,
                             ExpirienceId = 1,
-                            Line = "Develop APIs using REST constraints and utilize Swagger to create a testing UI for API",
+                            Line = "Manage, develop and extend applications and API services for HR systems used by the head office and Rossmann shops.",
                             Priority = 1
                         },
                         new
                         {
                             Id = 2,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Create applications using Entity Framework Core to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.",
-                            Priority = 2
+                            ExpirienceId = 2,
+                            Line = "Develop APIs using REST constraints and utilize Swagger to create a testing UI for API",
+                            Priority = 1
                         },
                         new
                         {
                             Id = 3,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Manage applications using the Domain-Driven Design (DDD) pattern and apply it with the Model-View-Controller (MVC) approach, along with the Command Query Responsibility Segregation (CQRS) pattern using the Mediator pattern.",
-                            Priority = 3
+                            ExpirienceId = 2,
+                            Line = "Create applications using Entity Framework Core to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.",
+                            Priority = 2
                         },
                         new
                         {
                             Id = 4,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Create user interfaces using Angular and Blazor technologies, additionally incorporating CSS or SCSS styling conventions.",
-                            Priority = 4
+                            ExpirienceId = 2,
+                            Line = "Manage applications using the Domain-Driven Design (DDD) pattern and apply it with the Model-View-Controller (MVC) approach, along with the Command Query Responsibility Segregation (CQRS) pattern using the Mediator pattern.",
+                            Priority = 3
                         },
                         new
                         {
                             Id = 5,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Develop unit tests and integration tests using nUnit, Moq, and NSubstitute packages.",
-                            Priority = 5
+                            ExpirienceId = 2,
+                            Line = "Create user interfaces using Angular and Blazor technologies, additionally incorporating CSS or SCSS styling conventions.",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 6,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Deploy applications on Azure using CI/CD and Docker Compose.",
-                            Priority = 6
+                            ExpirienceId = 2,
+                            Line = "Develop unit tests and integration tests using nUnit, Moq, and NSubstitute packages.",
+                            Priority = 5
                         },
                         new
                         {
                             Id = 7,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Utilize Azure services such as Blob Storage, Tables, Queues, App Services, Azure Functions with Event Hub, and Azure Key Vault.",
-                            Priority = 7
+                            ExpirienceId = 2,
+                            Line = "Deploy applications on Azure using CI/CD and Docker Compose.",
+                            Priority = 6
                         },
                         new
                         {
                             Id = 8,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Create databases using Sqlite and SQL Server.",
-                            Priority = 8
+                            ExpirienceId = 2,
+                            Line = "Utilize Azure services such as Blob Storage, Tables, Queues, App Services, Azure Functions with Event Hub, and Azure Key Vault.",
+                            Priority = 7
                         },
                         new
                         {
                             Id = 9,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Use English every day in team meetings, such as daily stand-ups, planning sessions, retrospectives, etc.",
-                            Priority = 9
+                            ExpirienceId = 2,
+                            Line = "Create databases using Sqlite and SQL Server.",
+                            Priority = 8
                         },
                         new
                         {
                             Id = 10,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Provide support and feedback including refactoring, code reviews and collaborative problem analysis.",
-                            Priority = 10
+                            ExpirienceId = 2,
+                            Line = "Use English every day in team meetings, such as daily stand-ups, planning sessions, retrospectives, etc.",
+                            Priority = 9
                         },
                         new
                         {
                             Id = 11,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Work with Azure DevOps and Git for Scrum/Agile development.",
-                            Priority = 11
+                            ExpirienceId = 2,
+                            Line = "Provide support and feedback including refactoring, code reviews and collaborative problem analysis.",
+                            Priority = 10
                         },
                         new
                         {
                             Id = 12,
                             ApplicationLanguageId = 1,
                             ExpirienceId = 2,
-                            Line = "Created autonomic system for transport materials in tire factory that uses autonomic vehicles",
-                            Priority = 1
+                            Line = "Work with Azure DevOps and Git for Scrum/Agile development.",
+                            Priority = 11
                         },
                         new
                         {
                             Id = 13,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Created applications using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Created database schemas using Entity Framework migrations.",
-                            Priority = 2
+                            ExpirienceId = 3,
+                            Line = "Created autonomic system for transport materials in tire factory that uses autonomic vehicles",
+                            Priority = 1
                         },
                         new
                         {
                             Id = 14,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Developed backend applications using RESTful API and WCF. Additional using the CQRS architecture.",
-                            Priority = 3
+                            ExpirienceId = 3,
+                            Line = "Created applications using Entity Framework Core or nHibernate to fetch or manage data in a database from .NET applications. Created database schemas using Entity Framework migrations.",
+                            Priority = 2
                         },
                         new
                         {
                             Id = 15,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Created integration tests using Selenium to test the user interface.",
-                            Priority = 4
+                            ExpirienceId = 3,
+                            Line = "Developed backend applications using RESTful API and WCF. Additional using the CQRS architecture.",
+                            Priority = 3
                         },
                         new
                         {
                             Id = 16,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Developed integration tests to test API endpoints and SQL procedures in SQL Server.",
-                            Priority = 5
+                            ExpirienceId = 3,
+                            Line = "Created integration tests using Selenium to test the user interface.",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 17,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Developed services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.",
-                            Priority = 6
+                            ExpirienceId = 3,
+                            Line = "Developed integration tests to test API endpoints and SQL procedures in SQL Server.",
+                            Priority = 5
                         },
                         new
                         {
                             Id = 18,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Created logic in functions/procedures using SQL Server and Oracle databases.",
-                            Priority = 7
+                            ExpirienceId = 3,
+                            Line = "Developed services using Azure services such as Azure Blob Storage, Azure Function with Event Hub, Service Fabric, and Azure Key Vaults.",
+                            Priority = 6
                         },
                         new
                         {
                             Id = 19,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Developed a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.",
-                            Priority = 8
+                            ExpirienceId = 3,
+                            Line = "Created logic in functions/procedures using SQL Server and Oracle databases.",
+                            Priority = 7
                         },
                         new
                         {
                             Id = 20,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Created mobile applications using Xamarin Forms and MAUI technologies.",
-                            Priority = 9
+                            ExpirienceId = 3,
+                            Line = "Developed a microservice infrastructure for communication between the factory system and autonomous vehicles through an external API, and for developing a microservices infrastructure for a worldwide website.",
+                            Priority = 8
                         },
                         new
                         {
                             Id = 21,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Created user interfaces using Angular, Blazor, and React.",
-                            Priority = 10
+                            ExpirienceId = 3,
+                            Line = "Created mobile applications using Xamarin Forms and MAUI technologies.",
+                            Priority = 9
                         },
                         new
                         {
                             Id = 22,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Created unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.",
-                            Priority = 11
+                            ExpirienceId = 3,
+                            Line = "Created user interfaces using Angular, Blazor, and React.",
+                            Priority = 10
                         },
                         new
                         {
                             Id = 23,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Created desktop applications using MVVM and XAML views.",
-                            Priority = 12
+                            ExpirienceId = 3,
+                            Line = "Created unit tests using MSTest, NUnit, and NuGet packages like Moq, NSubstitute, etc.",
+                            Priority = 11
                         },
                         new
                         {
                             Id = 24,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 2,
-                            Line = "Created a system infrastructure model and plan functionalities using UML languages.",
-                            Priority = 13
+                            ExpirienceId = 3,
+                            Line = "Created desktop applications using MVVM and XAML views.",
+                            Priority = 12
                         },
                         new
                         {
                             Id = 25,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Provided support and feedback including refactoring, code reviews and collaborative problem analysis.",
-                            Priority = 14
+                            ExpirienceId = 3,
+                            Line = "Created a system infrastructure model and plan functionalities using UML languages.",
+                            Priority = 13
                         },
                         new
                         {
                             Id = 26,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 1,
-                            Line = "Worked with Azure DevOps and Git for Scrum/Agile development.",
-                            Priority = 15
+                            ExpirienceId = 3,
+                            Line = "Provided support and feedback including refactoring, code reviews and collaborative problem analysis.",
+                            Priority = 14
                         },
                         new
                         {
                             Id = 27,
                             ApplicationLanguageId = 1,
                             ExpirienceId = 3,
-                            Line = "Created parsers to automatically fetch data from the history on bank websites and send it further to the payment system.",
-                            Priority = 1
+                            Line = "Worked with Azure DevOps and Git for Scrum/Agile development.",
+                            Priority = 15
                         },
                         new
                         {
                             Id = 28,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 3,
-                            Line = "Created logic to work with external APIs.",
-                            Priority = 2
+                            ExpirienceId = 4,
+                            Line = "Created parsers to automatically fetch data from the history on bank websites and send it further to the payment system.",
+                            Priority = 1
                         },
                         new
                         {
                             Id = 29,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 3,
-                            Line = "Developed a ticket system for theaters.",
-                            Priority = 3
+                            ExpirienceId = 4,
+                            Line = "Created logic to work with external APIs.",
+                            Priority = 2
                         },
                         new
                         {
                             Id = 30,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 3,
-                            Line = "Created applications to print receipts through a payment terminal.",
-                            Priority = 4
+                            ExpirienceId = 4,
+                            Line = "Developed a ticket system for theaters.",
+                            Priority = 3
                         },
                         new
                         {
                             Id = 31,
                             ApplicationLanguageId = 1,
                             ExpirienceId = 4,
-                            Line = "Created websites using the PHP language and the .NET framework.",
-                            Priority = 1
+                            Line = "Created applications to print receipts through a payment terminal.",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 32,
                             ApplicationLanguageId = 1,
-                            ExpirienceId = 4,
-                            Line = "Developed applications for the annual budget for city halls.",
-                            Priority = 2
+                            ExpirienceId = 5,
+                            Line = "Created websites using the PHP language and the .NET framework.",
+                            Priority = 1
                         },
                         new
                         {
                             Id = 33,
                             ApplicationLanguageId = 1,
                             ExpirienceId = 5,
-                            Line = "Created functionalities for applications that help shift managers work with subordinates in a call center company.",
-                            Priority = 1
+                            Line = "Developed applications for the annual budget for city halls.",
+                            Priority = 2
                         },
                         new
                         {
                             Id = 34,
-                            ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Tworzenie API przy pomocy Rest oraz używania technologi Swagger do tworzenia podstawowego widoku listy akcji w API",
+                            ApplicationLanguageId = 1,
+                            ExpirienceId = 6,
+                            Line = "Created functionalities for applications that help shift managers work with subordinates in a call center company.",
                             Priority = 1
                         },
                         new
@@ -831,254 +842,270 @@ namespace MySiteWebApi.Infrastructure.Migrations
                             Id = 35,
                             ApplicationLanguageId = 2,
                             ExpirienceId = 1,
-                            Line = "Tworzenie aplikcaji używając Entity Framework Core oraz Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. Tworzenie schematów baz danych używająć migracji Entity Framework",
-                            Priority = 2
+                            Line = "Wspieranie aplikacji, serwisów API oraz systemy bazodanowe dla autoreskiego systemu kadrowego dla centrali firmy oraz dla drogerii Rossmann.",
+                            Priority = 1
                         },
                         new
                         {
                             Id = 36,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Rozszerzanie logiki w aplikacjach używająć wzorca MVC z wzorcami Domain-Driven Design (DDD) oraz Commnad Query Responsibility Segregation (CQRS) z użyciem biblioteki Mediatr (wzorzec Mediator)",
-                            Priority = 3
+                            ExpirienceId = 2,
+                            Line = "Tworzenie API przy pomocy Rest oraz używania technologi Swagger do tworzenia podstawowego widoku listy akcji w API",
+                            Priority = 1
                         },
                         new
                         {
                             Id = 37,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Tworzenie interfejsu UI za pomocą Angulara lub technologi Blazor, dodatkowy używając stylowania w konwencji CSS, SCSS",
-                            Priority = 4
+                            ExpirienceId = 2,
+                            Line = "Tworzenie aplikcaji używając Entity Framework Core oraz Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. Tworzenie schematów baz danych używająć migracji Entity Framework",
+                            Priority = 2
                         },
                         new
                         {
                             Id = 38,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Tworzenie unit testów oraz testów integracyjnych używajać nUnit, xUnit, MSTest oraz bibliotek takich jak Moq, NSubstitute",
-                            Priority = 5
+                            ExpirienceId = 2,
+                            Line = "Rozszerzanie logiki w aplikacjach używająć wzorca MVC z wzorcami Domain-Driven Design (DDD) oraz Commnad Query Responsibility Segregation (CQRS) z użyciem biblioteki Mediatr (wzorzec Mediator)",
+                            Priority = 3
                         },
                         new
                         {
                             Id = 39,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Wdrażać aplikacje na Azure za pomocą CI/CD oraz Docker Compose",
-                            Priority = 6
+                            ExpirienceId = 2,
+                            Line = "Tworzenie interfejsu UI za pomocą Angulara lub technologi Blazor, dodatkowy używając stylowania w konwencji CSS, SCSS",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 40,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Korzystanie z serwisów Azure takich jak Blob Storage, Tables, Queues, App Services, Azure Functions z Event Hub oraz Azure Key Vault",
-                            Priority = 7
+                            ExpirienceId = 2,
+                            Line = "Tworzenie unit testów oraz testów integracyjnych używajać nUnit, xUnit, MSTest oraz bibliotek takich jak Moq, NSubstitute",
+                            Priority = 5
                         },
                         new
                         {
                             Id = 41,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Tworzenie baz danych używajać Sqlite oraz Sql Server.",
-                            Priority = 8
+                            ExpirienceId = 2,
+                            Line = "Wdrażać aplikacje na Azure za pomocą CI/CD oraz Docker Compose",
+                            Priority = 6
                         },
                         new
                         {
                             Id = 42,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Używanie angielskiego w codziennej komunikacji podczas spotkań takich jak daily, stand-ups, sesji planowania, retrospectives itp.",
-                            Priority = 9
+                            ExpirienceId = 2,
+                            Line = "Korzystanie z serwisów Azure takich jak Blob Storage, Tables, Queues, App Services, Azure Functions z Event Hub oraz Azure Key Vault",
+                            Priority = 7
                         },
                         new
                         {
                             Id = 43,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.",
-                            Priority = 10
+                            ExpirienceId = 2,
+                            Line = "Tworzenie baz danych używajać Sqlite oraz Sql Server.",
+                            Priority = 8
                         },
                         new
                         {
                             Id = 44,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Praca z system kontroli wersji Git w metodologi Scrum/Agile.",
-                            Priority = 11
+                            ExpirienceId = 2,
+                            Line = "Używanie angielskiego w codziennej komunikacji podczas spotkań takich jak daily, stand-ups, sesji planowania, retrospectives itp.",
+                            Priority = 9
                         },
                         new
                         {
                             Id = 45,
                             ApplicationLanguageId = 2,
                             ExpirienceId = 2,
-                            Line = "Tworzenie autonimicznego systemu dla logiki transportowania materiałów w fabryce tworzącej koła samochodowe, które są dostarczane przez autonomiczne wóżki",
-                            Priority = 1
+                            Line = "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.",
+                            Priority = 10
                         },
                         new
                         {
                             Id = 46,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Tworzenie aplikcaji używając Entity Framework Core orez Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. Tworznie schematów baz danych używająć migracji Entity Framework",
-                            Priority = 2
+                            ExpirienceId = 2,
+                            Line = "Praca z system kontroli wersji Git w metodologi Scrum/Agile.",
+                            Priority = 11
                         },
                         new
                         {
                             Id = 47,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie aplikacji używająć RESTful API oraz WCF. Dodatkowo używajac architektury CQRS.",
-                            Priority = 3
+                            ExpirienceId = 3,
+                            Line = "Tworzenie autonimicznego systemu dla logiki transportowania materiałów w fabryce tworzącej koła samochodowe, które są dostarczane przez autonomiczne wóżki",
+                            Priority = 1
                         },
                         new
                         {
                             Id = 48,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie testów integracyjnych korzystająć z Selenium do testowana interfejsu użytkownika.",
-                            Priority = 4
+                            ExpirienceId = 3,
+                            Line = "Tworzenie aplikcaji używając Entity Framework Core orez Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. Tworznie schematów baz danych używająć migracji Entity Framework",
+                            Priority = 2
                         },
                         new
                         {
                             Id = 49,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie testów integracyjnych do testowania ackji API oraz dla procedur Sql Server.",
-                            Priority = 5
+                            ExpirienceId = 3,
+                            Line = "Tworzenie aplikacji używająć RESTful API oraz WCF. Dodatkowo używajac architektury CQRS.",
+                            Priority = 3
                         },
                         new
                         {
                             Id = 50,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie serwisów korzystająć z serwisów Azure takich jak Blob Storage, Azure Functions wraz z Event Hub, Service Fabric oraz Azure Key Vaults.",
-                            Priority = 6
+                            ExpirienceId = 3,
+                            Line = "Tworzenie testów integracyjnych korzystająć z Selenium do testowana interfejsu użytkownika.",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 51,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie logiki w funkcjach / procedurach Sql dla baz danych: Sql Server oraz Oracle.",
-                            Priority = 7
+                            ExpirienceId = 3,
+                            Line = "Tworzenie testów integracyjnych do testowania ackji API oraz dla procedur Sql Server.",
+                            Priority = 5
                         },
                         new
                         {
                             Id = 52,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworznie architektury mikroserwisowej do komunikacji pomiędzy systemem fabryki z autonomicznymi wózkami poprzez wewnętrzne API oraz do tworzenie architektury mikroserwisowej dla miedzynarodowej aplikacji.",
-                            Priority = 8
+                            ExpirienceId = 3,
+                            Line = "Tworzenie serwisów korzystająć z serwisów Azure takich jak Blob Storage, Azure Functions wraz z Event Hub, Service Fabric oraz Azure Key Vaults.",
+                            Priority = 6
                         },
                         new
                         {
                             Id = 53,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie aplikacji mobilnych używająć Xamarin Form oraz technologi MAUI.",
-                            Priority = 9
+                            ExpirienceId = 3,
+                            Line = "Tworzenie logiki w funkcjach / procedurach Sql dla baz danych: Sql Server oraz Oracle.",
+                            Priority = 7
                         },
                         new
                         {
                             Id = 54,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie interfejsu użytkownika używając Angulara, Blazor oraz React",
-                            Priority = 10
+                            ExpirienceId = 3,
+                            Line = "Tworznie architektury mikroserwisowej do komunikacji pomiędzy systemem fabryki z autonomicznymi wózkami poprzez wewnętrzne API oraz do tworzenie architektury mikroserwisowej dla miedzynarodowej aplikacji.",
+                            Priority = 8
                         },
                         new
                         {
                             Id = 55,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie unit testów używająć MSTest, NUnit oraz paczek NuGet takich jak Moq, NSubstitute itp.",
-                            Priority = 11
+                            ExpirienceId = 3,
+                            Line = "Tworzenie aplikacji mobilnych używająć Xamarin Form oraz technologi MAUI.",
+                            Priority = 9
                         },
                         new
                         {
                             Id = 56,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie aplikacji desktopowych używajac MVVM oraz widoków XAML.",
-                            Priority = 12
+                            ExpirienceId = 3,
+                            Line = "Tworzenie interfejsu użytkownika używając Angulara, Blazor oraz React",
+                            Priority = 10
                         },
                         new
                         {
                             Id = 57,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 2,
-                            Line = "Tworzenie modelu infratruktury systemowej oraz planu funkcjonalności używając języka UML.",
-                            Priority = 13
+                            ExpirienceId = 3,
+                            Line = "Tworzenie unit testów używająć MSTest, NUnit oraz paczek NuGet takich jak Moq, NSubstitute itp.",
+                            Priority = 11
                         },
                         new
                         {
                             Id = 58,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.",
-                            Priority = 14
+                            ExpirienceId = 3,
+                            Line = "Tworzenie aplikacji desktopowych używajac MVVM oraz widoków XAML.",
+                            Priority = 12
                         },
                         new
                         {
                             Id = 59,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 1,
-                            Line = "Praca z Azure DevOps oraz systemem kontroli wersji Git",
-                            Priority = 15
+                            ExpirienceId = 3,
+                            Line = "Tworzenie modelu infratruktury systemowej oraz planu funkcjonalności używając języka UML.",
+                            Priority = 13
                         },
                         new
                         {
                             Id = 60,
                             ApplicationLanguageId = 2,
                             ExpirienceId = 3,
-                            Line = "Tworzenie automatycznych parserów do pobierania danych z histori ze stron bankowych oraz wysyłanie tych danych do wewnętrznego systemu płatniczego.",
-                            Priority = 1
+                            Line = "Dostarczanie wsparcia oraz informacji zwrotnych zawierających refaktorowanie, code reviews.",
+                            Priority = 14
                         },
                         new
                         {
                             Id = 61,
                             ApplicationLanguageId = 2,
                             ExpirienceId = 3,
-                            Line = "Tworzenie logiki do pracy z zewnętrznymi systemami API.",
-                            Priority = 2
+                            Line = "Praca z Azure DevOps oraz systemem kontroli wersji Git",
+                            Priority = 15
                         },
                         new
                         {
                             Id = 62,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 3,
-                            Line = "Tworzenie systemów biletowych dla teatrów.",
-                            Priority = 3
+                            ExpirienceId = 4,
+                            Line = "Tworzenie automatycznych parserów do pobierania danych z histori ze stron bankowych oraz wysyłanie tych danych do wewnętrznego systemu płatniczego.",
+                            Priority = 1
                         },
                         new
                         {
                             Id = 63,
                             ApplicationLanguageId = 2,
-                            ExpirienceId = 3,
-                            Line = "Tworzenie aplikacji do drukowania biletów poprzez terminal płatniczy.",
-                            Priority = 4
+                            ExpirienceId = 4,
+                            Line = "Tworzenie logiki do pracy z zewnętrznymi systemami API.",
+                            Priority = 2
                         },
                         new
                         {
                             Id = 64,
                             ApplicationLanguageId = 2,
                             ExpirienceId = 4,
-                            Line = "Tworzenie stron internetowych uzywając PHP oraz framework .net",
-                            Priority = 1
+                            Line = "Tworzenie systemów biletowych dla teatrów.",
+                            Priority = 3
                         },
                         new
                         {
                             Id = 65,
                             ApplicationLanguageId = 2,
                             ExpirienceId = 4,
-                            Line = "Tworzenie aplikacji dla planowania budżetu dla urzędów miejskich.",
-                            Priority = 2
+                            Line = "Tworzenie aplikacji do drukowania biletów poprzez terminal płatniczy.",
+                            Priority = 4
                         },
                         new
                         {
                             Id = 66,
                             ApplicationLanguageId = 2,
                             ExpirienceId = 5,
+                            Line = "Tworzenie stron internetowych uzywając PHP oraz framework .net",
+                            Priority = 1
+                        },
+                        new
+                        {
+                            Id = 67,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 5,
+                            Line = "Tworzenie aplikacji dla planowania budżetu dla urzędów miejskich.",
+                            Priority = 2
+                        },
+                        new
+                        {
+                            Id = 68,
+                            ApplicationLanguageId = 2,
+                            ExpirienceId = 6,
                             Line = "Tworzenie funkcjonalności dla aplikacji, które pomagają kierownikom zmian zarządzać podwładnymi w centrach telefonicznych.",
                             Priority = 1
                         });
@@ -1266,8 +1293,8 @@ namespace MySiteWebApi.Infrastructure.Migrations
                             Addres = "Poznań",
                             Age = 37,
                             Email = "kmaraszkiewicz86@gmail.com",
-                            GitHub = "https://gitlab.com/kmaraszkiewicz86\n https://gitlab.com/kmaraszkiewicz861",
-                            LinkedIn = "https://www.linkedin.com/in/krzysztof-m-86b02a67",
+                            GitHub = "https://github.com/kmaraszkiewicz86",
+                            LinkedIn = "https://www.linkedin.com/in/krzysztof-maraszkiewicz-86b02a67",
                             MainDescription = "Fullstack Developer",
                             Name = "Krzysztof Maraszkiewicz",
                             Phone = "+48 693 699 809",
