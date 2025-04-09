@@ -569,12 +569,12 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 columns: new[] { "Id", "ApplicationLanguageId", "Line", "PersonalDataId", "Priority" },
                 values: new object[,]
                 {
-                    { 1, 1, "I am a passionate full-stack developer working with .NET technologies. I love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.", 1, 1 },
-                    { 2, 1, "I develop logic using APIs and the .NET framework. I have the skills to build applications from .NET 4 to .NET 8.", 1, 2 },
-                    { 3, 1, "I create user interfaces using technologies such as Blazor, Angular, Xamarin Forms/MAUI, and React.", 1, 4 },
-                    { 4, 1, "I have skills in using Onion, Microservice, or Monolithic architecture patterns and applying them with MVVM, MVC, and Restful API. Additionally, I use the Mediator and CQRS approach to build clean code applications. I have knowledge in building architectures using Domain-Driven Design.", 1, 5 },
+                    { 1, 1, "I am a passionate full-stack developer specializing in .NET technologies. I enjoy learning new tools and frameworks—primarily within the .NET ecosystem—but I’m also interested in exploring JavaScript/TypeScript technologies and working with databases like SQL Server and Oracle.", 1, 1 },
+                    { 2, 1, "I build application logic using APIs and the .NET framework, with experience ranging from .NET 4 to .NET 9.", 1, 2 },
+                    { 3, 1, "I develop user interfaces using Blazor, Angular, Xamarin Forms/MAUI, and React.", 1, 4 },
+                    { 4, 1, "I’m skilled in applying architectural patterns such as Onion, Microservices, and Monolithic architectures, combined with MVVM, MVC, and RESTful API design. I also follow clean code principles by leveraging the Mediator and CQRS patterns. I have knowledge in building architectures using Domain-Driven Design.", 1, 5 },
                     { 5, 1, "I have knowledge in deploying services and applications in Azure or IIS servers. I know how to use .NET tools for deployment, and I am also familiar with configuring CI/CD.", 1, 6 },
-                    { 6, 1, "I use xUnit, NUnit, and tools like Selenium, as well as .NET packages like NSubstitute and Moq, to create good unit tests and integration tests for .NET applications.", 1, 7 },
+                    { 6, 1, "For testing, I use xUnit, NUnit, and tools like Selenium, along with mocking frameworks such as NSubstitute and Moq, to write effective unit and integration tests for .NET applications.", 1, 7 },
                     { 7, 2, "Jestem programistą full-stack pracującym z technologiami .net. Uwielbiam uczyć się nowych technologi, głównie w obrębie .NET jednak jestem również zainteresowany nauką technologi UI takich jak JavaScript/TypeScript oraz baz danych np. SQL Server lub Oracle.", 1, 1 },
                     { 8, 2, "Tworze logike z wykorzystaniem API używając .net framework. Mam doświadczenie w budowaniu aplikacji w .net ode wersji 4 do 8", 1, 2 },
                     { 9, 2, "Tworze interfejs użytkownika używając technologi takich jak Blazor, Angular, React oraz Xamarin Form/MAUI", 1, 4 },
@@ -656,7 +656,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                 columns: new[] { "Id", "ApplicationLanguageId", "ExpirienceId", "Line", "Priority" },
                 values: new object[,]
                 {
-                    { 1, 2, 1, "Manage, develop and extend applications and API services for HR systems used by the head office and Rossmann shops.", 1 },
+                    { 1, 1, 1, "Manage, develop and extend applications and API services for HR systems used by the head office and Rossmann shops.", 1 },
                     { 2, 1, 2, "Develop APIs using REST constraints and utilize Swagger to create a testing UI for API", 1 },
                     { 3, 1, 2, "Create applications using Entity Framework Core to fetch or manage data in a database from .NET applications. Create database schemas using Entity Framework migrations.", 2 },
                     { 4, 1, 2, "Manage applications using the Domain-Driven Design (DDD) pattern and apply it with the Model-View-Controller (MVC) approach, along with the Command Query Responsibility Segregation (CQRS) pattern using the Mediator pattern.", 3 },

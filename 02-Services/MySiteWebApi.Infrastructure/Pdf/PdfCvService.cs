@@ -4,6 +4,7 @@ using MySiteWebApi.Domain.Enums;
 using MySiteWebApi.Domain.Pdf;
 using MySiteWebApi.Infrastructure.Extensions;
 using MySiteWebApi.Infrastructure.Pdf.Properties;
+using QuestPDF.Elements.Table;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
@@ -71,7 +72,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                                 GenerateMainDescriptionSection(column, basicPersonalDataResponse);
                                 GenerateEducationSection(column, resumeResponse, type);
                                 GenerateWorkHistorySection(column, resumeResponse, type);
-                                GenerateProjectsSection(column, resumeResponse, type);
+                                //GenerateProjectsSection(column, resumeResponse, type);
                                 GenerateCvClauseSection(column, type);
                             });
 
@@ -83,14 +84,14 @@ namespace MySiteWebApi.Infrastructure.Pdf
             .GeneratePdf();
         }
 
-        private void PageMainStyle(PageDescriptor page)
+        private static void PageMainStyle(PageDescriptor page)
         {
             page.Size(PageSizes.A4);
             page.PageColor(CustomColors.RightRowBackgroundColor);
             page.DefaultTextStyle(x => x.FontSize(CustomFontSize.NormalFontSize));
         }
 
-        private void GeneratePersonalInfoSection(ColumnDescriptor column, ContactResponse contactResponse, ApplicationLanguageType type)
+        private static void GeneratePersonalInfoSection(ColumnDescriptor column, ContactResponse contactResponse, ApplicationLanguageType type)
         {
             AddTitleTextForLeftPanel(column, GetTranslatedWord(type, "Personal Info", "Informacje ogólne"));
 
@@ -123,7 +124,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 });
         }
 
-        private void GenerateSkillsSection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
+        private static void GenerateSkillsSection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
         {
             if (!resumeResponse.Skills.Any())
             {
@@ -138,7 +139,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
             }
         }
 
-        private void GenerateLanguagesSection(ColumnDescriptor column, ResumeResponse resume, ApplicationLanguageType type)
+        private static void GenerateLanguagesSection(ColumnDescriptor column, ResumeResponse resume, ApplicationLanguageType type)
         {
             AddTitleTextForLeftPanel(column, GetTranslatedWord(type, "Languages", "Języki"));
 
@@ -164,7 +165,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
             column.Item().PageBreak();
         }
 
-        private void GenerateMainDescriptionSection(ColumnDescriptor column, BasicPersonalDataResponse basicPersonalDataResponse)
+        private static void GenerateMainDescriptionSection(ColumnDescriptor column, BasicPersonalDataResponse basicPersonalDataResponse)
         {
             foreach (var line in basicPersonalDataResponse.PersonalDataDescriptionLines)
             {
@@ -176,7 +177,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
             }
         }
 
-        private void GenerateEducationSection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
+        private static void GenerateEducationSection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
         {
             AddTitleTextForRightPanel(column, GetTranslatedWord(type, "Education", "Edukacja"));
 
@@ -196,7 +197,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
             });
         }
 
-        private void GenerateEductionItemSection(TableDescriptor table, EducationResponse education, uint rowIndex, ApplicationLanguageType type)
+        private static void GenerateEductionItemSection(TableDescriptor table, EducationResponse education, uint rowIndex, ApplicationLanguageType type)
         {
             table.Cell()
                 .Row(rowIndex)
@@ -242,7 +243,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 });
         }
 
-        private void GenerateProjectsSection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
+        private static void GenerateProjectsSection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
         {
             AddTitleTextForRightPanel(column, GetTranslatedWord(type, "Projects", "Projekty"));
 
@@ -257,16 +258,17 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 uint rowIndex = 1;
                 foreach (ProjectResponse project in resumeResponse.Projects)
                 {
+
                     GenerateProjectSection(table, project, rowIndex++);
                 }
             });
         }
 
-        private void GenerateProjectSection(TableDescriptor table, ProjectResponse project, uint rowIndex)
+        private static void GenerateProjectSection(TableDescriptor table, ProjectResponse project, uint rowIndex)
         {
             table
                 .Cell()
-                .Row(rowIndex)
+                .Row(rowIndex++)
                 .Column(1)
                 .Text($"{project.StartDate.ToCustomString()} - {project.EndDate.ToCustomString()}")
                 .FontColor(CustomColors.RightPaneFontColor);
@@ -274,7 +276,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
             uint columnRowIndex = 1;
             table
             .Cell()
-            .Row(rowIndex++)
+            .Row(rowIndex)
             .Column(2)
             .Table(columnTable =>
             {
@@ -306,7 +308,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
             });
         }
 
-        private void GenerateDescriptionForProjectItem(TableDescriptor table, ProjectResponse project, uint columnRowIndex)
+        private static void GenerateDescriptionForProjectItem(TableDescriptor table, ProjectResponse project, uint columnRowIndex)
         {
             table
                 .Cell()
@@ -328,7 +330,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
         }
 
 
-        private void GenerateWorkHistorySection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
+        private static void GenerateWorkHistorySection(ColumnDescriptor column, ResumeResponse resumeResponse, ApplicationLanguageType type)
         {
             AddTitleTextForRightPanel(column, GetTranslatedWord(type, "Work History", "Doświadczenie zawodowe"));
 
@@ -348,20 +350,22 @@ namespace MySiteWebApi.Infrastructure.Pdf
             });
         }
 
-        private void GenerateWorkHistoryItemSection(TableDescriptor table, ExpirienceResponse expirience, uint rowIndex)
+        private static void GenerateWorkHistoryItemSection(TableDescriptor table, ExpirienceResponse expirience, uint rowIndex)
         {
             table
                 .Cell()
                 .Row(rowIndex)
                 .Column(1)
+                .PaddingTop(10)
                 .Text($"{expirience.StartDate.ToCustomString()} - {expirience.EndDate.ToCustomString()}")
                 .FontColor(CustomColors.RightPaneFontColor);
 
             uint columnRowIndex = 1;
             table
                 .Cell()
-                .Row(rowIndex++)
+                .Row(rowIndex)
                 .Column(2)
+                .PaddingTop(10)
                 .Table(columnTable =>
                 {
                     columnTable.ColumnsDefinition(columns =>
@@ -403,7 +407,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 });
         }
 
-        private void GenerateDescriptionForWorkHistoryItem(TableDescriptor table, ExpirienceResponse expirience, uint columnRowIndex)
+        private static void GenerateDescriptionForWorkHistoryItem(TableDescriptor table, ExpirienceResponse expirience, uint columnRowIndex)
         {
             table
                 .Cell()
@@ -424,7 +428,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 });
         }
 
-        private void GenerateDecriptionLineItem(TableDescriptor table, string text, uint lineIndex)
+        private static void GenerateDecriptionLineItem(TableDescriptor table, string text, uint lineIndex)
         {
             table
                 .Cell()
@@ -437,7 +441,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 .FontColor(CustomColors.RightPaneFontColor);
         }
 
-        private void GenerateCvClauseSection(ColumnDescriptor column, ApplicationLanguageType type)
+        private static void GenerateCvClauseSection(ColumnDescriptor column, ApplicationLanguageType type)
         {
             var cvClause = "I hereby give consent for my personal data included in my application to be processed for the purposes of the recruitment process under the " +
                     "European Parliament's and Council of the European Union Regulation on the Protection of Natural Persons as of 27 April 2016, with regard " +
@@ -450,8 +454,8 @@ namespace MySiteWebApi.Infrastructure.Pdf
             }
 
             uint paddingTop = type == ApplicationLanguageType.En
-                               ? (uint)100
-                               : 10;
+                               ? (uint)510
+                               : 460;
 
             column
                 .Item()
@@ -461,7 +465,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 .FontColor(CustomColors.RightPaneFontColor);
         }
 
-        private void GenerateFooterSection(PageDescriptor page)
+        private static void GenerateFooterSection(PageDescriptor page)
         {
             page.Footer()
                 .AlignCenter()
@@ -479,7 +483,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
             return Convert.FromBase64String(mainPhotoBase64String);
         }
 
-        private void AddTableTitleColumnForLeftPanel(TableDescriptor table, uint rowIndex, uint columnIndex, string text, bool isTitle = false)
+        private static void AddTableTitleColumnForLeftPanel(TableDescriptor table, uint rowIndex, uint columnIndex, string text, bool isTitle = false)
         {
             table.Cell()
                 .Row(rowIndex)
@@ -490,7 +494,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 .FontColor(CustomColors.LeftPaneFontColor);
         }
 
-        private void AddTableValueColumnForLeftPanel(TableDescriptor table, uint rowIndex, uint columnIndex, string text, bool isTitle = false)
+        private static void AddTableValueColumnForLeftPanel(TableDescriptor table, uint rowIndex, uint columnIndex, string text, bool isTitle = false)
         {
             table.Cell()
                 .Row(rowIndex)
@@ -503,7 +507,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 .FontColor(CustomColors.LeftPaneFontColor);
         }
 
-        private void AddTitleTextForRightPanel(ColumnDescriptor column, string text)
+        private static void AddTitleTextForRightPanel(ColumnDescriptor column, string text)
         {
             column
                 .Item()
@@ -516,7 +520,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 .FontColor(CustomColors.RightTitleFontColor);
         }
 
-        private void AddTitleTextForLeftPanel(ColumnDescriptor column, string text)
+        private static void AddTitleTextForLeftPanel(ColumnDescriptor column, string text)
         {
             column
                 .Item()
@@ -530,7 +534,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 .FontColor(CustomColors.LeftPaneFontColor);
         }
 
-        private void AddTextForLeftPanel(ColumnDescriptor column, string text)
+        private static void AddTextForLeftPanel(ColumnDescriptor column, string text)
         {
             column
                 .Item()
@@ -541,7 +545,7 @@ namespace MySiteWebApi.Infrastructure.Pdf
                 .FontColor(CustomColors.LeftPaneFontColor);
         }
 
-        private string GetTranslatedWord(ApplicationLanguageType type, string englishWord, string polishWord)
+        private static string GetTranslatedWord(ApplicationLanguageType type, string englishWord, string polishWord)
             => type switch
             {
                 ApplicationLanguageType.En => englishWord,

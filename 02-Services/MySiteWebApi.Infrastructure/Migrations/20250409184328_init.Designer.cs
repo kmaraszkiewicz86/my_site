@@ -12,7 +12,7 @@ using MySiteWebApi.Infrastructure.Database.DatabaseContexts;
 namespace MySiteWebApi.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250407200047_init")]
+    [Migration("20250409184328_init")]
     partial class init
     {
         /// <inheritdoc />
@@ -568,7 +568,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            ApplicationLanguageId = 2,
+                            ApplicationLanguageId = 1,
                             ExpirienceId = 1,
                             Line = "Manage, develop and extend applications and API services for HR systems used by the head office and Rossmann shops.",
                             Priority = 1
@@ -1339,7 +1339,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         {
                             Id = 1,
                             ApplicationLanguageId = 1,
-                            Line = "I am a passionate full-stack developer working with .NET technologies. I love to learn new technologies, primarily within .NET, but I'm also interested in learning technologies from JavaScript/TypeScript and databases like SQL Server and Oracle.",
+                            Line = "I am a passionate full-stack developer specializing in .NET technologies. I enjoy learning new tools and frameworks—primarily within the .NET ecosystem—but I’m also interested in exploring JavaScript/TypeScript technologies and working with databases like SQL Server and Oracle.",
                             PersonalDataId = 1,
                             Priority = 1
                         },
@@ -1347,7 +1347,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         {
                             Id = 2,
                             ApplicationLanguageId = 1,
-                            Line = "I develop logic using APIs and the .NET framework. I have the skills to build applications from .NET 4 to .NET 8.",
+                            Line = "I build application logic using APIs and the .NET framework, with experience ranging from .NET 4 to .NET 9.",
                             PersonalDataId = 1,
                             Priority = 2
                         },
@@ -1355,7 +1355,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         {
                             Id = 3,
                             ApplicationLanguageId = 1,
-                            Line = "I create user interfaces using technologies such as Blazor, Angular, Xamarin Forms/MAUI, and React.",
+                            Line = "I develop user interfaces using Blazor, Angular, Xamarin Forms/MAUI, and React.",
                             PersonalDataId = 1,
                             Priority = 4
                         },
@@ -1363,7 +1363,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         {
                             Id = 4,
                             ApplicationLanguageId = 1,
-                            Line = "I have skills in using Onion, Microservice, or Monolithic architecture patterns and applying them with MVVM, MVC, and Restful API. Additionally, I use the Mediator and CQRS approach to build clean code applications. I have knowledge in building architectures using Domain-Driven Design.",
+                            Line = "I’m skilled in applying architectural patterns such as Onion, Microservices, and Monolithic architectures, combined with MVVM, MVC, and RESTful API design. I also follow clean code principles by leveraging the Mediator and CQRS patterns. I have knowledge in building architectures using Domain-Driven Design.",
                             PersonalDataId = 1,
                             Priority = 5
                         },
@@ -1379,7 +1379,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                         {
                             Id = 6,
                             ApplicationLanguageId = 1,
-                            Line = "I use xUnit, NUnit, and tools like Selenium, as well as .NET packages like NSubstitute and Moq, to create good unit tests and integration tests for .NET applications.",
+                            Line = "For testing, I use xUnit, NUnit, and tools like Selenium, along with mocking frameworks such as NSubstitute and Moq, to write effective unit and integration tests for .NET applications.",
                             PersonalDataId = 1,
                             Priority = 7
                         },

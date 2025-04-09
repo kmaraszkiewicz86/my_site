@@ -459,7 +459,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                     Id = id++,
                     Line = "Manage, develop and extend applications and API services for HR systems used by the head office and Rossmann shops.",
                     ExpirienceId = expirienceId++,
-                    ApplicationLanguageId = 2,
+                    ApplicationLanguageId = 1,
                     Priority = 1
                 },
                 new ExpirienceDescriptionLine
