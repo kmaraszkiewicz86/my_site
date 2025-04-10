@@ -64,7 +64,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                     CompanyName = "Rossmann Supermarkety Drogeryjne Polska Sp. z o.o.",
                     Position = "Programista .net",
                     ExpirienceDescriptionLines = _expirienceDescriptionLines.Take(1),
-                    UsedSkills = "C#, Angular, ASP.NET Core, Windows Forms, EntityFramework, Visual Studio, .net framework, .net core / .net 5,6,7, MSSql, xUnit, AutoFixture, nSubtitute, Shouldly, Moq, Docker, Kubernetes, DDD, CQRS, Mediatr",
+                    UsedSkills = "C#, Angular, ASP.NET Core, Windows Forms, EntityFramework, Visual Studio, .net framework, .net core / .net 8 - 9, MSSql, xUnit, AutoFixture, nSubtitute, Shouldly, Moq, Docker, Kubernetes, DDD, CQRS, Mediatr",
                     ResumeId = _entities.First().Id,
                     Priority = 1
                 },
@@ -76,7 +76,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                     CompanyName = "Software Interactive",
                     Position = ".Net developer",
                     ExpirienceDescriptionLines = _expirienceDescriptionLines.Take(2),
-                    UsedSkills = "C#, Xamarin, Angular, Blazor, ASP.NET MVC, ASP.NET Core, EntityFramework, Visual Studio, .net framework, .net core / .net 5,6,7, MSSql, xUnit, MSTest, Moq, Docker, RabbitMq, Azure Piplines, Azure DevOps, Azure, DDD",
+                    UsedSkills = "C#, Xamarin, Angular, Blazor, ASP.NET MVC, ASP.NET Core, EntityFramework, Visual Studio, .net framework, .net core / .net 6 - 8, MSSql, xUnit, MSTest, Moq, Docker, RabbitMq, Azure Piplines, Azure DevOps, Azure, DDD",
                     ResumeId = _entities.First().Id,
                     Priority = 1
                 },
@@ -171,7 +171,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Wspieranie aplikacji, serwisów API oraz systemy bazodanowe dla autoreskiego systemu kadrowego dla centrali firmy oraz dla drogerii Rossmann.",
+                    Line = "Wspieranie aplikacji, serwisów API oraz systemów bazodanowych dla autorskiego systemu kadrowego.",
                     ExpirienceId = expirienceId++,
                     ApplicationLanguageId = 2,
                     Priority = 1
@@ -187,7 +187,7 @@ namespace MySiteWebApi.Infrastructure.Database.Configurations
                 new ExpirienceDescriptionLine
                 {
                     Id = id++,
-                    Line = "Tworzenie aplikcaji używając Entity Framework Core oraz Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. " +
+                    Line = "Tworzenie aplikacji używając Entity Framework Core oraz Ef6 do pobierania i zarządania danymi w bazie danych z aplikacji .net. " +
                         "Tworzenie schematów baz danych używająć migracji Entity Framework",
                     ExpirienceId = expirienceId,
                     ApplicationLanguageId = 2,

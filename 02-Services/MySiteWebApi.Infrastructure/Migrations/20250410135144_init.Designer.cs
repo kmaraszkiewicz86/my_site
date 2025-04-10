@@ -12,7 +12,7 @@ using MySiteWebApi.Infrastructure.Database.DatabaseContexts;
 namespace MySiteWebApi.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20250409184328_init")]
+    [Migration("20250410135144_init")]
     partial class init
     {
         /// <inheritdoc />
@@ -463,7 +463,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                             Priority = 1,
                             ResumeId = 1,
                             StartDate = new DateTime(2024, 2, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            UsedSkills = "C#, Angular, ASP.NET Core, Windows Forms, EntityFramework, Visual Studio, .net framework, .net core / .net 5,6,7, MSSql, xUnit, AutoFixture, nSubtitute, Shouldly, Moq, Docker, Kubernetes, DDD, CQRS, Mediatr"
+                            UsedSkills = "C#, Angular, ASP.NET Core, Windows Forms, EntityFramework, Visual Studio, .net framework, .net core / .net 8 - 9, MSSql, xUnit, AutoFixture, nSubtitute, Shouldly, Moq, Docker, Kubernetes, DDD, CQRS, Mediatr"
                         },
                         new
                         {
@@ -474,7 +474,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                             Priority = 1,
                             ResumeId = 1,
                             StartDate = new DateTime(2023, 3, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            UsedSkills = "C#, Xamarin, Angular, Blazor, ASP.NET MVC, ASP.NET Core, EntityFramework, Visual Studio, .net framework, .net core / .net 5,6,7, MSSql, xUnit, MSTest, Moq, Docker, RabbitMq, Azure Piplines, Azure DevOps, Azure, DDD"
+                            UsedSkills = "C#, Xamarin, Angular, Blazor, ASP.NET MVC, ASP.NET Core, EntityFramework, Visual Studio, .net framework, .net core / .net 6 - 8, MSSql, xUnit, MSTest, Moq, Docker, RabbitMq, Azure Piplines, Azure DevOps, Azure, DDD"
                         },
                         new
                         {
@@ -842,7 +842,7 @@ namespace MySiteWebApi.Infrastructure.Migrations
                             Id = 35,
                             ApplicationLanguageId = 2,
                             ExpirienceId = 1,
-                            Line = "Wspieranie aplikacji, serwisów API oraz systemy bazodanowe dla autoreskiego systemu kadrowego dla centrali firmy oraz dla drogerii Rossmann.",
+                            Line = "Wspieranie aplikacji, serwisów API oraz systemy bazodanowe dla autorskiego systemu kadrowego dla centrali firmy oraz dla drogerii Rossmann.",
                             Priority = 1
                         },
                         new
