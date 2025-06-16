@@ -448,14 +448,13 @@ namespace MySiteWebApi.Infrastructure.Pdf
                     "to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (Data Protection Directive)";
             if (type == ApplicationLanguageType.PL)
             {
-                cvClause = "Wyrażam zgodę na przetwarzanie podanych przeze mnie moich danych osobowych, których podanie nie wynika z przepisów prawa, " +
-                    "przez PKP Polskie Linie Kolejowe Spółka Akcyjna z siedzibą znajdującą się pod adresem: 03-734 Warszawa, ul. Targowa 74, " +
-                    "w celu rozpatrzenia mojej kandydatury na potrzeby niniejszej rekrutacji.";
+                cvClause = "Wyrażam zgodę na przetwarzanie moich danych osobowych zawartych w ofercie pracy dla potrzeb niezbędnych do " +
+                    "realizacji procesu rekrutacji (zgodnie z Ustawą z dn. 29.08.97 o Ochronie Danych Osobowych Dz.U.Nr 133 pozycja 883).";
             }
 
             uint paddingTop = type == ApplicationLanguageType.En
                                ? (uint)510
-                               : 460;
+                               : 470;
 
             column
                 .Item()
