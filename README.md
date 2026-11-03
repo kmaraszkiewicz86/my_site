@@ -2,7 +2,7 @@
 
 ## English
 
-A static personal portfolio is being built in stages with Vite, TypeScript, HTML5 and CSS3. The current stage is an empty application shell; portfolio content, styling, translations and PDF generation will be added in later stages. Vitest is configured for unit tests. The previous application is documented in [`old/`](old/README.md), and the original `banner.png` remains in the repository root for later use.
+A static personal CV and portfolio is being built with Vite, TypeScript, HTML5 and CSS3. The current Polish version presents Krzysztof Maraszkiewicz's professional profile, work history, education, skills, publications, NuGet packages and .NET MAUI projects. English translations and PDF generation are planned for later stages. Vitest is configured for unit tests. The previous application is documented in [`old/`](old/README.md), and the original `banner.png` remains in the repository root.
 
 ### Requirements
 
@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Open the local address printed by Vite. The page is intentionally empty at this stage.
+Open the local address printed by Vite. The page currently displays a visual prototype with illustrative data.
 
 ### Build and tests
 
@@ -28,22 +28,28 @@ Run these commands from `src/my-site-ui/`:
 npm run build
 npm run preview
 npm test
+npm run format
+npm run format:check
 ```
 
-The production build is created in `src/my-site-ui/dist/`. The test command succeeds when no tests exist yet; meaningful tests will be added with application logic. `npm run preview` serves a previously generated build locally.
+The production build is created in `src/my-site-ui/dist/`. The test command succeeds when no tests exist yet; meaningful tests will be added with application logic. `npm run preview` serves a previously generated build locally. `npm run format` formats the whole new UI project and the root `README.md` and `AGENTS.md`; `npm run format:check` checks the same files. Build output and installed dependencies are excluded.
 
 ### Project structure
 
 - `src/my-site-ui/index.html`: application entry page.
 - `src/my-site-ui/src/main.ts`: TypeScript entry point.
-- `src/my-site-ui/src/styles/main.css`: reserved stylesheet.
+- `src/my-site-ui/src/styles/main.css`: visual styles and responsive layout.
+- `src/my-site-ui/src/components/features/`: each feature or section has a folder containing its TypeScript component, HTML markup and any local partial templates.
+- `src/my-site-ui/src/services/template.ts`: inserts data into HTML templates.
+- `src/my-site-ui/src/data/portfolio.pl.ts`: Polish profile and portfolio content.
+- `src/my-site-ui/public/assets/images/`: copied banner asset.
 - `old/`: legacy application, excluded from the new build.
 
 Instructions for content, translations, PDF generation and deployment to webio.pl will be added when those features are implemented.
 
 ## Polski
 
-Statyczne portfolio powstaje etapami z użyciem Vite, TypeScript, HTML5 i CSS3. Obecny etap obejmuje pusty szablon aplikacji; treści, wygląd, tłumaczenia i generowanie PDF zostaną dodane później. Vitest jest skonfigurowany do testów jednostkowych. Poprzednia aplikacja jest opisana w [`old/`](old/README.md), a oryginalny `banner.png` pozostaje w katalogu głównym do późniejszego wykorzystania.
+Statyczna wizytówka i portfolio CV powstaje z użyciem Vite, TypeScript, HTML5 i CSS3. Polska wersja przedstawia profil zawodowy Krzysztofa Maraszkiewicza, doświadczenie, edukację, umiejętności, publikacje, pakiety NuGet i aplikacje .NET MAUI. Tłumaczenie angielskie i generowanie PDF są zaplanowane na późniejsze etapy. Vitest jest skonfigurowany do testów jednostkowych. Poprzednia aplikacja jest opisana w [`old/`](old/README.md), a oryginalny `banner.png` pozostaje w katalogu głównym.
 
 ### Wymagania
 
@@ -59,7 +65,7 @@ npm install
 npm run dev
 ```
 
-Otwórz lokalny adres wyświetlony przez Vite. Na tym etapie strona jest celowo pusta.
+Otwórz lokalny adres wyświetlony przez Vite. Na tym etapie strona pokazuje prototyp wizualny z przykładowymi danymi.
 
 ### Budowanie i testy
 
@@ -69,15 +75,21 @@ Uruchom poniższe polecenia w katalogu `src/my-site-ui/`:
 npm run build
 npm run preview
 npm test
+npm run format
+npm run format:check
 ```
 
-Wersja produkcyjna powstaje w katalogu `src/my-site-ui/dist/`. Polecenie testowe kończy się poprawnie również wtedy, gdy testów jeszcze nie ma; będą dodawane wraz z logiką aplikacji. `npm run preview` uruchamia lokalny podgląd wcześniej zbudowanej wersji.
+Wersja produkcyjna powstaje w katalogu `src/my-site-ui/dist/`. Polecenie testowe kończy się poprawnie również wtedy, gdy testów jeszcze nie ma; będą dodawane wraz z logiką aplikacji. `npm run preview` uruchamia lokalny podgląd wcześniej zbudowanej wersji. `npm run format` formatuje cały nowy projekt interfejsu oraz główne pliki `README.md` i `AGENTS.md`; `npm run format:check` sprawdza ten sam zakres. Pliki wynikowe i zainstalowane zależności są pomijane.
 
 ### Struktura projektu
 
 - `src/my-site-ui/index.html` — strona wejściowa aplikacji.
 - `src/my-site-ui/src/main.ts` — punkt wejścia TypeScript.
-- `src/my-site-ui/src/styles/main.css` — przygotowany plik stylów.
+- `src/my-site-ui/src/styles/main.css` — style i układ responsywny.
+- `src/my-site-ui/src/components/features/` — każda funkcja lub sekcja ma własny folder z komponentem TypeScript, plikiem HTML i lokalnymi fragmentami szablonu.
+- `src/my-site-ui/src/services/template.ts` — wstawianie danych do szablonów HTML.
+- `src/my-site-ui/src/data/portfolio.pl.ts` — polski profil i treści portfolio.
+- `src/my-site-ui/public/assets/images/` — kopia bannera.
 - `old/` — stara aplikacja, wyłączona z nowego procesu budowania.
 
 Instrukcje edycji treści, tłumaczeń, generowania PDF i wdrożenia na webio.pl zostaną dodane wraz z tymi funkcjonalnościami.
