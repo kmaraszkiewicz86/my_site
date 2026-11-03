@@ -1,28 +1,24 @@
-<section class="intro-banner" id="start">
-  <div
-    class="intro-banner-image"
-    role="img"
-    aria-label="Banner przedstawiający programistę przy biurku"
-  ></div>
+<section class="intro-banner" id="top">
+  <div class="intro-banner-image" role="img" aria-label="{{introImageAlt}}"></div>
   <div class="intro-banner-shade"></div>
   <div class="intro-banner-inner">
     <div class="intro-banner-copy">
-      <p class="eyebrow"><span class="status-dot"></span> PROGRAMISTA · {{location}}</p>
+      <p class="eyebrow"><span class="status-dot"></span> {{introEyebrow}}</p>
       <h1>{{name}}<br /><span>{{role}}</span></h1>
       <p class="intro-banner-description">{{summary}}</p>
       <div class="intro-banner-actions">
-        <a class="button button-primary" href="#doswiadczenie">
-          Doświadczenie <span aria-hidden="true">↗</span>
+        <a class="button button-primary" href="#experience">
+          {{introExperienceButton}} <span aria-hidden="true">↗</span>
         </a>
-        <a class="button button-outline" href="#aplikacje">
-          Projekty <span aria-hidden="true">↓</span>
+        <a class="button button-outline" href="#applications">
+          {{introProjectsButton}} <span aria-hidden="true">↓</span>
         </a>
       </div>
-      <div class="intro-banner-note"><span>01</span><i></i> PROFIL ZAWODOWY</div>
+      <div class="intro-banner-note"><span>01</span><i></i> {{introNote}}</div>
     </div>
   </div>
   <div class="intro-banner-bottom">
-    <span>C# · .NET · AZURE · APLIKACJE MOBILNE</span>
-    <a href="#doswiadczenie">ZOBACZ CV <span aria-hidden="true">↓</span></a>
+    <span>{{introBottomTagline}}</span>
+    <a href="#experience">{{introCvLink}} <span aria-hidden="true">↓</span></a>
   </div>
 </section>

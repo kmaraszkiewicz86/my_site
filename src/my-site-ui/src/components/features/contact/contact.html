@@ -1,21 +1,21 @@
-<section class="contact-section" id="kontakt">
+<section class="contact-section" id="contact">
   <div>
-    <p class="section-kicker"><span>10 /</span> KONTAKT</p>
-    <h2>Kontakt<br /><em>{{name}}</em></h2>
+    <p class="section-kicker"><span>10 /</span> {{contactKicker}}</p>
+    <h2>{{contactTitle}}<br /><em>{{name}}</em></h2>
     <p>{{role}} · {{location}}</p>
   </div>
   <div class="contact-links">
     <a href="mailto:{{email}}">
-      <span>E-MAIL</span>
+      <span>{{emailLabel}}</span>
       <strong>{{email}} <span aria-hidden="true">↗</span></strong>
     </a>
     <a href="{{linkedIn}}" target="_blank" rel="noreferrer">
-      <span>LINKEDIN</span>
-      <strong>Profil zawodowy ↗</strong>
+      <span>{{linkedinLabel}}</span>
+      <strong>{{linkedinLink}} ↗</strong>
     </a>
     <a href="{{github}}" target="_blank" rel="noreferrer">
-      <span>GITHUB</span>
-      <strong>Projekty i kod ↗</strong>
+      <span>{{githubLabel}}</span>
+      <strong>{{githubLink}} ↗</strong>
     </a>
   </div>
 </section>

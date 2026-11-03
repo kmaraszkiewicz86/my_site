@@ -3,6 +3,18 @@
   <div>
     <h3>{{title}}</h3>
     <p class="timeline-org">{{organization}}</p>
-    <p>{{description}}</p>
+    <p class="timeline-role-tag">{{roleTag}}</p>
+    <p class="timeline-summary">{{description}}</p>
+    <details class="experience-details">
+      <summary>{{experienceResponsibilitiesLabel}} ({{responsibilityCount}})</summary>
+      <ul class="experience-responsibilities">
+        {{items}}
+      </ul>
+    </details>
+    <section class="experience-skills">
+      <h4>{{experienceSkillsLabel}}</h4>
+      <div class="skill-list">{{skills}}</div>
+    </section>
+    {{projectSection}}
   </div>
 </article>

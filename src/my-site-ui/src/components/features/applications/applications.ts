@@ -1,9 +1,9 @@
 import template from './applications.html?raw';
-import { applications } from '../../../data/portfolio.pl';
+import type { LanguageRenderContext } from '../../../models/localization';
 import { renderShowcase } from '../showcase-card/showcase-card';
 import { renderTemplate } from '../../../services/template';
 
 /** Render the applications section from its HTML template and sample data. */
-export function renderApplications(): string {
-  return renderTemplate(template, {}, renderShowcase(applications));
+export function renderApplications(context: LanguageRenderContext): string {
+  return renderTemplate(template, context.messages, renderShowcase(context.portfolio.applications));
 }

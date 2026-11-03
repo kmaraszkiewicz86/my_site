@@ -12,6 +12,8 @@ The new Vite project lives in `src/my-site-ui/`; paths such as `src`, `public` a
 
 Write code, identifiers, comments and documentation in English. Document every class, method and function with English JSDoc describing its purpose, significant parameters and return value where applicable. Use clear, strongly typed TypeScript and avoid needless abstractions, patterns and libraries. Provide responsive layouts, accessibility, basic SEO and optimized images. Support Polish and English PDF CV downloads and a maintainable HTML-to-PDF generation process when appropriate.
 
+All implementation-facing names must remain English, including HTML `id` and `class` values, anchor fragments, CSS selectors, `data-*` attributes, TypeScript identifiers and test names. User-facing Polish or English copy belongs in localized content and translation files, not in implementation identifiers.
+
 ## Tests and documentation
 
 Use Vitest for meaningful unit tests of conditional logic, language selection, CV data selection, link generation, mappings and important helpers. Use Arrange / Act / Assert, English test descriptions and JSDoc describing the purpose of tested functions. Do not test static declarations or interfaces without logic. Update README.md whenever functionality or project structure changes; maintain Polish and English instructions covering setup, development, builds, tests, content, translations, PDF generation and deployment.

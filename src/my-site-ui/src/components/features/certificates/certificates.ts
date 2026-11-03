@@ -1,19 +1,24 @@
 import credentialTemplate from './credential-item.html?raw';
 import languageTemplate from './language-item.html?raw';
 import template from './certificates.html?raw';
-import { credentials, languages } from '../../../data/portfolio.pl';
+import type { LanguageRenderContext } from '../../../models/localization';
 import { renderTemplate } from '../../../services/template';
 
 /** Render language and certificate details from their local HTML components. */
-export function renderCertificates(): string {
-  const languageItems = languages
+export function renderCertificates(context: LanguageRenderContext): string {
+  const languageItems = context.portfolio.languages
     .map((language) => renderTemplate(languageTemplate, language))
     .join('');
-  const credentialItems = credentials
-    .map((credential) => renderTemplate(credentialTemplate, credential))
+  const credentialItems = context.portfolio.credentials
+    .map((credential) =>
+      renderTemplate(credentialTemplate, {
+        ...credential,
+        openCredentialLink: context.messages.openCredentialLink,
+      }),
+    )
     .join('');
 
-  return template
+  return renderTemplate(template, context.messages)
     .replace('{{languages}}', languageItems)
     .replace('{{credentials}}', credentialItems);
 }

@@ -1,9 +1,9 @@
 import template from './videos.html?raw';
-import { videos } from '../../../data/portfolio.pl';
+import type { LanguageRenderContext } from '../../../models/localization';
 import { renderShowcase } from '../showcase-card/showcase-card';
 import { renderTemplate } from '../../../services/template';
 
 /** Render the archived video section from its local HTML component. */
-export function renderVideos(): string {
-  return renderTemplate(template, {}, renderShowcase(videos));
+export function renderVideos(context: LanguageRenderContext): string {
+  return renderTemplate(template, context.messages, renderShowcase(context.portfolio.videos));
 }

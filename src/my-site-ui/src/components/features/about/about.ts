@@ -1,8 +1,8 @@
 import template from './about.html?raw';
-import { profile } from '../../../data/portfolio.pl';
+import type { LanguageRenderContext } from '../../../models/localization';
 import { renderTemplate } from '../../../services/template';
 
 /** Render the profile summary from its HTML component. */
-export function renderAbout(): string {
-  return renderTemplate(template, profile);
+export function renderAbout(context: LanguageRenderContext): string {
+  return renderTemplate(template, { ...context.messages, ...context.portfolio.profile });
 }

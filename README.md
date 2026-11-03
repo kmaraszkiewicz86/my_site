@@ -2,7 +2,7 @@
 
 ## English
 
-A static personal CV and portfolio is being built with Vite, TypeScript, HTML5 and CSS3. The current Polish version presents Krzysztof Maraszkiewicz's professional profile, work history, education, skills, English language proficiency, certificates, courses, articles, archived YouTube videos, NuGet packages and .NET MAUI projects. English translations and PDF generation are planned for later stages. Vitest is configured for unit tests. The previous application is documented in [`old/`](old/README.md), and the original `banner.png` remains in the repository root.
+A static bilingual personal CV and portfolio built with Vite, TypeScript, HTML5 and CSS3. Polish and English versions present Krzysztof Maraszkiewicz's professional profile, work history, education, skills, certificates, courses, articles, archived YouTube videos, NuGet packages and .NET MAUI projects. The language switch saves the selected locale in `localStorage` and defaults to English. Vitest is used for unit tests. The previous application is documented in [`old/`](old/README.md), and the original `banner.png` remains in the repository root.
 
 ### Requirements
 
@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Open the local address printed by Vite. The page currently displays a visual prototype with illustrative data.
+Open the local address printed by Vite. The page starts in English unless a Polish preference was previously saved; use the language control in the header to switch languages.
 
 ### Build and tests
 
@@ -32,7 +32,7 @@ npm run format
 npm run format:check
 ```
 
-The production build is created in `src/my-site-ui/dist/`. The test command succeeds when no tests exist yet; meaningful tests will be added with application logic. `npm run preview` serves a previously generated build locally. `npm run format` formats the whole new UI project and the root `README.md` and `AGENTS.md`; `npm run format:check` checks the same files. Build output and installed dependencies are excluded.
+The production build is created in `src/my-site-ui/dist/`. `npm run preview` serves a previously generated build locally. `npm test` runs the Vitest unit tests for language selection, localized portfolio data and complete experience rendering. `npm run format` formats the whole new UI project and the root `README.md` and `AGENTS.md`; `npm run format:check` checks the same files. Build output and installed dependencies are excluded.
 
 ### Project structure
 
@@ -41,16 +41,29 @@ The production build is created in `src/my-site-ui/dist/`. The test command succ
 - `src/my-site-ui/src/styles/main.css`: visual styles and responsive layout.
 - `src/my-site-ui/src/components/features/`: each feature or section has a folder containing its TypeScript component, HTML markup and any local partial templates.
 - `src/my-site-ui/src/services/template.ts`: inserts data into HTML templates.
-- `src/my-site-ui/src/data/portfolio.pl.ts`: Polish profile and portfolio content.
+- `src/my-site-ui/src/data/portfolio.pl.ts` and `portfolio.en.ts`: Polish and English profile, CV and portfolio content.
+- `src/my-site-ui/src/locales/pl.json` and `en.json`: Polish and English interface translations.
+- `src/my-site-ui/src/services/localization.ts`: saved language preference and translation selection.
+- `src/my-site-ui/src/services/portfolio-data.ts`: localized CV data selection.
 - `src/my-site-ui/public/assets/certificates/`: downloadable certificate originals linked from the CV.
 - `src/my-site-ui/public/assets/images/`: copied banner asset.
 - `old/`: legacy application, excluded from the new build.
 
-Instructions for content, translations, PDF generation and deployment to webio.pl will be added when those features are implemented.
+Each experience entry keeps the complete duty list, role-specific skills and any named project found in the supplied portfolio HTML. Duties are collapsed by default in a native, keyboard-accessible disclosure control; the full list remains available for each role.
+
+### Updating content and languages
+
+Edit CV entries and portfolio cards in both `src/my-site-ui/src/data/portfolio.pl.ts` and `portfolio.en.ts`. Keep both datasets aligned and preserve the same item order where the content represents the same record. Update interface labels in `src/my-site-ui/src/locales/pl.json` and `en.json`, keeping the keys identical. The language service uses the `portfolio-language` local-storage key and defaults to English.
+
+Certificate files belong in `src/my-site-ui/public/assets/certificates/`; reference them from both language datasets with paths under `/assets/certificates/`. CV PDF download files and automated HTML-to-PDF generation have not been implemented yet.
+
+### Static deployment
+
+Run `npm run build` from `src/my-site-ui/`, then upload the contents of `src/my-site-ui/dist/` to the web directory configured for the portfolio domain in the webio.pl hosting panel. The domain's document root must point to the uploaded static files so that `index.html` is served at the site root. No server-side runtime or database is required.
 
 ## Polski
 
-Statyczna wizytówka i portfolio CV powstaje z użyciem Vite, TypeScript, HTML5 i CSS3. Polska wersja przedstawia profil zawodowy Krzysztofa Maraszkiewicza, doświadczenie, edukację, umiejętności, znajomość angielskiego, certyfikaty, kursy, artykuły, archiwalne materiały YouTube, pakiety NuGet i aplikacje .NET MAUI. Tłumaczenie angielskie i generowanie PDF są zaplanowane na późniejsze etapy. Vitest jest skonfigurowany do testów jednostkowych. Poprzednia aplikacja jest opisana w [`old/`](old/README.md), a oryginalny `banner.png` pozostaje w katalogu głównym.
+Statyczna, dwujęzyczna wizytówka i portfolio CV zbudowane z użyciem Vite, TypeScript, HTML5 i CSS3. Wersje polska i angielska przedstawiają profil zawodowy Krzysztofa Maraszkiewicza, doświadczenie, edukację, umiejętności, certyfikaty, kursy, artykuły, archiwalne materiały YouTube, pakiety NuGet i aplikacje .NET MAUI. Przełącznik języka zapisuje wybór w `localStorage`; domyślnie używany jest angielski. Testy jednostkowe są uruchamiane przez Vitest. Poprzednia aplikacja jest opisana w [`old/`](old/README.md), a oryginalny `banner.png` pozostaje w katalogu głównym.
 
 ### Wymagania
 
@@ -66,7 +79,7 @@ npm install
 npm run dev
 ```
 
-Otwórz lokalny adres wyświetlony przez Vite. Na tym etapie strona pokazuje prototyp wizualny z przykładowymi danymi.
+Otwórz lokalny adres wyświetlony przez Vite. Strona uruchamia się po angielsku, chyba że wcześniej w przeglądarce zapisano wybór języka polskiego. Użyj przełącznika w nagłówku, aby zmienić język.
 
 ### Budowanie i testy
 
@@ -80,7 +93,7 @@ npm run format
 npm run format:check
 ```
 
-Wersja produkcyjna powstaje w katalogu `src/my-site-ui/dist/`. Polecenie testowe kończy się poprawnie również wtedy, gdy testów jeszcze nie ma; będą dodawane wraz z logiką aplikacji. `npm run preview` uruchamia lokalny podgląd wcześniej zbudowanej wersji. `npm run format` formatuje cały nowy projekt interfejsu oraz główne pliki `README.md` i `AGENTS.md`; `npm run format:check` sprawdza ten sam zakres. Pliki wynikowe i zainstalowane zależności są pomijane.
+Wersja produkcyjna powstaje w katalogu `src/my-site-ui/dist/`. `npm run preview` uruchamia lokalny podgląd wcześniej zbudowanej wersji. `npm test` uruchamia testy Vitest sprawdzające wybór języka, danych portfolio i pełne renderowanie doświadczenia. `npm run format` formatuje cały nowy projekt interfejsu oraz główne pliki `README.md` i `AGENTS.md`; `npm run format:check` sprawdza ten sam zakres. Pliki wynikowe i zainstalowane zależności są pomijane.
 
 ### Struktura projektu
 
@@ -89,9 +102,22 @@ Wersja produkcyjna powstaje w katalogu `src/my-site-ui/dist/`. Polecenie testowe
 - `src/my-site-ui/src/styles/main.css` — style i układ responsywny.
 - `src/my-site-ui/src/components/features/` — każda funkcja lub sekcja ma własny folder z komponentem TypeScript, plikiem HTML i lokalnymi fragmentami szablonu.
 - `src/my-site-ui/src/services/template.ts` — wstawianie danych do szablonów HTML.
-- `src/my-site-ui/src/data/portfolio.pl.ts` — polski profil i treści portfolio.
+- `src/my-site-ui/src/data/portfolio.pl.ts` i `portfolio.en.ts` — polskie i angielskie dane profilu, CV i portfolio.
+- `src/my-site-ui/src/locales/pl.json` i `en.json` — tłumaczenia polskiego i angielskiego interfejsu.
+- `src/my-site-ui/src/services/localization.ts` — zapisany wybór języka i dobór tłumaczeń.
+- `src/my-site-ui/src/services/portfolio-data.ts` — wybór językowej wersji danych CV.
 - `src/my-site-ui/public/assets/certificates/` — oryginalne certyfikaty do pobrania z widoku CV.
 - `src/my-site-ui/public/assets/images/` — kopia bannera.
 - `old/` — stara aplikacja, wyłączona z nowego procesu budowania.
 
-Instrukcje edycji treści, tłumaczeń, generowania PDF i wdrożenia na webio.pl zostaną dodane wraz z tymi funkcjonalnościami.
+Każdy wpis doświadczenia zawiera pełny zakres obowiązków, umiejętności przypisane do stanowiska i wymienione w dostarczonym HTML-u nazwy projektów. Obowiązki są domyślnie zwinięte w natywnym, obsługiwanym klawiaturą elemencie; pełna lista pozostaje dostępna dla każdego stanowiska.
+
+### Aktualizacja treści i języków
+
+Edytuj wpisy CV i karty portfolio w plikach `src/my-site-ui/src/data/portfolio.pl.ts` oraz `portfolio.en.ts`. Utrzymuj zgodność obu zbiorów i zachowuj kolejność elementów opisujących te same pozycje. Etykiety interfejsu aktualizuj w `src/my-site-ui/src/locales/pl.json` i `en.json`, pozostawiając identyczne klucze. Serwis językowy zapisuje wybór pod kluczem `portfolio-language` i domyślnie wybiera angielski.
+
+Pliki certyfikatów umieszczaj w `src/my-site-ui/public/assets/certificates/`; w obu zbiorach danych wskazuj je ścieżkami zaczynającymi się od `/assets/certificates/`. Pliki PDF CV i automatyczne generowanie PDF z HTML nie są jeszcze zaimplementowane.
+
+### Wdrożenie statyczne
+
+Uruchom `npm run build` w katalogu `src/my-site-ui/`, a następnie prześlij zawartość `src/my-site-ui/dist/` do katalogu WWW skonfigurowanego dla domeny portfolio w panelu webio.pl. Katalog główny domeny musi wskazywać na przesłane pliki statyczne, tak aby `index.html` był dostępny pod adresem głównym. Nie jest wymagany serwer aplikacyjny ani baza danych.

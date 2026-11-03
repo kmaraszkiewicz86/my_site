@@ -1,22 +1,20 @@
-<section class="section about" id="o-mnie">
+<section class="section about" id="about">
   <div class="section-heading">
     <div>
-      <p class="section-kicker"><span>01 /</span> PROFIL ZAWODOWY</p>
-      <h2>O mnie<span class="title-dot">.</span></h2>
+      <p class="section-kicker"><span>01 /</span> {{aboutKicker}}</p>
+      <h2>{{aboutTitle}}<span class="title-dot">.</span></h2>
     </div>
     <span class="heading-line" aria-hidden="true"></span>
   </div>
   <div class="about-layout">
-    <p class="about-lead">Programowanie w ekosystemie <em>.NET i poza nim.</em></p>
+    <p class="about-lead">{{aboutLeadBefore}} <em>{{aboutLeadHighlight}}</em></p>
     <div class="about-copy">
       <p>{{summary}}</p>
-      <a class="text-link" href="#doswiadczenie"
-        >Zobacz doświadczenie <span aria-hidden="true">↗</span></a
-      >
+      <a class="text-link" href="#experience">{{aboutLink}} <span aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="focus-strip">
-    <span>LOKALIZACJA</span>
+    <span>{{locationLabel}}</span>
     <strong>{{location}} <i>✳</i> Software Engineer</strong>
   </div>
 </section>

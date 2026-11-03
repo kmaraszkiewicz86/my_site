@@ -1,8 +1,8 @@
 import template from './contact.html?raw';
-import { profile } from '../../../data/portfolio.pl';
+import type { LanguageRenderContext } from '../../../models/localization';
 import { renderTemplate } from '../../../services/template';
 
 /** Render the contact links from their HTML component. */
-export function renderContact(): string {
-  return renderTemplate(template, profile);
+export function renderContact(context: LanguageRenderContext): string {
+  return renderTemplate(template, { ...context.messages, ...context.portfolio.profile });
 }

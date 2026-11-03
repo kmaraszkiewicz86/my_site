@@ -1,10 +1,13 @@
 import template from './skills.html?raw';
-import { skills } from '../../../data/portfolio.pl';
+import itemTemplate from './skill-item.html?raw';
+import type { LanguageRenderContext } from '../../../models/localization';
 import { renderTemplate } from '../../../services/template';
 
 /** Render the skills portion of the CV from its HTML template and sample data. */
-export function renderSkills(): string {
-  const items = skills.map((skill) => `<span>${skill}</span>`).join('');
+export function renderSkills(context: LanguageRenderContext): string {
+  const items = context.portfolio.skills
+    .map((skill) => renderTemplate(itemTemplate, { skill }))
+    .join('');
 
-  return renderTemplate(template, {}, items);
+  return renderTemplate(template, context.messages, items);
 }

@@ -38,6 +38,11 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+.language-toggle:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -60,14 +65,14 @@ a:focus-visible {
 }
 
 .header-inner {
-  max-width: 1440px;
+  max-width: 1600px;
   margin: auto;
   min-height: 78px;
-  padding: 0 6%;
+  padding: 0 3.5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 
 .brand {
@@ -102,7 +107,7 @@ a:focus-visible {
 .header-inner nav {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 18px;
 }
 
 .header-inner nav a {
@@ -113,6 +118,30 @@ a:focus-visible {
 
 .header-inner nav a:hover,
 .text-link:hover {
+  color: var(--yellow);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.language-toggle {
+  color: #f7f7f8;
+  background: #1c1c22;
+  border: 1px solid #52525a;
+  border-radius: 3px;
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.language-toggle:hover {
+  border-color: var(--yellow);
   color: var(--yellow);
 }
 
@@ -458,6 +487,80 @@ h1 span {
   margin: 0 0 12px;
 }
 
+.timeline-role-tag {
+  color: var(--violet) !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  margin: -6px 0 16px;
+}
+
+.timeline-summary {
+  color: var(--muted) !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+  margin: 0 0 16px;
+}
+
+.experience-details,
+.experience-skills,
+.experience-projects-block {
+  margin-top: 18px;
+}
+
+.experience-details summary {
+  color: var(--yellow);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  list-style: none;
+  outline-offset: 5px;
+}
+
+.experience-details summary:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+.experience-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.experience-details summary::before {
+  content: '+';
+  display: inline-block;
+  width: 16px;
+  color: var(--yellow);
+}
+
+.experience-details[open] summary::before {
+  content: '−';
+}
+
+.experience-skills h4,
+.experience-projects-block h4 {
+  color: #dedde3;
+  font-size: 11px;
+  margin: 0 0 9px;
+}
+
+.experience-responsibilities {
+  margin-top: 14px !important;
+}
+
+.experience-responsibilities,
+.experience-projects {
+  margin: 0;
+  padding-left: 19px;
+}
+
+.experience-responsibilities li,
+.experience-projects li {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0 0 6px;
+}
+
 .timeline-item p:last-child {
   margin-bottom: 0;
 }
@@ -638,7 +741,7 @@ h1 span {
   font-weight: 400;
 }
 
-@media (max-width: 950px) {
+@media (max-width: 1200px) {
   .header-inner {
     flex-wrap: wrap;
     padding-top: 16px;
@@ -647,13 +750,19 @@ h1 span {
   .header-inner nav {
     order: 3;
     width: 100%;
-    gap: 24px;
+    gap: 20px;
     overflow-x: auto;
     padding: 3px 0;
   }
   .header-contact {
+    margin-left: 0;
+  }
+  .header-actions {
     margin-left: auto;
   }
+}
+
+@media (max-width: 950px) {
   .intro-banner-copy {
     width: 57%;
   }
