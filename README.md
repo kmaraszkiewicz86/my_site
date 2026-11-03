@@ -55,7 +55,7 @@ Each experience entry keeps the complete duty list, role-specific skills and any
 
 Edit CV entries and portfolio cards in both `src/my-site-ui/src/data/portfolio.pl.ts` and `portfolio.en.ts`. Keep both datasets aligned and preserve the same item order where the content represents the same record. Update interface labels in `src/my-site-ui/src/locales/pl.json` and `en.json`, keeping the keys identical. The language service uses the `portfolio-language` local-storage key and defaults to English.
 
-Certificate files belong in `src/my-site-ui/public/assets/certificates/`; reference them from both language datasets with paths under `/assets/certificates/`. CV PDF download files and automated HTML-to-PDF generation have not been implemented yet.
+Certificate files belong in `src/my-site-ui/public/assets/certificates/`; reference them from both language datasets with paths under `/assets/certificates/`. Clicking the CV PDF button renders the current language's CV data into the CV HTML template and generates a downloadable PDF in the browser with `html2pdf.js`; no PDF files are stored or generated during deployment. The Azure workflow runs `npm test` before its normal build and deploy action.
 
 ### Static deployment
 
@@ -116,7 +116,7 @@ Każdy wpis doświadczenia zawiera pełny zakres obowiązków, umiejętności pr
 
 Edytuj wpisy CV i karty portfolio w plikach `src/my-site-ui/src/data/portfolio.pl.ts` oraz `portfolio.en.ts`. Utrzymuj zgodność obu zbiorów i zachowuj kolejność elementów opisujących te same pozycje. Etykiety interfejsu aktualizuj w `src/my-site-ui/src/locales/pl.json` i `en.json`, pozostawiając identyczne klucze. Serwis językowy zapisuje wybór pod kluczem `portfolio-language` i domyślnie wybiera angielski.
 
-Pliki certyfikatów umieszczaj w `src/my-site-ui/public/assets/certificates/`; w obu zbiorach danych wskazuj je ścieżkami zaczynającymi się od `/assets/certificates/`. Pliki PDF CV i automatyczne generowanie PDF z HTML nie są jeszcze zaimplementowane.
+Pliki certyfikatów umieszczaj w `src/my-site-ui/public/assets/certificates/`; w obu zbiorach danych wskazuj je ścieżkami zaczynającymi się od `/assets/certificates/`. Kliknięcie przycisku PDF CV renderuje dane w aktualnym języku do szablonu HTML i generuje plik w przeglądarce za pomocą `html2pdf.js`; żadne pliki CV PDF nie są przechowywane ani generowane podczas wdrożenia. Workflow Azure uruchamia `npm test` przed standardowym buildem i deployem.
 
 ### Wdrożenie statyczne
 

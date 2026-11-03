@@ -322,7 +322,8 @@ h1 span {
   letter-spacing: 1.8px;
 }
 
-.intro-banner-bottom a span {
+.intro-banner-bottom a span,
+.intro-banner-bottom .cv-download-link span {
   color: var(--yellow);
   font-size: 17px;
   padding-left: 8px;
@@ -821,10 +822,11 @@ h1 span {
     left: 22px;
     right: 22px;
   }
-  .intro-banner-bottom > span {
+  .intro-banner-bottom > span:not(.cv-download-status) {
     display: none;
   }
-  .intro-banner-bottom a {
+  .intro-banner-bottom a,
+  .intro-banner-bottom .cv-download-link {
     margin-left: auto;
   }
   .content {

@@ -19,6 +19,14 @@
   </div>
   <div class="intro-banner-bottom">
     <span>{{introBottomTagline}}</span>
-    <a href="#experience">{{introCvLink}} <span aria-hidden="true">↓</span></a>
+    <button class="cv-download-link" type="button" data-cv-download>
+      {{cvDownloadLabel}} <span aria-hidden="true">↓</span>
+    </button>
+    <span
+      class="cv-download-status"
+      data-cv-download-status
+      role="status"
+      aria-live="polite"
+    ></span>
   </div>
 </section>

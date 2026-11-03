@@ -1,0 +1,48 @@
+<main class="cv-document">
+  <header class="cv-header">
+    <h1>{{name}}</h1>
+    <p class="cv-role">{{role}}</p>
+    <address>
+      <span>{{location}}</span>
+      <a href="mailto:{{email}}">{{email}}</a>
+      <a href="{{linkedIn}}">{{linkedinLabel}}</a>
+      <a href="{{github}}">{{githubLabel}}</a>
+    </address>
+  </header>
+
+  <section class="cv-section">
+    <h2>{{cvProfileTitle}}</h2>
+    <p>{{summary}}</p>
+  </section>
+
+  <section class="cv-section">
+    <h2>{{experienceTitle}}</h2>
+    <div class="cv-experience-list">{{experienceItems}}</div>
+  </section>
+
+  <section class="cv-section">
+    <h2>{{educationTitle}}</h2>
+    <div class="cv-education-list">{{educationItems}}</div>
+  </section>
+
+  <section class="cv-section">
+    <h2>{{cvTechnicalSkillsTitle}}</h2>
+    <ul class="cv-skill-list">
+      {{skillItems}}
+    </ul>
+  </section>
+
+  <section class="cv-section cv-credentials">
+    <h2>{{languagesHeading}}</h2>
+    <ul>
+      {{languageItems}}
+    </ul>
+  </section>
+
+  <section class="cv-section cv-credentials">
+    <h2>{{cvCertificatesTitle}}</h2>
+    <ul>
+      {{credentialItems}}
+    </ul>
+  </section>
+</main>
