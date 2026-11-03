@@ -59,7 +59,7 @@ Certificate files belong in `src/my-site-ui/public/assets/certificates/`; refere
 
 ### Static deployment
 
-Run `npm run build` from `src/my-site-ui/`, then upload the contents of `src/my-site-ui/dist/` to the web directory configured for the portfolio domain in the webio.pl hosting panel. The domain's document root must point to the uploaded static files so that `index.html` is served at the site root. No server-side runtime or database is required.
+Run `npm run build` from `src/my-site-ui/`, then upload the contents of `src/my-site-ui/dist/` to the web directory configured for the portfolio domain in the webio.pl hosting panel. The domain's document root must point to the uploaded static files so that `index.html` is served at the site root. The Azure Static Web Apps GitHub Actions workflow installs dependencies and runs `npm test` from `src/my-site-ui/` before the deploy action; a failed test stops the job before deployment. No server-side runtime or database is required.
 
 ## Polski
 
@@ -120,4 +120,4 @@ Pliki certyfikatów umieszczaj w `src/my-site-ui/public/assets/certificates/`; w
 
 ### Wdrożenie statyczne
 
-Uruchom `npm run build` w katalogu `src/my-site-ui/`, a następnie prześlij zawartość `src/my-site-ui/dist/` do katalogu WWW skonfigurowanego dla domeny portfolio w panelu webio.pl. Katalog główny domeny musi wskazywać na przesłane pliki statyczne, tak aby `index.html` był dostępny pod adresem głównym. Nie jest wymagany serwer aplikacyjny ani baza danych.
+Uruchom `npm run build` w katalogu `src/my-site-ui/`, a następnie prześlij zawartość `src/my-site-ui/dist/` do katalogu WWW skonfigurowanego dla domeny portfolio w panelu webio.pl. Katalog główny domeny musi wskazywać na przesłane pliki statyczne, tak aby `index.html` był dostępny pod adresem głównym. Workflow GitHub Actions dla Azure Static Web Apps instaluje zależności i uruchamia `npm test` w `src/my-site-ui/` przed krokiem wdrożenia; niepowodzenie testów zatrzymuje job przed deployem. Nie jest wymagany serwer aplikacyjny ani baza danych.
