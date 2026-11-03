@@ -852,3 +852,50 @@ h1 span {
     padding-left: 18px;
   }
 }
+
+.credential-group {
+  margin-top: 22px;
+}
+
+.credential-group h3 {
+  margin: 0 0 10px;
+  color: #d8d6df;
+  font-size: 12px;
+}
+
+.credential-list {
+  display: grid;
+  gap: 8px;
+}
+
+.credential-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 2px solid #785fff;
+  padding: 5px 0 5px 10px;
+  color: #dedde3;
+  font-size: 12px;
+}
+
+.credential-item strong {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.credential-item a {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.credential-item a > span:first-child {
+  color: #dedde3;
+}
+
+.credential-item .credential-open {
+  color: var(--yellow);
+  font-size: 10px;
+  font-weight: 700;
+}

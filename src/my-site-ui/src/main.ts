@@ -5,7 +5,9 @@ import { renderAbout } from './components/features/about/about';
 import { renderExperience } from './components/features/experience/experience';
 import { renderEducation } from './components/features/education/education';
 import { renderSkills } from './components/features/skills/skills';
+import { renderCertificates } from './components/features/certificates/certificates';
 import { renderPublications } from './components/features/publications/publications';
+import { renderVideos } from './components/features/videos/videos';
 import { renderPackages } from './components/features/packages/packages';
 import { renderApplications } from './components/features/applications/applications';
 import { renderContact } from './components/features/contact/contact';
@@ -25,8 +27,10 @@ if (app) {
     '<div class="resume-aside">',
     renderEducation(),
     renderSkills(),
+    renderCertificates(),
     '</div></div>',
     renderPublications(),
+    renderVideos(),
     renderPackages(),
     renderApplications(),
     renderContact(),

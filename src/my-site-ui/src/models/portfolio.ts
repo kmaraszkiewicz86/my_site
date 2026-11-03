@@ -23,3 +23,15 @@ export interface Profile {
   github: string;
   summary: string;
 }
+
+export interface CredentialItem {
+  name: string;
+  issuer: string;
+  year: string;
+  url: string;
+}
+
+export interface LanguageItem {
+  name: string;
+  level: string;
+}

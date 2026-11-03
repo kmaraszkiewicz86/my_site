@@ -2,7 +2,7 @@
 
 ## English
 
-A static personal CV and portfolio is being built with Vite, TypeScript, HTML5 and CSS3. The current Polish version presents Krzysztof Maraszkiewicz's professional profile, work history, education, skills, publications, NuGet packages and .NET MAUI projects. English translations and PDF generation are planned for later stages. Vitest is configured for unit tests. The previous application is documented in [`old/`](old/README.md), and the original `banner.png` remains in the repository root.
+A static personal CV and portfolio is being built with Vite, TypeScript, HTML5 and CSS3. The current Polish version presents Krzysztof Maraszkiewicz's professional profile, work history, education, skills, English language proficiency, certificates, courses, articles, archived YouTube videos, NuGet packages and .NET MAUI projects. English translations and PDF generation are planned for later stages. Vitest is configured for unit tests. The previous application is documented in [`old/`](old/README.md), and the original `banner.png` remains in the repository root.
 
 ### Requirements
 
@@ -42,6 +42,7 @@ The production build is created in `src/my-site-ui/dist/`. The test command succ
 - `src/my-site-ui/src/components/features/`: each feature or section has a folder containing its TypeScript component, HTML markup and any local partial templates.
 - `src/my-site-ui/src/services/template.ts`: inserts data into HTML templates.
 - `src/my-site-ui/src/data/portfolio.pl.ts`: Polish profile and portfolio content.
+- `src/my-site-ui/public/assets/certificates/`: downloadable certificate originals linked from the CV.
 - `src/my-site-ui/public/assets/images/`: copied banner asset.
 - `old/`: legacy application, excluded from the new build.
 
@@ -49,7 +50,7 @@ Instructions for content, translations, PDF generation and deployment to webio.p
 
 ## Polski
 
-Statyczna wizytówka i portfolio CV powstaje z użyciem Vite, TypeScript, HTML5 i CSS3. Polska wersja przedstawia profil zawodowy Krzysztofa Maraszkiewicza, doświadczenie, edukację, umiejętności, publikacje, pakiety NuGet i aplikacje .NET MAUI. Tłumaczenie angielskie i generowanie PDF są zaplanowane na późniejsze etapy. Vitest jest skonfigurowany do testów jednostkowych. Poprzednia aplikacja jest opisana w [`old/`](old/README.md), a oryginalny `banner.png` pozostaje w katalogu głównym.
+Statyczna wizytówka i portfolio CV powstaje z użyciem Vite, TypeScript, HTML5 i CSS3. Polska wersja przedstawia profil zawodowy Krzysztofa Maraszkiewicza, doświadczenie, edukację, umiejętności, znajomość angielskiego, certyfikaty, kursy, artykuły, archiwalne materiały YouTube, pakiety NuGet i aplikacje .NET MAUI. Tłumaczenie angielskie i generowanie PDF są zaplanowane na późniejsze etapy. Vitest jest skonfigurowany do testów jednostkowych. Poprzednia aplikacja jest opisana w [`old/`](old/README.md), a oryginalny `banner.png` pozostaje w katalogu głównym.
 
 ### Wymagania
 
@@ -89,6 +90,7 @@ Wersja produkcyjna powstaje w katalogu `src/my-site-ui/dist/`. Polecenie testowe
 - `src/my-site-ui/src/components/features/` — każda funkcja lub sekcja ma własny folder z komponentem TypeScript, plikiem HTML i lokalnymi fragmentami szablonu.
 - `src/my-site-ui/src/services/template.ts` — wstawianie danych do szablonów HTML.
 - `src/my-site-ui/src/data/portfolio.pl.ts` — polski profil i treści portfolio.
+- `src/my-site-ui/public/assets/certificates/` — oryginalne certyfikaty do pobrania z widoku CV.
 - `src/my-site-ui/public/assets/images/` — kopia bannera.
 - `old/` — stara aplikacja, wyłączona z nowego procesu budowania.
 

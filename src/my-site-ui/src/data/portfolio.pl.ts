@@ -1,4 +1,10 @@
-import type { Profile, ShowcaseItem, TimelineItem } from '../models/portfolio';
+import type {
+  CredentialItem,
+  LanguageItem,
+  Profile,
+  ShowcaseItem,
+  TimelineItem,
+} from '../models/portfolio';
 
 export const profile: Profile = {
   name: 'Krzysztof Maraszkiewicz',
@@ -47,6 +53,25 @@ export const experience: TimelineItem[] = [
     description:
       'Rozwój aplikacji płatniczych i integracji z usługami zewnętrznymi, systemu rezerwacji biletów teatralnych oraz oprogramowania dla terminali płatniczych.',
   },
+  {
+    period: '03.2012 — 02.2013',
+    title: 'Programmer',
+    organization: 'PBSG Sp. z o.o.',
+    description:
+      'Tworzenie stron internetowych oraz rozwój aplikacji z wykorzystaniem C#, WCF, PHP i technologii webowych.',
+  },
+  {
+    period: '10.2010 — 01.2012',
+    title: 'Programmer',
+    organization: 'Holicon',
+    description: 'Rozwój aplikacji wspierających pracę konsultantów i menedżerów call center.',
+  },
+  {
+    period: '06.2010 — 10.2010',
+    title: 'Programmer',
+    organization: 'Kronospan Szczecinek',
+    description: 'Pierwsze doświadczenie zawodowe w programowaniu z użyciem C# i SharePoint.',
+  },
 ];
 
 export const education: TimelineItem[] = [
@@ -55,6 +80,12 @@ export const education: TimelineItem[] = [
     title: 'Inżynier · Technologie internetowe',
     organization: 'Collegium Da Vinci',
     description: 'Wykształcenie wyższe w obszarze technologii internetowych.',
+  },
+  {
+    period: '2006 — 2007',
+    title: 'Grafika komputerowa',
+    organization: 'Apedukacja',
+    description: 'Kierunek grafika komputerowa.',
   },
 ];
 
@@ -73,6 +104,49 @@ export const skills = [
   'Docker',
   'xUnit / NUnit',
   'Git / Azure DevOps',
+  'JavaScript / TypeScript',
+  'React',
+  'Xamarin Forms',
+  'Swift',
+  'WPF / WinForms',
+  'Oracle',
+  'MongoDB',
+  'RabbitMQ / Redis',
+  'Kubernetes',
+  'REST / WCF',
+  'MVVM / MVC',
+  'MSTest / Selenium',
+  'Moq / NSubstitute',
+  'CI/CD',
+];
+
+export const languages: LanguageItem[] = [{ name: 'Angielski', level: 'Zaawansowany' }];
+
+export const credentials: CredentialItem[] = [
+  {
+    name: 'Przygotowanie zabezpieczeń i zgodności do obsługi Microsoft 365 Copilot',
+    issuer: 'Microsoft Learn',
+    year: '2026',
+    url: '/assets/certificates/microsoft-365-copilot-security-and-compliance.pdf',
+  },
+  {
+    name: 'Administracja bazami danych MongoDB',
+    issuer: 'JSystems',
+    year: '2024',
+    url: '/assets/certificates/mongodb-database-administration.pdf',
+  },
+  {
+    name: 'Scrum',
+    issuer: 'Inprogress',
+    year: '2019',
+    url: '/assets/certificates/scrum-2019.png',
+  },
+  {
+    name: 'Przygotowanie zespołu do pracy w metodyce Scrum',
+    issuer: 'PARP / Ten Fingers',
+    year: '2010',
+    url: '/assets/certificates/scrum-team-preparation-2010.png',
+  },
 ];
 
 export const publications: ShowcaseItem[] = [
@@ -92,6 +166,97 @@ export const publications: ShowcaseItem[] = [
     detail: 'GitHub · dokumentacja',
     url: 'https://github.com/kmaraszkiewicz86/AzureAiFoundryChatDemo/tree/main/docs',
     linkLabel: 'Zobacz dokumentację',
+  },
+];
+
+export const videos: ShowcaseItem[] = [
+  {
+    category: 'KURS C# · XAMARIN',
+    title: 'Prosta aplikacja w Xamarin Forms',
+    description: 'Wprowadzenie do tworzenia aplikacji mobilnej w Xamarin Forms.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/YtPgx2ygiHQ',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'KURS C# · XAMARIN',
+    title: 'Rozszerzenie aplikacji mobilnej o MVVM — część 1',
+    description: 'Budowanie aplikacji mobilnej z podziałem na model, widok i ViewModel.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/rsFB1AgUF_U',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'KURS C# · XAMARIN',
+    title: 'Rozszerzenie aplikacji mobilnej o MVVM — część 2',
+    description: 'Kontynuacja kursu Xamarin Forms i wzorca MVVM.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/-ifbHabTM6o',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'KURS C# · WEB API',
+    title: 'Stworzenie prostego Web API',
+    description: 'Podstawy tworzenia usługi Web API w .NET.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/6gF5b-B69yw',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'XAMARIN · WEB API',
+    title: 'Kurs Xamarin MVVM oraz Web API — HttpClient',
+    description: 'Komunikacja aplikacji Xamarin Forms z usługą Web API.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/8mUH5RpjR0U',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'XAMARIN · API',
+    title: 'Pobieranie danych z Web API w aplikacji Xamarin',
+    description: 'Odcinek kursu C# o pobieraniu danych z API w aplikacji mobilnej.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/FdZvgP3wtpw',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'WEB API · .NET',
+    title: 'Entity Framework, SQLite i AutoMapper w Web API .NET 6',
+    description: 'Przykład użycia SQLite i AutoMapper w projekcie Web API.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/sCwkoGUi5vo',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'XAMARIN · IOS',
+    title: 'Xamarin Forms na macOS — baza danych w projekcie iOS',
+    description: 'Konfiguracja bazy danych SQLite w projekcie Xamarin Forms dla iOS.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/1VjSQwrXwfY',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'VISUAL STUDIO',
+    title: 'Instalacja Visual Studio 2022 i pierwszy program',
+    description: 'Konfiguracja środowiska Visual Studio i uruchomienie prostego programu.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/yvSCAGo6Jx4',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'WINDOWS',
+    title: 'Instalacja Hyper-V',
+    description: 'Pokaz konfiguracji funkcji Hyper-V w systemie Windows.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/NVPINzJxmVs',
+    linkLabel: 'Odtwórz materiał',
+  },
+  {
+    category: 'WINDOWS',
+    title: 'Monitor zasobów w Windows 10',
+    description: 'Krótki materiał o narzędziu Resource Monitor w Windows 10.',
+    detail: 'YouTube · 2022',
+    url: 'https://youtu.be/IMtO-qkoIHw',
+    linkLabel: 'Odtwórz materiał',
   },
 ];
 
