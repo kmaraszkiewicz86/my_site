@@ -9,7 +9,7 @@ export const englishPortfolio: PortfolioData = {
     linkedIn: 'https://www.linkedin.com/in/krzysztof-maraszkiewicz-86b02a67',
     github: 'https://github.com/kmaraszkiewicz86',
     summary:
-      'Full-stack software engineer specializing in .NET technologies. I build applications and APIs and work with Angular, Blazor and .NET MAUI. My experience includes Azure, software architecture, test automation and delivering solutions in Agile teams.',
+      "I’m a passionate full-stack developer specializing in .NET technologies, with experience from .NET 4 to .NET 10. I enjoy exploring new tools within the .NET ecosystem and have growing interest in JavaScript/TypeScript technologies. I build application logic using APIs and .NET, and develop user interfaces with Blazor, Angular, Xamarin Forms/MAUI, and React. I'm familiar with architectural patterns like Onion, Microservices, Monolithic, and MVVM/MVC, applying clean code principles using Mediator and CQRS. I also have experience with Domain-Driven Design. I deploy applications on Azure and IIS, and I’m familiar with CI/CD and .NET deployment tools. I enjoy learning new things in Azure. For testing, I use xUnit, NUnit, and Selenium, and rely on mocking frameworks like Moq and NSubstitute to write unit and integration tests.",
   },
   experience: [
     {

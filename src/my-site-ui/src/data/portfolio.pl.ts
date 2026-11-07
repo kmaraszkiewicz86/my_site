@@ -15,7 +15,7 @@ export const profile: Profile = {
   linkedIn: 'https://www.linkedin.com/in/krzysztof-maraszkiewicz-86b02a67',
   github: 'https://github.com/kmaraszkiewicz86',
   summary:
-    'Programista full-stack specjalizujący się w technologiach .NET. Tworzę aplikacje i API, pracuję z Angular, Blazor oraz .NET MAUI. Mam doświadczenie w Azure, architekturze oprogramowania, automatyzacji testów i dostarczaniu rozwiązań w zespołach Agile.',
+    'Jestem programistą full-stack z pasją, specjalizującym się w technologiach .NET, z doświadczeniem od .NET 4 do .NET 10. Lubię poznawać nowe narzędzia w ekosystemie .NET i coraz bardziej interesuję się technologiami JavaScript/TypeScript. Tworzę logikę aplikacji z wykorzystaniem API i .NET oraz interfejsy użytkownika w Blazor, Angular, Xamarin Forms/MAUI i React. Znam wzorce architektoniczne, takie jak Onion, Microservices, Monolithic oraz MVVM/MVC, i stosuję zasady czystego kodu z wykorzystaniem Mediator i CQRS. Mam również doświadczenie z Domain-Driven Design. Wdrażam aplikacje w Azure i IIS oraz znam CI/CD i narzędzia do wdrażania aplikacji .NET. Lubię uczyć się nowych rzeczy w Azure. Do testowania używam xUnit, NUnit i Selenium, a do pisania testów jednostkowych i integracyjnych korzystam z bibliotek do mockowania, takich jak Moq i NSubstitute.',
 };
 
 export const experience: TimelineItem[] = [
