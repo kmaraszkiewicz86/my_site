@@ -16,6 +16,8 @@ All implementation-facing names must remain English, including HTML `id` and `cl
 
 ## Tests and documentation
 
+Test application behavior using synthetic fixtures or mocks. Do not import production CV datasets into tests or assert personal CV content, wording, dates or record counts.
+
 Use Vitest for meaningful unit tests of conditional logic, language selection, CV data selection, link generation, mappings and important helpers. Use Arrange / Act / Assert, English test descriptions and JSDoc describing the purpose of tested functions. Do not test static declarations or interfaces without logic. Update README.md whenever functionality or project structure changes; maintain Polish and English instructions covering setup, development, builds, tests, content, translations, PDF generation and deployment.
 
 ## Existing project and migration

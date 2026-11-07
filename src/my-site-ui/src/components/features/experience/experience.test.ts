@@ -1,64 +1,60 @@
 import { describe, expect, it } from 'vitest';
 import { renderExperience } from './experience';
 import { getLocaleMessages } from '../../../services/localization';
-import { getPortfolioData } from '../../../services/portfolio-data';
+import { createPortfolioFixture } from '../../../../tests/fixtures/portfolio';
 
-/** Verify that rendering preserves all work-history duties and role details. */
-function rendersCompleteEnglishWorkHistory(): void {
-  const locale = 'en';
-  const markup = renderExperience({
-    locale,
-    messages: getLocaleMessages(locale),
-    portfolio: getPortfolioData(locale),
-  });
+/** Verify that details start collapsed and their summary counts the supplied sample duties. */
+function rendersCollapsedDetailsWithDutyCount(): void {
+  // Arrange
+  const portfolio = createPortfolioFixture();
+  const messages = getLocaleMessages('en');
 
-  expect(markup.match(/class="timeline-item"/g)).toHaveLength(8);
-  expect(markup.match(/class="experience-details"/g)).toHaveLength(8);
-  expect(markup).toContain('Show full details (19)');
-  expect(markup).not.toContain('<details class="experience-details" open>');
-  expect(markup).toContain(
-    'Collaborating with the Scrum team, including participation in planning, refinements, daily meetings, reviews, and retrospectives.',
-  );
-  expect(markup).toContain('Creating websites using the PHP language and the .NET framework');
-  expect(markup).toContain('Microsoft SharePoint');
-  expect(markup).toContain('Fresenius Medical Care');
-  expect(markup).toContain('Microsoft SQL Server');
-  expect(markup).toContain('Microsoft Azure');
-  expect(markup).toContain('xUnit');
-  expect(markup).toContain('Azure AI Foundry');
-  expect(markup).toContain(
-    'Develops .NET and Angular features and services across Azure, including AI solutions, Azure Functions, AI Search and document processing.',
-  );
-  expect(markup).not.toContain('{{');
+  // Act
+  const markup = renderExperience({ locale: 'en', messages, portfolio });
+
+  // Assert
+  expect(markup).toContain('<details class="experience-details">');
+  expect(markup).not.toMatch(/<details[^>]*\bopen\b/);
+  expect(markup).toContain(`<summary>${messages.experienceResponsibilitiesLabel} (2)</summary>`);
 }
 
-/** Verify that the Polish version contains translated duties for the same roles. */
-function rendersCompletePolishWorkHistory(): void {
-  const locale = 'pl';
-  const markup = renderExperience({
-    locale,
-    messages: getLocaleMessages(locale),
-    portfolio: getPortfolioData(locale),
-  });
+/** Verify that the projects section is omitted when no projects are supplied. */
+function conditionallyRendersProjects(): void {
+  // Arrange
+  const portfolio = createPortfolioFixture();
+  const context = { locale: 'en' as const, messages: getLocaleMessages('en'), portfolio };
 
-  expect(markup.match(/class="timeline-item"/g)).toHaveLength(8);
-  expect(markup.match(/class="experience-details"/g)).toHaveLength(8);
-  expect(markup).toContain('Pokaż pełny opis (19)');
-  expect(markup).not.toContain('<details class="experience-details" open>');
-  expect(markup).toContain(
-    'Współpraca z zespołem Scrum, w tym udział w planowaniu, refinementach, spotkaniach daily, przeglądach i retrospektywach.',
-  );
-  expect(markup).toContain(
-    'Odpowiedzialność za utrzymanie aplikacji oraz wdrażanie nowych funkcjonalności z użyciem SharePoint.',
-  );
-  expect(markup).toContain('Fresenius Medical Care');
-  expect(markup).toContain(
-    'Rozwój funkcjonalności i usług w .NET oraz Angularze w środowisku Azure',
-  );
+  // Act
+  const markupWithProjects = renderExperience(context);
+  portfolio.experience[0].projects = [];
+  const markupWithoutProjects = renderExperience(context);
+
+  // Assert
+  expect(markupWithProjects).toContain('class="experience-projects-block"');
+  expect(markupWithoutProjects).not.toContain('class="experience-projects-block"');
+}
+
+/** Verify that absent optional lists default to empty lists without breaking rendering. */
+function handlesMissingOptionalLists(): void {
+  // Arrange
+  const portfolio = createPortfolioFixture();
+  portfolio.experience[0].responsibilities = undefined;
+  portfolio.experience[0].skills = undefined;
+  portfolio.experience[0].projects = undefined;
+  const messages = getLocaleMessages('en');
+
+  // Act
+  const markup = renderExperience({ locale: 'en', messages, portfolio });
+
+  // Assert
+  expect(markup).toContain(`<summary>${messages.experienceResponsibilitiesLabel} (0)</summary>`);
+  expect(markup).not.toContain('class="experience-projects-block"');
+  expect(markup).not.toContain('undefined');
   expect(markup).not.toContain('{{');
 }
 
 describe('experience rendering', () => {
-  it('renders the full English work history', rendersCompleteEnglishWorkHistory);
-  it('renders the full Polish work history', rendersCompletePolishWorkHistory);
+  it('renders collapsed details with a duty count', rendersCollapsedDetailsWithDutyCount);
+  it('conditionally renders projects', conditionallyRendersProjects);
+  it('handles missing optional lists', handlesMissingOptionalLists);
 });

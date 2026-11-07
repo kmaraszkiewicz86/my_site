@@ -1,49 +1,60 @@
 import { describe, expect, it } from 'vitest';
 import { renderCvDocument } from './cv-document';
 import { getLocaleMessages } from '../../../services/localization';
-import { getPortfolioData } from '../../../services/portfolio-data';
+import { createPortfolioFixture } from '../../../../tests/fixtures/portfolio';
 
-/** Verify that the English PDF source includes all CV data and work responsibilities. */
-function rendersCompleteEnglishCvData(): void {
-  const locale = 'en';
-  const portfolio = getPortfolioData(locale);
-  const markup = renderCvDocument({
-    locale,
-    messages: getLocaleMessages(locale),
-    portfolio,
-  });
+/** Verify that profile text is escaped before insertion into the PDF source HTML. */
+function escapesProfileText(): void {
+  // Arrange
+  const portfolio = createPortfolioFixture();
+  portfolio.profile.summary = `Test <script>alert("test")</script> & 'text'.`;
 
-  expect(markup).toContain(portfolio.profile.name);
-  expect(markup).toContain(portfolio.profile.summary);
-  portfolio.experience.forEach((item) =>
-    item.responsibilities?.forEach((responsibility) => expect(markup).toContain(responsibility)),
+  // Act
+  const markup = renderCvDocument({ locale: 'en', messages: getLocaleMessages('en'), portfolio });
+
+  // Assert
+  expect(markup).toContain(
+    'Test &lt;script&gt;alert(&quot;test&quot;)&lt;/script&gt; &amp; &#39;text&#39;.',
   );
-  expect(markup).toContain(portfolio.education[0].organization);
-  expect(markup).toContain(portfolio.skills[0]);
-  expect(markup).not.toContain('{{');
+  expect(markup).not.toContain('<script>');
 }
 
-/** Verify that the Polish PDF source uses the complete Polish CV content. */
-function rendersCompletePolishCvData(): void {
-  const locale = 'pl';
-  const portfolio = getPortfolioData(locale);
-  const markup = renderCvDocument({
-    locale,
-    messages: getLocaleMessages(locale),
-    portfolio,
-  });
+/** Verify that the optional project block is rendered only when projects are supplied. */
+function conditionallyRendersProjects(): void {
+  // Arrange
+  const portfolio = createPortfolioFixture();
+  const context = { locale: 'en' as const, messages: getLocaleMessages('en'), portfolio };
 
-  expect(markup).toContain(portfolio.profile.name);
-  expect(markup).toContain(portfolio.profile.summary);
-  portfolio.experience.forEach((item) =>
-    item.responsibilities?.forEach((responsibility) => expect(markup).toContain(responsibility)),
-  );
-  expect(markup).toContain(portfolio.education[0].organization);
-  expect(markup).toContain(portfolio.skills[0]);
+  // Act
+  const markupWithProjects = renderCvDocument(context);
+  portfolio.experience[0].projects = [];
+  const markupWithoutProjects = renderCvDocument(context);
+
+  // Assert
+  expect(markupWithProjects).toContain('class="cv-projects"');
+  expect(markupWithoutProjects).not.toContain('class="cv-projects"');
+  expect(markupWithoutProjects).not.toContain('{{');
+}
+
+/** Verify that missing optional fields are rendered without errors or unresolved placeholders. */
+function handlesMissingOptionalFields(): void {
+  // Arrange
+  const portfolio = createPortfolioFixture();
+  portfolio.experience = [
+    { period: '2000', title: 'Sample Role', organization: 'Example Company' },
+  ];
+
+  // Act
+  const markup = renderCvDocument({ locale: 'en', messages: getLocaleMessages('en'), portfolio });
+
+  // Assert
+  expect(markup).not.toContain('undefined');
   expect(markup).not.toContain('{{');
+  expect(markup).not.toContain('class="cv-projects"');
 }
 
 describe('CV document rendering', () => {
-  it('renders the complete English CV data', rendersCompleteEnglishCvData);
-  it('renders the complete Polish CV data', rendersCompletePolishCvData);
+  it('escapes profile text', escapesProfileText);
+  it('conditionally renders projects', conditionallyRendersProjects);
+  it('handles missing optional fields', handlesMissingOptionalFields);
 });

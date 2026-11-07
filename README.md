@@ -32,7 +32,7 @@ npm run format
 npm run format:check
 ```
 
-The production build is created in `src/my-site-ui/dist/`. `npm run preview` serves a previously generated build locally. `npm test` runs the Vitest unit tests for language selection, localized portfolio data and complete experience rendering. `npm run format` formats the whole new UI project and the root `README.md` and `AGENTS.md`; `npm run format:check` checks the same files. Build output and installed dependencies are excluded.
+The production build is created in `src/my-site-ui/dist/`. `npm run preview` serves a previously generated build locally. `npm test` runs the Vitest unit tests for language switching, saved preferences, dataset selection, HTML escaping, collapsed details and optional rendering blocks. Shared fictional data lives in `src/my-site-ui/tests/fixtures/portfolio.ts`; dataset selection tests mock both production data modules. Tests must use mocks or synthetic fixtures and must not depend on production CV datasets or compare personal CV content. `npm run format` formats the whole new UI project and the root `README.md` and `AGENTS.md`; `npm run format:check` checks the same files. Build output and installed dependencies are excluded.
 
 ### Project structure
 
@@ -93,7 +93,7 @@ npm run format
 npm run format:check
 ```
 
-Wersja produkcyjna powstaje w katalogu `src/my-site-ui/dist/`. `npm run preview` uruchamia lokalny podgląd wcześniej zbudowanej wersji. `npm test` uruchamia testy Vitest sprawdzające wybór języka, danych portfolio i pełne renderowanie doświadczenia. `npm run format` formatuje cały nowy projekt interfejsu oraz główne pliki `README.md` i `AGENTS.md`; `npm run format:check` sprawdza ten sam zakres. Pliki wynikowe i zainstalowane zależności są pomijane.
+Wersja produkcyjna powstaje w katalogu `src/my-site-ui/dist/`. `npm run preview` uruchamia lokalny podgląd wcześniej zbudowanej wersji. `npm test` uruchamia testy Vitest sprawdzające przełączanie języka, zapamiętywanie wyboru, dobór zbioru danych, kodowanie znaków HTML, zwinięte szczegóły i warunkowe renderowanie sekcji. Wspólne fikcyjne dane znajdują się w `src/my-site-ui/tests/fixtures/portfolio.ts`; testy wyboru zbioru danych mockują oba produkcyjne moduły danych. Testy muszą korzystać z mocków lub sztucznych danych testowych i nie mogą zależeć od produkcyjnych danych CV ani porównywać osobistych treści CV. `npm run format` formatuje cały nowy projekt interfejsu oraz główne pliki `README.md` i `AGENTS.md`; `npm run format:check` sprawdza ten sam zakres. Pliki wynikowe i zainstalowane zależności są pomijane.
 
 ### Struktura projektu
 
