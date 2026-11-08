@@ -31,3 +31,7 @@ The legacy repository contains Angular, Blazor, Xamarin and an ASP.NET Core / SQ
 ## Component and section structure
 
 Create each page section or reusable visual feature as a self-contained folder under `src/components/features/<feature-name>/`. Keep its TypeScript component and HTML markup together in that folder with matching names, for example `about/about.ts` and `about/about.html`. Keep feature-specific partial templates beside their owning feature. Put genuinely shared visual pieces in their own feature folders. TypeScript components should contain rendering logic and data mapping; multiline markup belongs in the adjacent `.html` file and should be imported as a raw Vite asset. Do not create a central `templates/` directory or place long HTML template strings in TypeScript.
+
+## User decisions and scope
+
+Ask instead of assuming, follow the user's instructions, and do not make changes on your own initiative.

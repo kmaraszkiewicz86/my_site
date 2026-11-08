@@ -1,6 +1,28 @@
 <section class="intro-banner" id="top">
-  <div class="intro-banner-image" role="img" aria-label="{{introImageAlt}}"></div>
-  <div class="intro-banner-shade"></div>
+  <picture class="intro-banner-image">
+    <source
+      media="(width <= 480px)"
+      srcset="/assets/images/banner-phone.png"
+      width="720"
+      height="960"
+    />
+    <source
+      media="(width < 961px)"
+      srcset="/assets/images/banner-tablet.png"
+      width="1280"
+      height="960"
+    />
+    <img
+      class="intro-banner-photo"
+      src="/assets/images/banner-desktop.png"
+      width="1600"
+      height="900"
+      alt="{{introImageAlt}}"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <div class="intro-banner-shade" aria-hidden="true"></div>
   <div class="intro-banner-inner">
     <div class="intro-banner-copy">
       <p class="eyebrow"><span class="status-dot"></span> {{introEyebrow}}</p>

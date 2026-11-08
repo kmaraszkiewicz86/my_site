@@ -168,12 +168,22 @@ a:focus-visible {
 .intro-banner-image {
   position: absolute;
   inset: 0;
-  background: url('/assets/images/banner.png') center 43% / cover no-repeat;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.intro-banner-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
 }
 
 .intro-banner-shade {
   position: absolute;
   inset: 0;
+  z-index: 1;
   opacity: 0.9;
   background:
     linear-gradient(
@@ -188,6 +198,7 @@ a:focus-visible {
 
 .intro-banner-inner {
   position: relative;
+  z-index: 2;
   max-width: 1440px;
   min-height: 50vh;
   margin: auto;
@@ -293,6 +304,7 @@ h1 span {
 
 .intro-banner-bottom {
   position: absolute;
+  z-index: 2;
   bottom: 25px;
   left: 6%;
   right: 6%;
@@ -745,14 +757,6 @@ h1 span {
 }
 
 @media (max-width: 950px) {
-  .intro-banner-copy {
-    width: 57%;
-  }
-  .intro-banner-shade {
-    background:
-      linear-gradient(90deg, rgba(9, 9, 14, 0.25), rgba(11, 10, 20, 0.76) 45%, #111 100%),
-      linear-gradient(0deg, #111, transparent 25%);
-  }
   .resume-grid {
     gap: 5%;
   }
@@ -768,29 +772,6 @@ h1 span {
   }
   .header-contact {
     padding: 8px 10px;
-  }
-  .intro-banner,
-  .intro-banner-inner {
-    min-height: 620px;
-  }
-  .intro-banner-image {
-    background-position: 32% center;
-  }
-  .intro-banner-shade {
-    background: linear-gradient(
-      0deg,
-      #111 2%,
-      rgba(12, 11, 19, 0.96) 26%,
-      rgba(12, 11, 19, 0.68) 65%,
-      rgba(12, 11, 19, 0.36)
-    );
-  }
-  .intro-banner-inner {
-    align-items: flex-end;
-    padding: 180px 22px 85px;
-  }
-  .intro-banner-copy {
-    width: 100%;
   }
   h1 {
     font-size: 41px;
@@ -816,6 +797,9 @@ h1 span {
   .about-layout,
   .resume-grid {
     grid-template-columns: 1fr;
+  }
+  .resume-grid {
+    row-gap: 0;
   }
   .about-layout {
     gap: 22px;
@@ -865,28 +849,6 @@ h1 span {
   }
 }
 
-@media (max-width: 480px) {
-  .intro-banner,
-  .intro-banner-inner {
-    min-height: 0;
-  }
-  .intro-banner-image {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background-position: center;
-    background-size: contain;
-  }
-  .intro-banner-shade {
-    display: none;
-  }
-  .intro-banner-inner {
-    align-items: flex-start;
-    padding: 32px 22px 85px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -899,6 +861,60 @@ h1 span {
 .intro-banner-copy h1 {
   font-size: clamp(36px, 4vw, 58px);
   overflow-wrap: anywhere;
+}
+
+@media (width <= 480px) {
+  .intro-banner,
+  .intro-banner-inner {
+    min-height: 0;
+  }
+  .intro-banner-image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+  .intro-banner-photo {
+    height: auto;
+  }
+  .intro-banner-inner {
+    align-items: flex-start;
+    padding: 32px 22px 112px;
+  }
+  .intro-banner-copy {
+    width: 100%;
+    max-width: none;
+  }
+  .intro-banner-copy h1 {
+    font-size: clamp(30px, 8vw, 38px);
+    letter-spacing: -1px;
+  }
+  .intro-banner-description {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .intro-banner-shade {
+    display: none;
+  }
+}
+
+@media (480px < width < 961px) {
+  .intro-banner,
+  .intro-banner-inner {
+    min-height: 0;
+  }
+  .intro-banner-inner {
+    padding: 56px 6% 112px;
+  }
+  .intro-banner-copy {
+    width: 78%;
+    max-width: 640px;
+  }
+  .intro-banner-description {
+    line-height: 1.7;
+  }
+  .intro-banner-shade {
+    background: linear-gradient(90deg, rgba(10, 10, 22, 0.35), rgba(10, 10, 22, 0.94) 45%);
+  }
 }
 
 .brand small {

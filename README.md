@@ -46,10 +46,26 @@ The production build is created in `src/my-site-ui/dist/`. `npm run preview` ser
 - `src/my-site-ui/src/services/localization.ts`: saved language preference and translation selection.
 - `src/my-site-ui/src/services/portfolio-data.ts`: localized CV data selection.
 - `src/my-site-ui/public/assets/certificates/`: downloadable certificate originals linked from the CV.
-- `src/my-site-ui/public/assets/images/`: copied banner asset.
+- `src/my-site-ui/public/assets/images/`: original banner and its three resized PNG copies.
 - `old/`: legacy application, excluded from the new build.
 
 Each experience entry keeps the complete duty list, role-specific skills and any named project found in the supplied portfolio HTML. Duties are collapsed by default in a native, keyboard-accessible disclosure control; the full list remains available for each role.
+
+### Responsive banner
+
+The banner uses HTML `<picture>`. At widths up to 480 CSS pixels, the whole image appears above the text, keeps its 3:4 proportions and has no dark overlay. On larger screens, text stays overlaid on the image. The selected files are `banner-phone.png` (720 × 960, 3:4) up to 480 pixels, `banner-tablet.png` (1280 × 960, 4:3) above 480 and below 961 pixels, and `banner-desktop.png` (1600 × 900, 16:9) from 961 pixels. These are project-specific, user-approved dimensions, not device standards.
+
+All three files are resized directly from `src/my-site-ui/public/assets/images/banner.png`. The approved non-uniform scaling keeps the whole source frame and changes its proportions, without cropping, padding, AI generation or added background. On larger screens, CSS `object-fit: fill` also keeps the complete frame visible inside the content-sized banner; on phones, `height: auto` preserves the resized file's aspect ratio. The original stays unchanged. The HTML `media` conditions and CSS viewport ranges must stay aligned. Matching preload links in `index.html` load the selected asset before the TypeScript-rendered banner is inserted.
+
+To recreate the copies, run the following from `src/my-site-ui/`. Sharp CLI is a one-off image preparation tool, not an application dependency:
+
+```sh
+npx --yes --package=sharp-cli sharp -i public/assets/images/banner.png -o public/assets/images/banner-phone.png -f png --compressionLevel 9 resize 720 960 --fit fill
+npx --yes --package=sharp-cli sharp -i public/assets/images/banner.png -o public/assets/images/banner-tablet.png -f png --compressionLevel 9 resize 1280 960 --fit fill
+npx --yes --package=sharp-cli sharp -i public/assets/images/banner.png -o public/assets/images/banner-desktop.png -f png --compressionLevel 9 resize 1600 900 --fit fill
+```
+
+Implementation references: [MDN picture element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture), [MDN object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit), and [web.dev image discovery and LCP](https://web.dev/articles/optimize-lcp#optimize_when_the_resource_is_discovered).
 
 ### Updating content and languages
 
@@ -107,10 +123,20 @@ Wersja produkcyjna powstaje w katalogu `src/my-site-ui/dist/`. `npm run preview`
 - `src/my-site-ui/src/services/localization.ts` — zapisany wybór języka i dobór tłumaczeń.
 - `src/my-site-ui/src/services/portfolio-data.ts` — wybór językowej wersji danych CV.
 - `src/my-site-ui/public/assets/certificates/` — oryginalne certyfikaty do pobrania z widoku CV.
-- `src/my-site-ui/public/assets/images/` — kopia bannera.
+- `src/my-site-ui/public/assets/images/` — oryginalny baner i trzy przeskalowane kopie PNG.
 - `old/` — stara aplikacja, wyłączona z nowego procesu budowania.
 
 Każdy wpis doświadczenia zawiera pełny zakres obowiązków, umiejętności przypisane do stanowiska i wymienione w dostarczonym HTML-u nazwy projektów. Obowiązki są domyślnie zwinięte w natywnym, obsługiwanym klawiaturą elemencie; pełna lista pozostaje dostępna dla każdego stanowiska.
+
+### Responsywny baner
+
+Baner wykorzystuje HTML `<picture>`. Do 480 pikseli CSS całe zdjęcie jest nad tekstem, zachowuje proporcje 3:4 i nie ma warstwy przyciemniającej. Na większych ekranach tekst pozostaje nałożony na obraz. Do 480 pikseli wybierany jest `banner-phone.png` (720 × 960, 3:4), powyżej 480 i poniżej 961 pikseli `banner-tablet.png` (1280 × 960, 4:3), a od 961 pikseli `banner-desktop.png` (1600 × 900, 16:9). Wymiary zostały zatwierdzone dla tego projektu i nie są standardem określającym typ urządzenia.
+
+Wszystkie kopie powstają bezpośrednio z `src/my-site-ui/public/assets/images/banner.png`. Zatwierdzone skalowanie nieproporcjonalne zachowuje cały kadr i zmienia jego proporcje, bez kadrowania, pustych pasów, generowania AI ani dorysowywania tła. Na większych ekranach CSS `object-fit: fill` zachowuje cały kadr również podczas dopasowania do banera o wysokości wynikającej z treści; na telefonach `height: auto` zachowuje proporcje przeskalowanego pliku. Oryginał pozostaje niezmieniony. Warunki `media` w HTML i zakresy CSS muszą być zgodne. Odpowiednie linki preload w `index.html` rozpoczynają pobieranie wybranego pliku przed wstawieniem banera przez TypeScript.
+
+Polecenia odtwarzające kopie znajdują się w angielskiej sekcji „Responsive banner”; uruchamiaj je z `src/my-site-ui/`. Sharp CLI służy wyłącznie do przygotowania grafik i nie jest zależnością aplikacji.
+
+Źródła techniczne: [MDN — picture](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture), [MDN — object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit) oraz [web.dev — wykrywanie obrazu i LCP](https://web.dev/articles/optimize-lcp#optimize_when_the_resource_is_discovered).
 
 ### Aktualizacja treści i języków
 
