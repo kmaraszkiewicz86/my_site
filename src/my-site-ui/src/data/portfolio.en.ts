@@ -364,6 +364,12 @@ export const englishPortfolio: PortfolioData = {
   languages: [{ name: 'English', level: 'Advanced' }],
   credentials: [
     {
+      name: 'AI-Native Foundation',
+      issuer: 'Sii',
+      year: '2026',
+      url: '/assets/certificates/ai-native-foundation.pdf',
+    },
+    {
       name: 'Prepare security and compliance to support Microsoft 365 Copilot',
       issuer: 'Microsoft Learn',
       year: '2026',

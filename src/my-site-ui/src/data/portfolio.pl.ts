@@ -375,6 +375,12 @@ export const languages: LanguageItem[] = [{ name: 'Angielski', level: 'Zaawansow
 
 export const credentials: CredentialItem[] = [
   {
+    name: 'AI-Native Foundation',
+    issuer: 'Sii',
+    year: '2026',
+    url: '/assets/certificates/ai-native-foundation.pdf',
+  },
+  {
     name: 'Przygotowanie zabezpieczeń i zgodności do obsługi Microsoft 365 Copilot',
     issuer: 'Microsoft Learn',
     year: '2026',
