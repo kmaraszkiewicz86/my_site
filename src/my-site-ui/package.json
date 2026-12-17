@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "format": "prettier --write . ../../AGENTS.md ../../README.md --ignore-unknown",
     "format:check": "prettier --check . ../../AGENTS.md ../../README.md --ignore-unknown",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "lint": "tsc --noEmit && npm run format:check"
   },
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
