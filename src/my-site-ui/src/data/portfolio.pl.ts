@@ -375,6 +375,12 @@ export const languages: LanguageItem[] = [{ name: 'Angielski', level: 'Zaawansow
 
 export const credentials: CredentialItem[] = [
   {
+    name: 'Modern Angular - Signals, Zoneless and the New Framework Standards',
+    issuer: 'Future Skills Institute',
+    year: '2026',
+    url: '/assets/certificates/modern-angular-signals-zoneless-and-the-new-framework-standards.pdf',
+  },
+  {
     name: 'AI-Native Foundation',
     issuer: 'Sii',
     year: '2026',
@@ -522,7 +528,7 @@ export const packages: ShowcaseItem[] = [
     category: 'PAKIET NUGET',
     title: 'Kmaraszkiewicz86.Maui.Behaviors',
     description: 'Pakiet zachowań dla aplikacji .NET MAUI.',
-    detail: 'Wersja 1.0.3',
+    detail: 'Wersja 1.1.0',
     url: 'https://www.nuget.org/packages/Kmaraszkiewicz86.Maui.Behaviors',
     linkLabel: 'Otwórz NuGet',
   },
@@ -530,7 +536,7 @@ export const packages: ShowcaseItem[] = [
     category: 'PAKIET NUGET',
     title: 'Kmaraszkiewicz86.SimpleCqrs',
     description: 'Biblioteka do pracy z podejściem CQRS w aplikacjach .NET.',
-    detail: 'Wersja 0.1.4',
+    detail: 'Wersja 0.2.0',
     url: 'https://www.nuget.org/packages/Kmaraszkiewicz86.SimpleCqrs',
     linkLabel: 'Otwórz NuGet',
   },
@@ -538,7 +544,7 @@ export const packages: ShowcaseItem[] = [
     category: 'PAKIET NUGET',
     title: 'ServiceAutoInjector',
     description: 'Pakiet do automatycznej rejestracji usług i zależności.',
-    detail: 'Wersja 1.0.1',
+    detail: 'Wersja 1.1.0',
     url: 'https://www.nuget.org/packages/ServiceAutoInjector',
     linkLabel: 'Otwórz NuGet',
   },
