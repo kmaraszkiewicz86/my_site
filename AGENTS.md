@@ -2,11 +2,11 @@
 
 ## Goal and architecture
 
-Build a maintainable, responsive bilingual personal portfolio as a static website with Vite, TypeScript, HTML5 and CSS3. Deploy the generated `dist` files to webio.pl. Do not introduce Angular, React, a backend, a database or unnecessary dependencies.
+Build a maintainable, responsive bilingual personal portfolio and interactive greeting cards as a static website with Vite, TypeScript, HTML5 and CSS3. Deploy the generated `dist` files to Azure Static Web Apps or webio.pl. Do not introduce Angular, React, a backend, a database or unnecessary dependencies.
 
 ## Structure and data
 
-The new Vite project lives in `src/my-site-ui/`; paths such as `src`, `public` and `dist` below are relative to that project directory. Keep application logic, presentation and content separate. Use strongly typed local TypeScript data and interfaces for CV, publications, NuGet packages and applications. Maintain separate Polish and English CV data. Place reusable UI components, services, models and styles in appropriately named `src` directories; place static assets in `public`, including the supplied banner without modifying its original, and downloadable CV PDFs in `public/cv`. Keep UI translations in `src/locales/pl.json` and `src/locales/en.json`; implement language switching without a translation framework and persist the choice in localStorage. Adapt this structure only when simplicity justifies it.
+The new Vite project lives in `src/my-site-ui/`; paths such as `src`, `public` and `dist` below are relative to that project directory. Keep application logic, presentation and content separate. Use strongly typed local TypeScript data and interfaces for CV, publications, NuGet packages and applications. Maintain separate Polish and English CV data. Place reusable UI components, services, models and styles in appropriately named `src` directories; place static assets in `public`, including the supplied banner without modifying its original, and certificate originals. Generate the selected CV on demand in the browser. Keep portfolio translations in `src/features/my-site/locales/pl.json` and `src/features/my-site/locales/en.json`; implement language switching without a translation framework and persist the choice in localStorage. Adapt this structure only when simplicity justifies it.
 
 ## Implementation standards
 
@@ -28,9 +28,11 @@ Inspect and document existing data sources before migration. Do not invent missi
 
 The legacy repository contains Angular, Blazor, Xamarin and an ASP.NET Core / SQL Server system; these are reference sources, not dependencies of the new static portfolio. Existing EF seed data and the older SQL backup differ, including personal and contact information. Compare and verify conflicting or outdated records with the user before publication; do not silently treat the backup as authoritative. Existing Polish and English content may differ in completeness or meaning and must be reviewed independently. Preserve ordering and relationships when extracting records, and exclude identity, authentication and other private database data. The two existing English PDF copies are identical; their completeness and currency require confirmation. The legacy email form requires a server and must not be carried over as a functioning backend feature.
 
-## Component and section structure
+## Feature and component structure
 
-Create each page section or reusable visual feature as a self-contained folder under `src/components/features/<feature-name>/`. Keep its TypeScript component and HTML markup together in that folder with matching names, for example `about/about.ts` and `about/about.html`. Keep feature-specific partial templates beside their owning feature. Put genuinely shared visual pieces in their own feature folders. TypeScript components should contain rendering logic and data mapping; multiline markup belongs in the adjacent `.html` file and should be imported as a raw Vite asset. Do not create a central `templates/` directory or place long HTML template strings in TypeScript.
+Use vertical slices in `src/features/`. Keep the portfolio in `my-site/` and each greeting card in `greeting-cards/<occasion>/` with its local assets and tests. Register lazy page imports in `src/routing/routes.ts`. Preserve the portfolio anchors at `/` and the Polish card at `/greeting-cards/christmas`. Scope each feature's CSS with `@scope` rooted at its matching `html[data-feature]` selector. Keep only code used by multiple features in `src/shared/`.
+
+Create each portfolio section as a self-contained folder under `src/features/my-site/components/<section-name>/`. Keep its TypeScript component and HTML markup together in that folder with matching names, for example `about/about.ts` and `about/about.html`. Keep feature-specific partial templates beside their owning feature. Put genuinely shared visual pieces in their own feature folders. Keep rendering logic and data mapping in TypeScript. Import adjacent `.html` files as raw Vite assets for multiline markup. Do not create a central `templates/` directory or place long HTML template strings in TypeScript.
 
 ## User decisions and scope
 

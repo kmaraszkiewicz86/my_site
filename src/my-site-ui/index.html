@@ -3,27 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="preload"
-      as="image"
-      href="/assets/images/banner-phone.png"
-      media="(width <= 480px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/assets/images/banner-tablet.png"
-      media="(480px < width < 961px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/assets/images/banner-desktop.png"
-      media="(width >= 961px)"
-      fetchpriority="high"
-    />
+    <template id="my-site-preloads">
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/images/banner-phone.png"
+        media="(width <= 480px)"
+        fetchpriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/images/banner-tablet.png"
+        media="(480px < width < 961px)"
+        fetchpriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/images/banner-desktop.png"
+        media="(width >= 961px)"
+        fetchpriority="high"
+      />
+    </template>
     <meta
       name="description"
       content="Portfolio of Krzysztof Maraszkiewicz, Software Engineer and .NET Developer."

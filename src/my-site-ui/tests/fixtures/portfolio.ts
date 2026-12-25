@@ -1,4 +1,4 @@
-import type { PortfolioData } from '../../src/models/portfolio';
+import type { PortfolioData } from '../../src/features/my-site/models/portfolio';
 
 /** Create fresh, fictional portfolio data for isolated behavior tests. */
 export function createPortfolioFixture(): PortfolioData {
